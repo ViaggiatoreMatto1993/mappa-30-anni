@@ -19,23 +19,6 @@
       --path-ink: #4a321f;
       --lumos-x: 50%;
       --lumos-y: 35%;
-
-      /* Colori Rarità GDR / Pergamena */
-      --rar-comune-bg: rgba(92, 64, 40, 0.14);
-      --rar-comune-border: #6d4f35;
-      --rar-comune-text: #4a321f;
-
-      --rar-raro-bg: rgba(29, 78, 122, 0.14);
-      --rar-raro-border: #235784;
-      --rar-raro-text: #163d5f;
-
-      --rar-epico-bg: rgba(107, 33, 118, 0.14);
-      --rar-epico-border: #70237d;
-      --rar-epico-text: #561661;
-
-      --rar-leggendario-bg: rgba(184, 138, 45, 0.24);
-      --rar-leggendario-border: #9e6f12;
-      --rar-leggendario-text: #684503;
     }
 
     * {
@@ -566,46 +549,99 @@
     }
 
     /* =========================================
-       BADGE DI RARITÀ
+       SCALE A SIMBOLI & PALLINI (1-5) E CATEGORIE
        ========================================= */
-    .rarity-pill {
+    .cat-pill {
       display: inline-flex;
       align-items: center;
       gap: 4px;
       font-family: 'Cinzel', serif;
-      font-size: 0.63rem;
+      font-size: 0.64rem;
       font-weight: 700;
-      letter-spacing: 0.7px;
-      padding: 2px 8px;
+      letter-spacing: 0.6px;
+      padding: 2px 9px;
       border-radius: 12px;
       text-transform: uppercase;
-      border: 1px solid currentColor;
+      border: 1px solid rgba(42, 28, 17, 0.45);
+      background: rgba(122, 28, 28, 0.1);
+      color: var(--wax-red);
       white-space: nowrap;
     }
 
-    .rarity-comune {
-      background: var(--rar-comune-bg);
-      border-color: var(--rar-comune-border);
-      color: var(--rar-comune-text);
+    .cat-viaggi { background: rgba(184, 138, 45, 0.2); border-color: #8f6817; color: #5c3f05; }
+    .cat-buoni { background: rgba(29, 78, 122, 0.15); border-color: #235784; color: #163d5f; }
+    .cat-oggetti { background: rgba(92, 64, 40, 0.15); border-color: #6d4f35; color: #4a321f; }
+    .cat-indossare { background: rgba(107, 33, 118, 0.14); border-color: #70237d; color: #561661; }
+    .cat-esperienze { background: rgba(122, 28, 28, 0.14); border-color: #7a1c1c; color: #681212; }
+    .cat-beauty { background: rgba(158, 56, 86, 0.14); border-color: #963452; color: #6e1d36; }
+    .cat-segreta { background: rgba(42, 28, 17, 0.16); border-color: #2a1c11; color: #2a1c11; }
+    .cat-speciale { background: rgba(214, 169, 71, 0.3); border-color: #8f630a; color: #573a02; box-shadow: 0 0 8px rgba(184,138,45,0.45); }
+
+    .dots-scale {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 2px;
     }
 
-    .rarity-raro {
-      background: var(--rar-raro-bg);
-      border-color: var(--rar-raro-border);
-      color: var(--rar-raro-text);
+    .rarity-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      display: inline-block;
+      border: 1.5px solid #6b4910;
+      background: rgba(42, 28, 17, 0.08);
+      transition: transform 0.2s ease;
     }
 
-    .rarity-epico {
-      background: var(--rar-epico-bg);
-      border-color: var(--rar-epico-border);
-      color: var(--rar-epico-text);
+    .rarity-dot.filled {
+      background: radial-gradient(circle at 35% 35%, #f7d87c, #b88a2d 65%, #7a1c1c);
+      border-color: #5a1515;
+      box-shadow: 0 0 6px rgba(184, 138, 45, 0.75);
     }
 
-    .rarity-leggendario {
-      background: var(--rar-leggendario-bg);
-      border-color: var(--rar-leggendario-border);
-      color: var(--rar-leggendario-text);
-      box-shadow: 0 0 8px rgba(184, 138, 45, 0.45);
+    .mini-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 2.5px;
+    }
+
+    .mini-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      border: 1px solid rgba(42, 28, 17, 0.55);
+      background: transparent;
+    }
+
+    .mini-dot.filled {
+      background: var(--wax-red);
+      border-color: var(--wax-red);
+    }
+
+    .symbol-scale {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 1.02rem;
+      line-height: 1.1;
+      letter-spacing: 0.5px;
+      user-select: none;
+    }
+
+    .sym-unit {
+      display: inline-block;
+      transition: opacity 0.2s ease;
+    }
+
+    .sym-unit.on {
+      opacity: 1;
+      filter: drop-shadow(0 1px 1px rgba(0,0,0,0.18));
+    }
+
+    .sym-unit.off {
+      opacity: 0.18;
+      filter: grayscale(1);
     }
 
     /* =========================================
@@ -1088,21 +1124,10 @@
       font-size: 0.95rem;
       font-weight: 600;
       color: var(--ink);
-      line-height: 1.22;
-    }
-
-    .bonus-bar {
-      background: linear-gradient(90deg, rgba(122, 28, 28, 0.12), rgba(184, 138, 45, 0.2));
-      border: 1px solid rgba(122, 28, 28, 0.35);
-      border-radius: 4px;
-      padding: 6px 10px;
-      margin-bottom: 10px;
-      font-family: 'Cinzel', serif;
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--wax-red);
-      text-align: center;
-      letter-spacing: 0.4px;
+      line-height: 1.28;
+      display: flex;
+      align-items: center;
+      min-height: 22px;
     }
 
     .riddle-box {
@@ -1598,20 +1623,23 @@
     <div id="lumos-darkness"></div>
 
     <!-- Scritte segrete in inchiostro simpatico (visibili solo con Lumos attivo!) -->
-    <div class="secret-ink" style="top: 145px; left: 24px; transform: rotate(-4deg);">
-      «Da Palermo a Luang Prabang: 30 anni di meraviglia ✨»
+    <div class="secret-ink" style="top: 142px; left: 24px; transform: rotate(-4deg);">
+      «Da Palermo a Luang Prabang: 30 tappe della tua storia ✨»
     </div>
-    <div class="secret-ink" style="top: 24%; right: 22px; text-align: right; transform: rotate(3deg);">
+    <div class="secret-ink" style="top: 23%; right: 22px; text-align: right; transform: rotate(3deg);">
+      «Dalla luce della Sicilia alle sere d'inverno a Milano 🌋🏙️»
+    </div>
+    <div class="secret-ink" style="top: 42%; left: 22px; transform: rotate(-3deg);">
       «Ogni chilometro con te è il mio viaggio preferito 🧭»
     </div>
-    <div class="secret-ink" style="top: 50%; left: 22px; transform: rotate(-3deg);">
-      «Alnwick: dove la magia è diventata vera ⚡»
+    <div class="secret-ink" style="top: 60%; right: 22px; text-align: right; transform: rotate(2deg);">
+      «Sulle rive del Mekong ci aspettano i tuoi meravigliosi 30 anni 🛕»
     </div>
-    <div class="secret-ink" style="top: 74%; right: 22px; text-align: right; transform: rotate(2deg);">
-      «Pronta per il prossimo timbro sul passaporto? 🛂✈️»
+    <div class="secret-ink" style="top: 78%; left: 24px; transform: rotate(-2deg);">
+      «Pronta per il prossimo timbro sul passaporto, Costanza? 🛂✈️»
     </div>
-    <div class="secret-ink" style="bottom: 90px; left: 26px; transform: rotate(-2deg);">
-      «30 anni e il meglio deve ancora iniziare ♥»
+    <div class="secret-ink" style="bottom: 88px; right: 26px; text-align: right; transform: rotate(2deg);">
+      «30 anni e il viaggio più bello deve ancora iniziare ♥»
     </div>
 
     <!-- Barra incantesimi: Lumos, Suoni e Passaporto delle Città -->
@@ -1642,15 +1670,15 @@
     <div id="secret-builder-bar">
       <div class="builder-title">⚙️ Pannello Segreto del Costruttore</div>
       <div class="builder-actions">
-        <button class="btn-builder" id="btn-preview-dates" onclick="togglePreviewDates()">Sblocca tutte le date (Modalità Test)</button>
-        <button class="btn-builder" onclick="revealAllSealsPreview()">Apri tutti i sigilli (Test rapido)</button>
-        <button class="btn-builder" onclick="resetBrokenSeals()">Richiudi sigilli &amp; resetta buoni (Per consegna)</button>
+        <button class="btn-builder" id="btn-preview-dates" onclick="togglePreviewDates()">Sblocca tutte le date (Anteprima)</button>
+        <button class="btn-builder" onclick="revealAllSealsPreview()">Rompi tutti i sigilli per test</button>
+        <button class="btn-builder" onclick="resetBrokenSeals()">Richiudi sigilli spezzati &amp; resetta test</button>
         <button class="btn-builder" onclick="closeBuilderBar()">Chiudi pannello</button>
       </div>
     </div>
 
     <header class="map-header">
-      <div class="ribbon">Sicilia &bull; Milano &bull; Laos &amp; Cambogia</div>
+      <div class="ribbon">Sicilia &bull; Milano &bull; Laos</div>
       <h1>La Mappa dei 30 Anni di Costanza</h1>
       <p>Da Natale al tuo compleanno: ogni mezzanotte un nuovo sigillo rivela una città importante della tua storia e l'identikit misterioso del regalo che riceverai ogni giorno.</p>
 
@@ -1668,9 +1696,9 @@
 
       <!-- Salto rapido ai 3 capitoli del mese -->
       <nav class="chapter-nav" aria-label="Capitoli della mappa">
-        <button class="chapter-chip" onclick="scrollToChapter('chapter-sicilia')">🌋 Sicilia (25 Dic - 1 Gen)</button>
-        <button class="chapter-chip" onclick="scrollToChapter('chapter-milano')">🏙️ Milano (2 Gen - 18 Gen)</button>
-        <button class="chapter-chip" onclick="scrollToChapter('chapter-laos')">🛕 Laos &amp; Cambogia (19 Gen - 23 Gen)</button>
+        <button class="chapter-chip" onclick="scrollToChapter('chapter-sicilia')">🌋 Sicilia (25 Dic – 1 Gen)</button>
+        <button class="chapter-chip" onclick="scrollToChapter('chapter-milano')">🏙️ Milano (2 Gen – 18 Gen)</button>
+        <button class="chapter-chip" onclick="scrollToChapter('chapter-laos')">🛕 Laos (19 Gen – 23 Gen)</button>
       </nav>
     </header>
 
@@ -1684,7 +1712,7 @@
       <p><em>«Fatto il misfatto!»</em> &mdash; Buon 30° Compleanno, Costanza</p>
       <div class="footer-actions">
         <button class="btn-mischief" onclick="openPassportModal()">🛂 Passaporto dei Luoghi</button>
-        <button class="btn-mischief" onclick="relockMap()">🪄 Fatto il misfatto</button>
+        <button class="btn-mischief" onclick="relockMap()">🪄 Fatto il misfatto (Richiudi Mappa)</button>
       </div>
     </footer>
   </main>
@@ -1720,7 +1748,7 @@
     const PASSWORD_SEGRETA = "CocoCompleanno30";
     const STORAGE_UNLOCKED_KEY = "mappa30_unlocked";
     const STORAGE_BROKEN_KEY = "mappa30_broken_seals";
-    const STORAGE_VOUCHERS_KEY = "mappa30_redeemed_vouchers";
+    const STORAGE_VOUCHERS_KEY = "mappa30_vouchers";
 
     let previewMode = false;
     let lumosActive = false;
@@ -1749,272 +1777,261 @@
        LE 30 TAPPE DELLA VITA DI COSTANZA (ZERO SPOILER!)
        ========================================= */
     const stops = [
-      // CAPITOLO 1: SICILIA (25 Dicembre - 1 Gennaio)
+      // CAPITOLO 1: SICILIA (25 Dicembre – 1 Gennaio)
       {
         day: 1, date: "2026-12-25", label: "25 Dic", chapter: "Sicilia", special: true,
-        city: "Palermo", country: "Sicilia • Le Origini", coords: "38°06'N 13°21'E", icon: "🏛️",
-        memory: "Dove tutto ha avuto inizio, la tua prima pagina tra profumo di mare, mercati vivi e luce dorata.",
-        category: "Viaggi", rarity: "Leggendario", value: "🪙🪙🪙🪙",
-        bulk: "Scatola compatta ma preziosa", bonus: "+100 Cattura-Ricordi",
-        riddle: "Fissa un istante di luce e lo trasforma subito in qualcosa che puoi stringere tra le dita.",
-        deliveryNote: "Buon Natale! Mostra il primo sigillo d'oro per ricevere il tuo regalo n°1."
+        city: "Palermo", coords: "38°06'N 13°21'E", icon: "🌺",
+        memory: "Dove tutto ha avuto inizio: la luce, il mare e la prima pagina della tua storia.",
+        category: "Viaggi", rarity: 5, value: 4, size: 3,
+        hint: "Buon Natale! Il primo artefatto serve a fermare il tempo e trasformare gli attimi in qualcosa che puoi stringere tra le dita."
       },
       {
         day: 2, date: "2026-12-26", label: "26 Dic", chapter: "Sicilia",
-        city: "Prizzi", country: "Sicilia • Monti Sicani", coords: "37°43'N 13°25'E", icon: "⛰️",
-        memory: "Tra le alture e le radici più autentiche del cuore siciliano.",
-        category: "Viaggi", rarity: "Raro", value: "🪙🪙",
-        bulk: "Leggero con tracolla", bonus: "+90 Protezione Artefatti",
-        riddle: "Un'armatura su misura per custodire la magia svelata ieri in ogni tua esplorazione."
+        city: "Prizzi", coords: "37°43'N 13°25'E", icon: "⛰️",
+        memory: "Tra le montagne e le radici più autentiche, lassù dove l'aria profuma di casa e memoria.",
+        category: "Viaggi", rarity: 3, value: 2, size: 2,
+        hint: "Ogni oggetto prezioso ha bisogno di una corazza fedele per seguirti ovunque senza temere urti."
       },
       {
         day: 3, date: "2026-12-27", label: "27 Dic", chapter: "Sicilia", isVoucher: true,
-        city: "Terrasini", country: "Sicilia • Costa Tirrenica", coords: "38°09'N 13°05'E", icon: "🌊",
-        memory: "Il profumo del mare d'inverno, le scogliere rosse e l'aria di casa.",
-        category: "Buoni", rarity: "Epico", value: "♾️ Inestimabile",
-        bulk: "Zero: solo divano e magia", bonus: "+100 Incantesimi Condivisi",
-        riddle: "Bacchette pronte e luci basse: per qualche ora il mondo babbano resta fuori dalla porta."
+        city: "Terrasini", coords: "38°09'N 13°05'E", icon: "🌊",
+        memory: "Il vento salmastro, gli scogli rossi e gli orizzonti aperti sul mare di Sicilia.",
+        category: "Buoni", rarity: 4, value: 5, size: 1,
+        hint: "Preparati a impugnare le bacchette dal divano: stasera il programma lo detta la magia, senza diritto di replica."
       },
       {
         day: 4, date: "2026-12-28", label: "28 Dic", chapter: "Sicilia",
-        city: "Marsala", country: "Sicilia • Saline & Vento", coords: "37°47'N 12°26'E", icon: "🌅",
-        memory: "Tramonti color oro e vento che sa di sale e orizzonti lontani.",
-        category: "Oggetti", rarity: "Raro", value: "🪙🪙",
-        bulk: "Rettangolare, profuma di carta", bonus: "+85 Viaggio Mentale",
-        riddle: "Tra dune sconfinate, profezie e mondi lontani: centinaia di pagine pronte a rapirti."
+        city: "Marsala", coords: "37°47'N 12°26'E", icon: "🌅",
+        memory: "Tramonti infuocati sulle saline che sembrano appartenere a un altro pianeta.",
+        category: "Oggetti", rarity: 3, value: 2, size: 2,
+        hint: "Tra dune sconfinate, profezie e mondi lontani: centinaia di pagine pronte a farti viaggiare con la mente."
       },
       {
         day: 5, date: "2026-12-29", label: "29 Dic", chapter: "Sicilia",
-        city: "Napoli", country: "Campania • Golfo & Vulcano", coords: "40°51'N 14°16'E", icon: "🌋",
-        memory: "Energia pura, vicoli vivi e calore che ti abbraccia subito.",
-        category: "Da indossare", rarity: "Comune", value: "🪙",
-        bulk: "Morbido e arrotolato", bonus: "+50 Passo Caldo",
-        riddle: "Anche un elfo domestico farebbe salti di gioia: un abbraccio caldo per i tuoi passi."
+        city: "Napoli", coords: "40°51'N 14°16'E", icon: "🌋",
+        memory: "Energia pura, vicoli vivi, calore umano e quella bellezza teatrale che non si dimentica.",
+        category: "Da indossare", rarity: 2, value: 1, size: 1,
+        hint: "Un piccolo incantesimo morbido per tenere al caldo le estremità... farebbe felice qualsiasi elfo domestico!"
       },
       {
         day: 6, date: "2026-12-30", label: "30 Dic", chapter: "Sicilia",
-        city: "Roma", country: "Lazio • La Città Eterna", coords: "41°54'N 12°29'E", icon: "🏛️",
-        memory: "Eterna, teatrale e piena di bellezza ad ogni angolo.",
-        category: "Da indossare", rarity: "Epico", value: "🪙🪙🪙",
-        bulk: "Leggerissimo e delicato", bonus: "+100 Fascino Segreto",
-        riddle: "Un incantesimo nascosto sotto i vestiti, pensato per farti sentire meravigliosa."
+        city: "Roma", coords: "41°54'N 12°29'E", icon: "🏛️",
+        memory: "Eterna, maestosa e piena di angoli in cui perdersi col naso all'insù.",
+        category: "Da indossare", rarity: 4, value: 3, size: 2,
+        hint: "Pensato per non essere visto da tutti, ma perfetto per salutare l'anno che finisce con un tocco speciale."
       },
       {
         day: 7, date: "2026-12-31", label: "31 Dic", chapter: "Sicilia",
-        city: "Firenze", country: "Toscana • Lungarno", coords: "43°46'N 11°15'E", icon: "⚜️",
-        memory: "L'eleganza dei ponti sull'Arno e le passeggiate senza tempo.",
-        category: "Da indossare", rarity: "Raro", value: "🪙",
-        bulk: "Minuscolo e buffo", bonus: "+75 Scudo Antartico",
-        riddle: "Piccolo, ironico e insospettabilmente eroico quando l'aria di fine anno pizzica il viso."
+        city: "Firenze", coords: "43°46'N 11°15'E", icon: "⚜️",
+        memory: "L'arte ad ogni passo, i riflessi sull'Arno e l'eleganza senza tempo.",
+        category: "Da indossare", rarity: 3, value: 1, size: 1,
+        hint: "Piccolo, buffo e insospettabilmente geniale: protegge l'unico punto del viso che rimane sempre scoperto al gelo."
       },
       {
         day: 8, date: "2027-01-01", label: "1 Gen", chapter: "Sicilia", isVoucher: true,
-        city: "Ferrara", country: "Emilia • Nebbia & Castelli", coords: "44°50'N 11°37'E", icon: "🏰",
-        memory: "Nebbia poetica, biciclette e mura antiche prima di risalire a Nord.",
-        category: "Buoni", rarity: "Raro", value: "♾️ Inestimabile",
-        bulk: "Zero fatica per le tue braccia", bonus: "+100 Coccola Capodanno",
-        riddle: "Inizia l'anno nuovo senza alzare un dito: al vento caldo ci penso interamente io."
+        city: "Ferrara", coords: "44°50'N 11°37'E", icon: "🚲",
+        memory: "Nebbia poetica, mura antiche, mattoni rossi e silenzi pieni di fascino.",
+        category: "Buoni", rarity: 4, value: 5, size: 1,
+        hint: "Iniziamo l'anno nuovo a fatica zero: tu ti siedi e ti rilassi, al getto caldo e alla piega penso io."
       },
 
-      // CAPITOLO 2: MILANO (2 Gennaio - 18 Gennaio)
+      // CAPITOLO 2: MILANO (2 Gennaio – 18 Gennaio)
       {
         day: 9, date: "2027-01-02", label: "2 Gen", chapter: "Milano",
-        city: "Forlì", country: "Romagna • Tappe di Vita", coords: "44°13'N 12°02'E", icon: "🎭",
-        memory: "Tappa di ricordi, strade percorse e pezzi preziosi di crescita.",
-        category: "Esperienze & Eventi", rarity: "Epico", value: "🪙🪙🪙",
-        bulk: "Sottile come due biglietti", bonus: "+95 Spirito Critico & Palco",
-        riddle: "Si spengono le luci in sala e si alza il sipario: una voce coraggiosa ci aspetta a teatro."
+        city: "Parma", coords: "44°48'N 10°19'E", icon: "🎼",
+        memory: "Raffinata, musicale e accogliente, una tappa preziosa lungo la via.",
+        category: "Esperienze & Eventi", rarity: 4, value: 3, size: 1,
+        hint: "Si spengono le luci in sala e si apre il sipario: parole coraggiose in equilibrio come su un filo."
       },
       {
         day: 10, date: "2027-01-03", label: "3 Gen", chapter: "Milano",
-        city: "Parma", country: "Emilia • Eleganza & Musica", coords: "44°48'N 10°19'E", icon: "🧣",
-        memory: "Gusto, musica nell'aria e tutta la dolcezza delle piazze emiliane.",
-        category: "Da indossare", rarity: "Raro", value: "🪙🪙",
-        bulk: "Soffice e caldissimo", bonus: "+85 Morbidezza Andina",
-        riddle: "Un compagno tenero e un po' esotico per proteggere i pensieri dal freddo di gennaio."
+        city: "Forlì", coords: "44°13'N 12°02'E", icon: "🌿",
+        memory: "Giorni intensi, strade familiari e pezzi di vita che ti hanno portata fin qui.",
+        category: "Da indossare", rarity: 3, value: 2, size: 2,
+        hint: "Morbido, caldissimo e con uno spirito decisamente andino pronto a proteggerti dal freddo cittadino."
       },
       {
         day: 11, date: "2027-01-04", label: "4 Gen", chapter: "Milano", isVoucher: true,
-        city: "Milano", country: "Lombardia • Casa & Futuro", coords: "45°27'N 9°11'E", icon: "🏙️",
-        memory: "La nostra base, i ritmi veloci e la casa dove tornare sempre.",
-        category: "Buoni", rarity: "Epico", value: "♾️ Inestimabile",
-        bulk: "24 ore tutte per te", bonus: "+100 Riposo Reale",
-        riddle: "Per un giorno intero la bacchetta delle faccende passa solo a me: tu sei ufficialmente esonerata."
+        city: "Milano", coords: "45°27'N 09°11'E", icon: "🏙️",
+        memory: "La città del presente, delle corse, delle serate insieme e di casa nostra.",
+        category: "Buoni", rarity: 5, value: 5, size: 1,
+        hint: "Per 24 ore intere non dovrai alzare un dito in casa: oggi il grembiule e la bacchetta delle faccende passano a me."
       },
       {
         day: 12, date: "2027-01-05", label: "5 Gen", chapter: "Milano",
-        city: "Malaga", country: "Andalusia • Costa del Sol", coords: "36°43'N 4°25'W", icon: "🍷",
-        memory: "Luce andalusa, brindisi al sole e sorrisi leggeri davanti al mare.",
-        category: "Esperienze & Eventi", rarity: "Epico", value: "🪙🪙🪙",
-        bulk: "Un invito da stappare", bonus: "+90 Calici & Aromi",
-        riddle: "Profumi intensi, sfumature rubino e calici che tintinnano in un viaggio per i sensi."
+        city: "Malaga", coords: "36°43'N 04°25'W", icon: "☀️",
+        memory: "Luce andalusa, palme sul mare e il sapore della libertà meridionale.",
+        category: "Esperienze & Eventi", rarity: 4, value: 3, size: 1,
+        hint: "Calici che roteano, profumi intensi e un brindisi guidato tutto da assaporare insieme."
       },
       {
         day: 13, date: "2027-01-06", label: "6 Gen", chapter: "Milano",
-        city: "Nerja", country: "Andalusia • Balcón de Europa", coords: "36°44'N 3°52'W", icon: "🎨",
-        memory: "Il Balcone d'Europa affacciato sull'infinito blu del Mediterraneo.",
-        category: "Esperienze & Eventi", rarity: "Epico", value: "🪙🪙",
-        bulk: "Busta d'artista", bonus: "+95 Visione Surreale",
-        riddle: "Dove i sogni si piegano come orologi morbidi e l'arte incontra l'eleganza."
+        city: "Nerja", coords: "36°44'N 03°52'W", icon: "🏖️",
+        memory: "Affacciata sul Balcón de Europa, sospesa tra bianco calce e blu profondo.",
+        category: "Esperienze & Eventi", rarity: 4, value: 3, size: 1,
+        hint: "Orologi che si sciolgono, sogni ad occhi aperti ed eleganza fuori dagli schemi: un viaggio nel surrealismo."
       },
       {
         day: 14, date: "2027-01-07", label: "7 Gen", chapter: "Milano",
-        city: "Siviglia", country: "Andalusia • Azulejos & Aranci", coords: "37°23'N 5°59'W", icon: "🌞",
-        memory: "Azulejos colorati, profumo d'aranci e piazze che tolgono il fiato.",
-        category: "Da indossare", rarity: "Raro", value: "🪙🪙",
-        bulk: "Morbido scudo invernale", bonus: "+95 Armatura Antivento",
-        riddle: "Avvolge testa e collo come un manto segreto: il gelo milanese non avrà scampo."
+        city: "Siviglia", coords: "37°23'N 05°59'W", icon: "💃",
+        memory: "Profumo d'aranci amari, azulejos colorati e piazze che tolgono il fiato.",
+        category: "Da indossare", rarity: 3, value: 2, size: 2,
+        hint: "Avvolge testa e collo come un'armatura morbida: il vento di gennaio non avrà alcuna possibilità."
       },
       {
         day: 15, date: "2027-01-08", label: "8 Gen", chapter: "Milano",
-        city: "Valencia", country: "Spagna • Luce & Futuro", coords: "39°28'N 0°22'W", icon: "🕯️",
-        memory: "Tra architetture bianche futuristiche, giardini e brezza mediterranea.",
-        category: "Esperienze & Eventi", rarity: "Epico", value: "🪙🪙🪙",
-        bulk: "Sottile e luminoso", bonus: "+100 Brividi Musicali",
-        riddle: "Centinaia di fiammelle tremolanti e note d'archi che trasformano la notte in pura magia."
+        city: "Valencia", coords: "39°28'N 00°22'W", icon: "🍊",
+        memory: "Futuro e tradizione che danzano insieme sotto il sole del Mediterraneo.",
+        category: "Esperienze & Eventi", rarity: 4, value: 3, size: 1,
+        hint: "Centinaia di fiammelle tremolanti al buio e archi che suonano melodie capaci di far brillare le stelle."
       },
       {
         day: 16, date: "2027-01-09", label: "9 Gen", chapter: "Milano", isVoucher: true,
-        city: "Agistri", country: "Grecia • Isola Smeralda", coords: "37°41'N 23°20'E", icon: "🏝️",
-        memory: "Pini sul mare cristallino e il tempo che rallenta fino a fermarsi.",
-        category: "Buoni", rarity: "Epico", value: "♾️ Inestimabile",
-        bulk: "Zero: solo olio e quiete", bonus: "+100 Sciogli-Tensioni",
-        riddle: "Chiudi gli occhi e respira: ogni nodo di stanchezza sparisce senza muovere un passo da casa."
+        city: "Aberdeen", coords: "57°08'N 02°05'W", icon: "🏰",
+        memory: "Granito scintillante, vento del Mare del Nord e atmosfere scozzesi indimenticabili.",
+        category: "Buoni", rarity: 4, value: 5, size: 1,
+        hint: "Chiudi gli occhi e sciogli ogni tensione: ti aspetta una sessione completa di puro relax dalle spalle in giù."
       },
       {
         day: 17, date: "2027-01-10", label: "10 Gen", chapter: "Milano",
-        city: "Atene", country: "Grecia • Mito & Stelle", coords: "37°59'N 23°43'E", icon: "🌌",
-        memory: "Colonne antiche sotto il cielo stellato e storia millenaria.",
-        category: "Esperienze & Eventi", rarity: "Epico", value: "🪙🪙",
-        bulk: "Biglietto per il cosmo", bonus: "+95 Sguardo Siderale",
-        riddle: "Con il naso all'insù sotto una volta celeste, ascoltando l'armonia dell'universo."
+        city: "Inverness", coords: "57°28'N 04°13'W", icon: "🦌",
+        memory: "La porta delle Highlands, tra brughiere selvagge, fiumi e leggende antiche.",
+        category: "Esperienze & Eventi", rarity: 4, value: 2, size: 1,
+        hint: "Sotto una cupola stellata dove l'universo incontra l'armonia della musica."
       },
       {
         day: 18, date: "2027-01-11", label: "11 Gen", chapter: "Milano",
-        city: "Porto", country: "Portogallo • Sul Fiume Douro", coords: "41°09'N 8°37'W", icon: "🎬",
-        memory: "Ponti di ferro sul Douro, piastrelle blu e malinconia dolce.",
-        category: "Esperienze & Eventi", rarity: "Raro", value: "🪙🪙",
-        bulk: "Due posti al buio", bonus: "+85 Emozione su Grande Schermo",
-        riddle: "Una storia delicata che prende vita nel buio della sala, tra emozione e profumo di popcorn."
+        city: "Edimburgo", coords: "55°57'N 03°11'W", icon: "⚡",
+        memory: "Guglie gotiche, vicoli di pietra che sanno di magia e storie scritte davanti a un tè caldo.",
+        category: "Esperienze & Eventi", rarity: 3, value: 2, size: 1,
+        hint: "Buio in sala, grande schermo e una storia poetica tratta da un romanzo amatissimo."
       },
       {
         day: 19, date: "2027-01-12", label: "12 Gen", chapter: "Milano",
-        city: "Lisbona", country: "Portogallo • Luce Oceanica", coords: "38°43'N 9°08'W", icon: "📖",
-        memory: "Tram gialli in salita, miradouros panoramici e vento d'oceano.",
-        category: "Viaggi", rarity: "Raro", value: "🪙🪙",
-        bulk: "Piatto, rigido e prezioso", bonus: "+100 Custode d'Oriente",
-        riddle: "Uno scrigno ancora bianco che aspetta solo di riempirsi con gli scatti del nostro grande viaggio."
+        city: "Atene & Agistri", coords: "37°58'N 23°43'E", icon: "🏛️",
+        memory: "Dalla storia millenaria dell'Acropoli alle acque cristalline di un'isola fuori dal tempo.",
+        category: "Viaggi", rarity: 3, value: 2, size: 3,
+        hint: "Uno scrigno di pagine bianche pronto a custodire tutti gli scatti del nostro grande viaggio in Laos."
       },
       {
         day: 20, date: "2027-01-13", label: "13 Gen", chapter: "Milano",
-        city: "Copenaghen", country: "Danimarca • Canali & Hygge", coords: "55°40'N 12°34'E", icon: "💅",
-        memory: "Design pulito, canali colorati e la pura arte nordica dell'hygge.",
-        category: "Beauty", rarity: "Raro", value: "🪙🪙",
-        bulk: "Un appuntamento di bellezza", bonus: "+90 Mani Perfette",
-        riddle: "Una parentesi tutta dedicata a te, per avere mani impeccabili prima di preparare i bagagli."
+        city: "Copenaghen", coords: "55°40'N 12°34'E", icon: "🧜‍♀️",
+        memory: "Case colorate sul canale, design nordico e tutta la magia dell'hygge.",
+        category: "Beauty", rarity: 3, value: 3, size: 1,
+        hint: "Una coccola professionale per avere mani impeccabili prima di preparare i bagagli."
       },
       {
         day: 21, date: "2027-01-14", label: "14 Gen", chapter: "Milano",
-        city: "Berlino", country: "Germania • Libera & Creativa", coords: "52°31'N 13°24'E", icon: "✨",
-        memory: "Libera, creativa, magnetica e sempre un passo avanti.",
-        category: "Beauty", rarity: "Raro", value: "🪙🪙",
-        bulk: "Tubetto elegante da borsa", bonus: "+85 Idratazione Alchemica",
-        riddle: "Una formula botanica ricercata da portare sempre con te, contro vento freddo e aria d'alta quota."
+        city: "Porto", coords: "41°09'N 08°37'W", icon: "🍷",
+        memory: "Ponti di ferro sul Douro, facciate di piastrelle azzurre e tramonti sull'oceano.",
+        category: "Beauty", rarity: 3, value: 2, size: 1,
+        hint: "Un elisir botanico profumatissimo da tenere sempre in borsa, perfetto contro il freddo e l'aria d'alta quota."
       },
       {
         day: 22, date: "2027-01-15", label: "15 Gen", chapter: "Milano",
-        city: "Aberdeen & Inverness", country: "Scozia • Le Highlands del Nord", coords: "57°28'N 4°13'W", icon: "🌬️",
-        memory: "Il fascino selvaggio del Nord e il calore trovato dopo il vento scozzese.",
-        category: "Oggetti", rarity: "Comune", value: "🪙🪙",
-        bulk: "Morbido e panciuto", bonus: "+95 Tepore Serale",
-        riddle: "Il più fedele degli alleati invernali per scaldare le ultime sere sul divano prima dell'equatore."
+        city: "Lisbona", coords: "38°43'N 09°08'W", icon: "🚋",
+        memory: "Tram gialli in salita, miradouros pieni di luce e quella dolce nostalgia che conquista il cuore.",
+        category: "Oggetti", rarity: 2, value: 2, size: 3,
+        hint: "Il compagno più fedele e bollente per scaldare le ultime sere d'inverno sul divano."
       },
       {
         day: 23, date: "2027-01-16", label: "16 Gen", chapter: "Milano",
-        city: "Edimburgo", country: "Scozia • Magia Gotica", coords: "55°57'N 3°11'W", icon: "🎻",
-        memory: "Pietra gotica, vicoli che sanno di Hogwarts e magia pura.",
-        category: "Esperienze & Eventi", rarity: "Epico", value: "🪙🪙🪙",
-        bulk: "Promessa sinfonica", bonus: "+95 Armonia Futura",
-        riddle: "Un appuntamento con la grande musica che ci aspetterà al nostro rientro dall'Oriente."
+        city: "Berlino", coords: "52°31'N 13°24'E", icon: "🐻",
+        memory: "Libera, creativa, vibrante e capace di reinventarsi ad ogni angolo.",
+        category: "Esperienze & Eventi", rarity: 4, value: 3, size: 1,
+        hint: "Una promessa sinfonica che ci aspetterà al nostro rientro dall'Oriente, tra grandi accordi dal vivo."
       },
       {
         day: 24, date: "2027-01-17", label: "17 Gen", chapter: "Milano",
-        city: "Alnwick", country: "Inghilterra • Il Castello Magico", coords: "55°24'N 1°42'W", icon: "⚡",
-        memory: "Il castello dove le scope spiccano davvero il volo!",
-        category: "Viaggi", rarity: "Raro", value: "🪙🪙",
-        bulk: "Tascabile, formato frontiera", bonus: "+100 Visto dal Ministero",
-        riddle: "Custodisce il documento più importante per varcare i confini del mondo, con un sigillo magico."
+        city: "Taipei", coords: "25°02'N 121°33'E", icon: "🏮",
+        memory: "Lanterne nella notte, mercati profumati e il primo grande abbraccio dell'Asia.",
+        category: "Viaggi", rarity: 3, value: 2, size: 1,
+        hint: "Custodisce il documento più importante di tutti con uno stemma degno del binario 9 e ¾."
       },
       {
         day: 25, date: "2027-01-18", label: "18 Gen", chapter: "Milano",
-        city: "Taipei & Tainan", country: "Taiwan • Il Richiamo dell'Asia", coords: "25°02'N 121°33'E", icon: "🏮",
-        memory: "Lanterne rosse, templi antichi, mercati notturni e la vigilia di un nuovo volo verso Est.",
-        category: "Viaggi", rarity: "Raro", value: "🪙",
-        bulk: "Piccolo con cinturino", bonus: "+90 Bagaglio Rintracciabile",
-        riddle: "Valigie chiuse per domani! Un segno distintivo dal mondo magico perché il tuo zaino non si perda mai."
+        city: "Tainan", coords: "22°59'N 120°12'E", icon: "⛩️",
+        memory: "Templi antichi, ritmi lenti e l'anima più autentica e spirituale dell'isola.",
+        category: "Viaggi", rarity: 3, value: 1, size: 1,
+        hint: "Ultima vigilia prima del decollo: si aggancia al bagaglio per far sì che trovi sempre la strada verso di te."
       },
 
-      // CAPITOLO 3: LAOS & CAMBOGIA (19 Gennaio - 23 Gennaio)
+      // CAPITOLO 3: LAOS (19 Gennaio – 23 Gennaio)
       {
-        day: 26, date: "2027-01-19", label: "19 Gen", chapter: "Laos & Cambogia",
-        city: "Jaipur & Varanasi", country: "India • Colori & Spiritualità", coords: "26°54'N 75°47'E", icon: "✈️",
-        memory: "Palazzi rosa, albe mistiche sul Gange e l'incanto dell'Asia mentre oggi spicchiamo il volo per il Laos!",
-        category: "Viaggi", rarity: "Comune", value: "🪙",
-        bulk: "Soffice e leggerissimo", bonus: "+95 Sonno tra le Nuvole",
-        riddle: "Oggi si decolla verso il Laos! Spegni le luci della cabina e sogna ad alta quota."
+        day: 26, date: "2027-01-19", label: "19 Gen", chapter: "Laos",
+        city: "Jaipur", coords: "26°54'N 75°47'E", icon: "🕌",
+        memory: "La Città Rosa, un caleidoscopio di palazzi, colori intensi e meraviglia.",
+        category: "Viaggi", rarity: 3, value: 2, size: 1,
+        hint: "Oggi si vola in Laos! Morbida oscurità per sognare ad alta quota mentre attraversiamo i fusi orari."
       },
       {
-        day: 27, date: "2027-01-20", label: "20 Gen", chapter: "Laos & Cambogia",
-        city: "Vientiane", country: "Laos • Sul Fiume Mekong", coords: "17°58'N 102°37'E", icon: "🛕",
-        memory: "Il primo respiro sul Mekong, tra templi dorati e quiete laotiana.",
-        category: "Sorpresa Segreta", rarity: "Epico", value: "🪙🪙🪙",
-        bulk: "Avvolto nel mistero d'Oriente", bonus: "+100 Meraviglia Esotica",
-        riddle: "Siamo finalmente in Laos: questo incantesimo si svelerà dal vivo lungo le rive del Mekong."
+        day: 27, date: "2027-01-20", label: "20 Gen", chapter: "Laos",
+        city: "Varanasi", coords: "25°19'N 82°58'E", icon: "🪔",
+        memory: "L'alba sul fiume sacro, i ghat senza tempo e un'emozione che resta incisa dentro.",
+        category: "Sorpresa Segreta", rarity: 4, value: 3, size: 2,
+        hint: "Siamo finalmente in Oriente: questo sigillo custodisce un mistero che scoprirai direttamente lungo il cammino."
       },
       {
-        day: 28, date: "2027-01-21", label: "21 Gen", chapter: "Laos & Cambogia",
-        city: "Vang Vieng", country: "Laos • Montagne Carsiche & Lagune", coords: "18°55'N 102°26'E", icon: "🏞️",
-        memory: "Montagne carsiche nella bruma mattutina, lagune turchesi e pura avventura.",
-        category: "Sorpresa Segreta", rarity: "Epico", value: "🪙🪙🪙",
-        bulk: "Segreto custodito in zaino", bonus: "+100 Spirito d'Avventura",
-        riddle: "Tra picchi verdi che sembrano dipinti ad inchiostro, una sorpresa che ancora non puoi immaginare."
+        day: 28, date: "2027-01-21", label: "21 Gen", chapter: "Laos",
+        city: "Vientiane", coords: "17°58'N 102°36'E", icon: "🛕",
+        memory: "I templi dorati lungo il Mekong: il presente del nostro viaggio scrive un nuovo ricordo.",
+        category: "Sorpresa Segreta", rarity: 4, value: 3, size: 2,
+        hint: "Tra le rive del Mekong ti attende una nuova sorpresa ancora avvolta nel segreto."
       },
       {
-        day: 29, date: "2027-01-22", label: "22 Gen", chapter: "Laos & Cambogia",
-        city: "Luang Prabang", country: "Laos • Lanterne & Monaci all'Alba", coords: "19°53'N 102°08'E", icon: "🏮",
-        memory: "Monaci all'alba, lanterne di seta e la perla più poetica del Laos.",
-        category: "Sorpresa Segreta", rarity: "Epico", value: "🪙🪙🪙",
-        bulk: "Ultima vigilia dei vent'anni", bonus: "+100 Attesa Magica",
-        riddle: "L'ultimo tramonto prima dei 30, nel cuore più antico e spirituale del nostro viaggio."
+        day: 29, date: "2027-01-22", label: "22 Gen", chapter: "Laos",
+        city: "Vang Vieng", coords: "18°55'N 102°26'E", icon: "🏞️",
+        memory: "Montagne carsiche avvolte nella bruma, lagune turchesi e la vigilia dei tuoi trent'anni.",
+        category: "Sorpresa Segreta", rarity: 4, value: 4, size: 2,
+        hint: "Manca un solo battito di ciglia al grande traguardo: l'incantesimo della vigilia sta per compiersi."
       },
       {
-        day: 30, date: "2027-01-23", label: "23 Gen", chapter: "Laos & Cambogia", special: true,
-        city: "Luang Prabang & Cambogia", country: "Indocina • Il Traguardo dei 30 Anni", coords: "13°24'N 103°52'E", icon: "👑",
-        memory: "Il traguardo d'oro dei tuoi 30 anni tra la magia del Laos e i templi millenari della Cambogia!",
-        category: "Gran Finale 30", rarity: "Leggendario", value: "👑 Fuori Scala",
-        bulk: "Il tesoro finale della Mappa", bonus: "+3000 Buon 30° Compleanno!",
-        riddle: "Trenta città, trenta giorni, un nuovo meraviglioso decennio: buon compleanno Costanza!",
-        deliveryNote: "Buon 30° Compleanno Costanza! Mostra l'ultimo sigillo d'oro per la sorpresa finale."
+        day: 30, date: "2027-01-23", label: "23 Gen", chapter: "Laos", special: true,
+        city: "Luang Prabang", coords: "19°53'N 102°08'E", icon: "👑",
+        memory: "Tra lanterne, monaci all'alba e due fiumi che si incontrano: qui iniziano i tuoi meravigliosi 30 anni!",
+        category: "Speciale 30° Compleanno", rarity: 5, value: 5, size: 2,
+        hint: "Buon 30° Compleanno, Costanza! L'ultimo sigillo d'oro si spezza a Luang Prabang per la sorpresa finale."
       }
     ];
 
     /* =========================================
-       UTILITÀ RARITÀ
+       UTILITÀ SCALE 1-5 (RARITÀ, VALORE, GRANDEZZA) & CATEGORIE
        ========================================= */
-    function getRarityClass(rarity) {
-      const r = (rarity || "").toLowerCase();
-      if (r === "leggendario") return "rarity-leggendario";
-      if (r === "epico") return "rarity-epico";
-      if (r === "raro") return "rarity-raro";
-      return "rarity-comune";
+    function getCategoryClass(category) {
+      const c = (category || "").toLowerCase();
+      if (c.includes("viaggi")) return "cat-viaggi";
+      if (c.includes("buoni")) return "cat-buoni";
+      if (c.includes("oggetti")) return "cat-oggetti";
+      if (c.includes("indossare")) return "cat-indossare";
+      if (c.includes("esperienze")) return "cat-esperienze";
+      if (c.includes("beauty")) return "cat-beauty";
+      if (c.includes("speciale")) return "cat-speciale";
+      return "cat-segreta";
     }
 
-    function getRarityDot(rarity) {
-      const r = (rarity || "").toLowerCase();
-      if (r === "leggendario") return "🟡";
-      if (r === "epico") return "🟣";
-      if (r === "raro") return "🔵";
-      return "🟤";
+    function renderRarityDots(score, mini = false) {
+      const n = Math.max(1, Math.min(5, Number(score) || 1));
+      if (mini) {
+        let html = `<span class="mini-dots" aria-label="Rarità ${n} su 5" title="Rarità ${n}/5">`;
+        for (let i = 1; i <= 5; i++) {
+          html += `<span class="mini-dot ${i <= n ? "filled" : ""}"></span>`;
+        }
+        return html + `</span>`;
+      }
+      let html = `<span class="dots-scale" aria-label="Rarità ${n} su 5">`;
+      for (let i = 1; i <= 5; i++) {
+        html += `<span class="rarity-dot ${i <= n ? "filled" : ""}"></span>`;
+      }
+      return html + `</span>`;
+    }
+
+    function renderSymbolScale(score, symbol, label) {
+      const n = Math.max(1, Math.min(5, Number(score) || 1));
+      let html = `<span class="symbol-scale" aria-label="${label}: ${n} su 5">`;
+      for (let i = 1; i <= 5; i++) {
+        html += `<span class="sym-unit ${i <= n ? "on" : "off"}">${symbol}</span>`;
+      }
+      return html + `</span>`;
     }
 
     /* =========================================
@@ -2223,7 +2240,7 @@
       const btn = document.getElementById("btn-preview-dates");
       btn.textContent = previewMode
         ? "Torna al blocco reale per data"
-        : "Sblocca tutte le date (Modalità Test)";
+        : "Sblocca tutte le date (Anteprima)";
       btn.classList.toggle("active-mode", previewMode);
       renderMap();
     }
@@ -2289,6 +2306,7 @@
           </svg>`;
       }
       // Laos & Cambogia: Templi Khmer / Stupa & fiume Mekong
+      // Laos: Stupa dorati, montagne carsiche & fiume Mekong
       return `
         <svg viewBox="0 0 240 80" fill="none" stroke="#2a1c11" stroke-width="1.5" stroke-linecap="round">
           <path d="M55 66 L55 49 Q63 31 71 49 L71 66"/>
@@ -2311,7 +2329,7 @@
       const chapters = [
         { id: "chapter-sicilia", name: "Sicilia", title: "Sicilia", dates: "25 Dicembre – 1 Gennaio", icon: "🌋" },
         { id: "chapter-milano", name: "Milano", title: "Milano", dates: "2 Gennaio – 18 Gennaio", icon: "🏙️" },
-        { id: "chapter-laos", name: "Laos & Cambogia", title: "Laos & Cambogia", dates: "19 Gennaio – 23 Gennaio", icon: "🛕" }
+        { id: "chapter-laos", name: "Laos", title: "Laos", dates: "19 Gennaio – 23 Gennaio", icon: "🛕" }
       ];
 
       let openedCount = 0;
@@ -2335,10 +2353,9 @@
 
           let stateClass = "locked";
           let pinSymbol = "🔒";
-          let titleHTML = "Tappa Sigillata — ???";
+          let titleHTML = "Sigillato";
           let subHTML = "";
-          const rarClass = getRarityClass(stopData.rarity);
-          const rarDot = getRarityDot(stopData.rarity);
+          const catClass = getCategoryClass(stopData.category);
 
           if (dateReached && !broken) {
             stateClass = "ready";
@@ -2349,9 +2366,9 @@
             stateClass = "opened";
             pinSymbol = stopData.icon;
             titleHTML = stopData.city;
-            subHTML = `<div class="stop-sub">${stopData.country}</div>`;
+            subHTML = `<div class="stop-sub"><span class="cat-pill ${catClass}">${stopData.category}</span></div>`;
           } else {
-            subHTML = `<div class="stop-sub">${stopData.category}</div>`;
+            subHTML = `<div class="stop-sub">Mezzanotte del ${stopData.label}</div>`;
           }
 
           const isRedeemed = stopData.isVoucher && redeemedVouchers[stopData.day];
@@ -2373,7 +2390,7 @@
               <div class="stop-label">
                 <div class="stop-date">
                   <span>${stopData.label}</span>
-                  <span class="rarity-pill ${rarClass}">${rarDot} ${stopData.rarity}</span>
+                  ${broken ? renderRarityDots(stopData.rarity, true) : ""}
                   ${redeemedBadgeHTML}
                 </div>
                 <div class="stop-title">${titleHTML}</div>
@@ -2558,24 +2575,18 @@
       activeModalStop = stopData;
       const unlocked = isDayUnlocked(stopData.date);
       const broken = unlocked && isSealBroken(stopData.day);
-      const rarClass = getRarityClass(stopData.rarity);
-      const rarDot = getRarityDot(stopData.rarity);
 
-      document.getElementById("modal-badge").textContent = `Tappa ${stopData.day} di 30 — ${stopData.label}`;
+      document.getElementById("modal-badge").textContent = `Tappa ${stopData.day} — ${stopData.label} • Capitolo ${stopData.chapter}`;
       const container = document.getElementById("modal-dynamic-content");
 
       if (!unlocked) {
-        // STATO 1: Ancora sigillato (Nessuno spoiler sulla Città né sull'indizio completo!)
+        // STATO 1: Ancora sigillato (solo data e avviso mezzanotte, zero spoiler)
         container.innerHTML = `
-          <div style="font-size: 2.8rem; margin: 6px 0;">🔒</div>
-          <h2 class="city-name" style="margin-bottom: 8px;">Sigillo ancora intatto</h2>
-          <p class="city-memory" style="margin-bottom: 12px;">
-            La città del cuore e l'indizio di questo giorno restano avvolti nell'incantesimo fino allo scoccare della mezzanotte.
+          <div style="font-size: 2.8rem; margin: 8px 0;">🔒</div>
+          <h2 class="city-name" style="margin-bottom: 8px;">Sigillo del ${stopData.label}</h2>
+          <p class="city-memory" style="margin-bottom: 14px;">
+            La mezzanotte di questo giorno non è ancora scoccata: la città della tua storia e l'identikit del regalo restano celati sotto la ceralacca.
           </p>
-          <div class="locked-teaser-grid">
-            <span class="teaser-chip">📦 ${stopData.category}</span>
-            <span class="rarity-pill ${rarClass}" style="font-size: 0.7rem; padding: 5px 11px;">${rarDot} Rarità: ${stopData.rarity}</span>
-          </div>
           <div class="countdown-box" id="modal-live-countdown">
             ⏳ Mancano ${formatCountdown(stopData.date)} alla mezzanotte del ${stopData.label}
           </div>
@@ -2584,21 +2595,17 @@
         // STATO 2: Cerimonia di rottura del sigillo in ceralacca 3D
         container.innerHTML = `
           <h2 class="city-name" style="margin-bottom: 6px;">Il Sigillo del ${stopData.label}</h2>
-          <p class="city-memory">Una città della tua storia e un nuovo mistero attendono sotto la ceralacca...</p>
-          <div class="locked-teaser-grid" style="margin-top: 10px;">
-            <span class="teaser-chip">📦 ${stopData.category}</span>
-            <span class="rarity-pill ${rarClass}">${rarDot} ${stopData.rarity}</span>
-          </div>
+          <p class="city-memory">Una città importante della tua vita e l'identikit segreto del regalo ti attendono sotto la ceralacca...</p>
           <div class="wax-ceremony-wrap">
             <button class="big-wax-seal ${stopData.special ? "special-gold" : ""}" id="wax-break-btn" onclick="breakSealCeremony(${stopData.day})">
               <span class="big-wax-emblem">C &bull; ${stopData.day}</span>
               <span class="big-wax-sub">${stopData.special ? "Sigillo d'Oro" : "Spezza Sigillo"}</span>
             </button>
-            <div class="wax-prompt">✨ Tocca la ceralacca per spezzare l'incantesimo ✨</div>
+            <div class="wax-prompt">✨ Tocca il sigillo di ceralacca per spezzarlo ✨</div>
           </div>
         `;
       } else {
-        // STATO 3: Città + Scheda Identikit del Pacchetto
+        // STATO 3: Città + Scheda Identikit del Regalo
         renderOpenedStopContent(stopData, false);
       }
 
@@ -2633,8 +2640,7 @@
     function renderOpenedStopContent(stopData, animateReveal) {
       const container = document.getElementById("modal-dynamic-content");
       const animClass = animateReveal ? "reveal-animate" : "";
-      const rarClass = getRarityClass(stopData.rarity);
-      const rarDot = getRarityDot(stopData.rarity);
+      const catClass = getCategoryClass(stopData.category);
 
       let bottomActionHTML = "";
       if (stopData.isVoucher) {
@@ -2642,62 +2648,65 @@
         if (redeemedDate) {
           bottomActionHTML = `
             <div class="voucher-section">
-              <div class="ink-stamp-overlay" id="voucher-stamp-badge">✓ BUONO RISCATTATO ♥ &bull; ${redeemedDate}</div>
+              <div class="ink-stamp-overlay" id="voucher-stamp-badge">RISCATTATO ♥ ${redeemedDate}</div>
               <button class="undo-stamp-btn" onclick="unredeemVoucher(${stopData.day})">Annulla timbro</button>
             </div>
           `;
         } else {
           bottomActionHTML = `
             <div class="voucher-section">
-              <button class="btn-redeem-voucher" onclick="redeemVoucher(${stopData.day})">✒️ Timbra Buono Riscattato ♥</button>
+              <button class="btn-redeem-voucher" onclick="redeemVoucher(${stopData.day})">✒️ Timbra buono come riscattato</button>
             </div>
           `;
         }
-      } else {
-        const customNote = stopData.deliveryNote || "Mostra questo sigillo spezzato per ricevere il tuo regalo del giorno!";
-        bottomActionHTML = `<div class="hand-delivery-note">🎁 ${customNote}</div>`;
       }
 
       container.innerHTML = `
         <div class="${animClass}">
           <!-- 1. Cartolina della Città di Costanza -->
           <div class="city-postcard">
+            <div style="font-size: 2.3rem; line-height: 1; margin-bottom: 6px;">${stopData.icon}</div>
+            <h2 class="city-name" style="margin-bottom: 4px;">${stopData.city}</h2>
             <div class="coords-tag">🧭 ${stopData.coords}</div>
-            <div class="city-header-row">
-              <span class="city-icon">${stopData.icon}</span>
-              <h2 class="city-name">${stopData.city}</h2>
-            </div>
-            <div class="city-country">${stopData.country}</div>
-            <p class="city-memory">«${stopData.memory}»</p>
+            <p class="city-memory" style="margin-top: 6px;">«${stopData.memory}»</p>
           </div>
 
-          <!-- 2. Scheda Identikit Segreto del Regalo (Zero Spoiler) -->
+          <!-- 2. Scheda Identikit Segreto del Regalo (Griglia 2x2: Categoria, Rarità, Valore Stimato, Grandezza) -->
           <div class="artifact-card">
             <div class="artifact-header">
               <span class="artifact-heading-title">📜 Identikit Segreto del Regalo</span>
-              <span class="rarity-pill ${rarClass}">${rarDot} ${stopData.rarity}</span>
             </div>
 
             <div class="stats-grid">
               <div class="stat-box">
                 <div class="stat-label">Categoria</div>
-                <div class="stat-val">${stopData.category}</div>
+                <div class="stat-val">
+                  <span class="cat-pill ${catClass}">${stopData.category}</span>
+                </div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">Rarità</div>
+                <div class="stat-val">
+                  ${renderRarityDots(stopData.rarity, false)}
+                </div>
               </div>
               <div class="stat-box">
                 <div class="stat-label">Valore Stimato</div>
-                <div class="stat-val">${stopData.value}</div>
+                <div class="stat-val">
+                  ${renderSymbolScale(stopData.value, "🪙", "Valore Stimato")}
+                </div>
               </div>
-              <div class="stat-box" style="grid-column: 1 / -1;">
-                <div class="stat-label">Ingombro Fisico</div>
-                <div class="stat-val">${stopData.bulk}</div>
+              <div class="stat-box">
+                <div class="stat-label">Grandezza</div>
+                <div class="stat-val">
+                  ${renderSymbolScale(stopData.size, "📦", "Grandezza")}
+                </div>
               </div>
             </div>
 
-            <div class="bonus-bar">✨ Bonus Magico: ${stopData.bonus}</div>
-
             <div class="riddle-box">
-              <strong>Indizio Enigmatico</strong>
-              «${stopData.riddle}»
+              <strong>Indizio del Giorno</strong>
+              «${stopData.hint}»
             </div>
 
             ${bottomActionHTML}
