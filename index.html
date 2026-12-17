@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Mappa dei 30 Anni</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@400;600;700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --parchment-light: #f4e7c5;
+      --parchment-base: #e6d2a2;
+      --parchment-dark: #c9ab73;
+      --ink: #2b1d12;
+      --ink-faded: #5c432d;
+      --wax-red: #7a1c1c;
+      --wax-gold: #b88a2d;
+      --border-ink: #3e2b1d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Crimson Pro', Georgia, serif;
+      background-color: #1c130d;
+      background-image: radial-gradient(circle at center, #2d1f14 0%, #120b07 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    /* Schermata Login / Password */
+    #lock-screen {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, #2b1d12 0%, #110a06 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    #lock-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .lock-card {
+      background: linear-gradient(145deg, var(--parchment-light), var(--parchment-base));
+      border: 3px double var(--border-ink);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), inset 0 0 40px rgba(139, 98, 43, 0.25);
+      border-radius: 6px;
+      max-width: 420px;
+      width: 100%;
+      padding: 36px 28px;
+      text-align: center;
+      position: relative;
+    }
+
+    .lock-card h1 {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.7rem;
+      color: var(--ink);
+      margin-bottom: 12px;
+      letter-spacing: 1px;
+    }
+
+    .lock-quote {
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--ink-faded);
+      margin-bottom: 24px;
+      line-height: 1.4;
+    }
+
+    .lock-input {
+      width: 100%;
+      padding: 12px 16px;
+      font-family: 'Cinzel', serif;
+      font-size: 1rem;
+      text-align: center;
+      background: rgba(255, 248, 230, 0.7);
+      border: 2px solid var(--border-ink);
+      border-radius: 4px;
+      color: var(--ink);
+      margin-bottom: 14px;
+      outline: none;
+    }
+
+    .lock-input:focus {
+      border-color: var(--wax-red);
+      box-shadow: 0 0 8px rgba(122, 28, 28, 0.3);
+    }
+
+    .btn-seal {
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      letter-spacing: 1px;
+      background: var(--wax-red);
+      color: #f9eccf;
+      border: 2px solid #4a0e0e;
+      padding: 12px 28px;
+      font-size: 1rem;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .btn-seal:hover {
+      background: #912222;
+      transform: translateY(-1px);
+    }
+
+    .error-msg {
+      color: var(--wax-red);
+      font-weight: 600;
+      font-size: 0.95rem;
+      min-height: 22px;
+      margin-top: 10px;
+    }
+
+    /* Contenitore Mappa Principale */
+    #map-container {
+      width: 100%;
+      max-width: 960px;
+      background-color: var(--parchment-base);
+      background-image: 
+        radial-gradient(rgba(160, 118, 54, 0.18) 1px, transparent 0),
+        radial-gradient(circle at 20% 20%, rgba(255, 250, 235, 0.65), transparent 55%),
+        radial-gradient(circle at 80% 80%, rgba(166, 128, 69, 0.25), transparent 55%);
+      background-size: 24px 24px, 100% 100%, 100% 100%;
+      border: 4px double var(--border-ink);
+      border-radius: 8px;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.85), inset 0 0 60px rgba(102, 70, 32, 0.35);
+      padding: 28px 20px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header.map-header {
+      text-align: center;
+      border-bottom: 2px dashed rgba(62, 43, 29, 0.45);
+      padding-bottom: 20px;
+      margin-bottom: 26px;
+    }
+
+    header.map-header .subtitle-top {
+      font-family: 'Cinzel', serif;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--wax-red);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    header.map-header h1 {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(1.7rem, 4.5vw, 2.7rem);
+      color: var(--ink);
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    header.map-header p {
+      font-size: 1.1rem;
+      font-style: italic;
+      color: var(--ink-faded);
+      max-width: 600px;
+      margin: 0 auto 16px;
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      max-width: 420px;
+      margin: 0 auto;
+    }
+
+    .progress-label {
+      font-family: 'Cinzel', serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 12px;
+      background: rgba(62, 43, 29, 0.18);
+      border: 1px solid var(--border-ink);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--wax-red), var(--wax-gold));
+      transition: width 0.5s ease;
+    }
+
+    /* Sezioni Tappe */
+    .chapter {
+      margin-bottom: 34px;
+    }
+
+    .chapter-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid rgba(62, 43, 29, 0.35);
+      padding-bottom: 6px;
+    }
+
+    .chapter-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .chapter-dates {
+      font-family: 'Cinzel', serif;
+      font-size: 0.85rem;
+      color: var(--wax-red);
+      margin-left: auto;
+      font-weight: 600;
+    }
+
+    .grid-days {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 14px;
+    }
+
+    /* Card Singolo Giorno */
+    .day-node {
+      background: rgba(248, 236, 206, 0.72);
+      border: 1.5px solid var(--border-ink);
+      border-radius: 6px;
+      padding: 14px 12px;
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 135px;
+    }
+
+    .day-node:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 16px rgba(43, 29, 18, 0.22);
+      background: rgba(255, 246, 224, 0.92);
+    }
+
+    .day-node.locked {
+      background: rgba(210, 186, 140, 0.45);
+      border-style: dashed;
+      opacity: 0.85;
+    }
+
+    .day-node.unlocked {
+      border: 2px solid var(--wax-red);
+      box-shadow: 0 3px 10px rgba(122, 28, 28, 0.16);
+    }
+
+    .day-node.special {
+      border: 2px solid var(--wax-gold);
+      background: linear-gradient(145deg, #fbf0d3, #ead093);
+    }
+
+    .node-date {
+      font-family: 'Cinzel', serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink-faded);
+      letter-spacing: 0.5px;
+    }
+
+    .node-seal {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      margin: 8px 0;
+      border: 2px solid var(--border-ink);
+      background: #e9d7ab;
+    }
+
+    .day-node.unlocked .node-seal {
+      background: var(--wax-red);
+      color: #f9eccf;
+      border-color: #4a0e0e;
+    }
+
+    .day-node.special .node-seal {
+      background: var(--wax-gold);
+      color: #2b1d12;
+      border-color: #6b4e16;
+    }
+
+    .node-status {
+      font-size: 0.85rem;
+      font-style: italic;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .rarity-stars {
+      font-size: 0.72rem;
+      color: var(--wax-gold);
+      letter-spacing: 1px;
+      margin-top: 4px;
+    }
+
+    /* Modale Dettaglio Giorno */
+    #modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 10, 6, 0.82);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 900;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    #modal-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-card {
+      background: linear-gradient(155deg, var(--parchment-light), var(--parchment-base));
+      border: 3px double var(--border-ink);
+      border-radius: 8px;
+      max-width: 460px;
+      width: 100%;
+      padding: 30px 26px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 10px;
+      right: 14px;
+      background: none;
+      border: none;
+      font-size: 1.8rem;
+      color: var(--ink-faded);
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .modal-badge {
+      font-family: 'Cinzel', serif;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--wax-red);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .modal-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.5rem;
+      color: var(--ink);
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+
+    .modal-icon {
+      font-size: 2.8rem;
+      margin: 10px 0 14px;
+    }
+
+    .modal-body {
+      font-size: 1.15rem;
+      line-height: 1.5;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+
+    .modal-note {
+      background: rgba(122, 28, 28, 0.08);
+      border-left: 3px solid var(--wax-red);
+      padding: 10px 14px;
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--ink-faded);
+      text-align: left;
+      border-radius: 0 4px 4px 0;
+    }
+
+    /* Footer */
+    footer.map-footer {
+      text-align: center;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 2px dashed rgba(62, 43, 29, 0.4);
+      font-size: 0.92rem;
+      color: var(--ink-faded);
+    }
+
+    .btn-preview {
+      margin-top: 12px;
+      background: transparent;
+      border: 1px dashed var(--border-ink);
+      color: var(--ink-faded);
+      font-family: 'Cinzel', serif;
+      font-size: 0.75rem;
+      padding: 6px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+
+    .btn-preview:hover {
+      background: rgba(62, 43, 29, 0.1);
+      color: var(--ink);
+    }
+
+    @media (max-width: 520px) {
+      .grid-days {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .chapter-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+      }
+      .chapter-dates {
+        margin-left: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SCHERMATA DI BLOCCO PASSWORD -->
+  <div id="lock-screen">
+    <div class="lock-card">
+      <h1>La Mappa dei 30 Anni</h1>
+      <p class="lock-quote">«Giuro solennemente di non avere buone intenzioni...<br>ma solo 30 sorprese per te.»</p>
+      <input type="password" id="pwd-input" class="lock-input" placeholder="Pronuncia la parola d'ordine..." autocomplete="off">
+      <br>
+      <button class="btn-seal" onclick="checkPassword()">Svela la Mappa</button>
+      <div class="error-msg" id="error-msg"></div>
+    </div>
+  </div>
+
+  <!-- CONTENUTO PRINCIPALE MAPPA -->
+  <main id="map-container">
+    <header class="map-header">
+      <div class="subtitle-top">Sicilia &bull; Milano &bull; Laos &amp; Cambogia</div>
+      <h1>La Mappa dei 30 Anni</h1>
+      <p>Trenta sigilli, un solo viaggio. Ogni giorno, alla mezzanotte, un nuovo incantesimo si svelerà sul percorso verso i tuoi trent'anni.</p>
+      <div class="progress-wrap">
+        <div class="progress-label" id="progress-label">Sigilli aperti: 0 / 30</div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+    </header>
+
+    <div id="chapters-root"></div>
+
+    <footer class="map-footer">
+      <p><em>«Fatto il misfatto!»</em> &mdash; Buon 30° Compleanno ❤️</p>
+      <button class="btn-preview" id="toggle-preview" onclick="togglePreviewMode()">Attiva modalità anteprima (sblocca tutto)</button>
+    </footer>
+  </main>
+
+  <!-- MODALE APERTURA GIORNO -->
+  <div id="modal-overlay" onclick="closeModal(event)">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+      <div class="modal-badge" id="modal-badge"></div>
+      <div class="modal-icon" id="modal-icon"></div>
+      <h2 class="modal-title" id="modal-title"></h2>
+      <p class="modal-body" id="modal-body"></p>
+      <div class="modal-note" id="modal-note"></div>
+    </div>
+  </div>
+
+  <script>
+    const PASSWORD_SEGRETA = "CocoCompleanno30";
+    let previewMode = false;
+
+    const gifts = [
+      // TAPPA 1: SICILIA
+      { day: 1, date: "2026-12-25", label: "25 Dic", chapter: "Sicilia", icon: "📸", rarity: 4, cat: "Oggetti & Foto", title: "Macchina fotografica istantanea", hint: "Per fermare il tempo e gli incantesimi su carta.", note: "Buon Natale! Il primo grande tassello per documentare questo mese.", special: true },
+      { day: 2, date: "2026-12-26", label: "26 Dic", chapter: "Sicilia", icon: "🧳", rarity: 2, cat: "Oggetti & Foto", title: "Custodia per la fotocamera", hint: "Ogni artefatto magico merita una buona protezione.", note: "Pronta da mettere al collo per ogni avventura." },
+      { day: 3, date: "2026-12-27", label: "27 Dic", chapter: "Sicilia", icon: "⚡", rarity: 2, cat: "Buono Speciale", title: "Buono: Maratona Harry Potter", hint: "Stasera decidi tu: coperta, divano e bacchette.", note: "Valido per vedere obbligatoriamente insieme un film di Harry Potter (senza lamentele!)." },
+      { day: 4, date: "2026-12-28", label: "28 Dic", chapter: "Sicilia", icon: "🏜️", rarity: 3, cat: "Oggetti & Foto", title: "Libro di Dune", hint: "Tra sabbie infinite, spezia e nuovi mondi da esplorare.", note: "Una lettura epica per iniziare a viaggiare con la mente." },
+      { day: 5, date: "2026-12-29", label: "29 Dic", chapter: "Sicilia", icon: "🧦", rarity: 1, cat: "Relax & Calore", title: "Un paio di calze", hint: "Un piccolo incantesimo per tenere al caldo i piedi.", note: "Perché anche gli elfi domestici sanno quanto contano le calze!" },
+      { day: 6, date: "2026-12-30", label: "30 Dic", chapter: "Sicilia", icon: "🧣", rarity: 2, cat: "Relax & Calore", title: "Scaldanaso", hint: "Sembra buffo, ma quando arriva il vento del Nord ti salverà.", note: "Da testare subito contro il freddo!" },
+      { day: 7, date: "2026-12-31", label: "31 Dic", chapter: "Sicilia", icon: "✨", rarity: 3, cat: "Relax & Calore", title: "Completino intimo", hint: "Per chiudere l'anno e iniziarne uno nuovo nel modo migliore.", note: "Buon Capodanno!" },
+      { day: 8, date: "2027-01-01", label: "1 Gen", chapter: "Sicilia", icon: "💇‍♀️", rarity: 2, cat: "Buono Speciale", title: "Buono: Asciugatura capelli", hint: "Zero fatica oggi: ci penso io.", note: "Riscattabile quando non hai proprio voglia di prendere il phon." },
+
+      // TAPPA 2: MILANO
+      { day: 9, date: "2027-01-02", label: "2 Gen", chapter: "Milano", icon: "🎭", rarity: 3, cat: "Esperienza", title: "Spettacolo Sigfrido Ranucci", hint: "Spegni il telefono: si va a teatro.", note: "Diario di un trapezista — Appuntamento: Lunedì 4 Gennaio 2027 al Teatro Carcano (Milano)." },
+      { day: 10, date: "2027-01-03", label: "3 Gen", chapter: "Milano", icon: "🦙", rarity: 2, cat: "Relax & Calore", title: "Cappellino lama", hint: "Morbido, caldo e decisamente unico.", note: "Perfetto per affrontare il rientro a Milano!" },
+      { day: 11, date: "2027-01-04", label: "4 Gen", chapter: "Milano", icon: "🧹", rarity: 3, cat: "Buono Speciale", title: "Buono: Oggi sono Cenerentola", hint: "24 ore di relax assoluto per te, lavoro duro per me.", note: "24 ore di faccende di casa fatte interamente da me!" },
+      { day: 12, date: "2027-01-05", label: "5 Gen", chapter: "Milano", icon: "🎞️", rarity: 2, cat: "Oggetti & Foto", title: "Pellicole per fotocamera istantanea", hint: "Senza queste la magia del primo giorno si ferma.", note: "Scorta di ricordi pronti per essere scattati." },
+      { day: 13, date: "2027-01-06", label: "6 Gen", chapter: "Milano", icon: "🎨", rarity: 3, cat: "Esperienza", title: "Mostra: Dalì e la Moda", hint: "Un tuffo nel surrealismo tra arte e stile.", note: "Biglietti a data libera per la mostra a Milano." },
+      { day: 14, date: "2027-01-07", label: "7 Gen", chapter: "Milano", icon: "🥶", rarity: 2, cat: "Relax & Calore", title: "Balaclava (passamontagna)", hint: "Armatura ufficiale contro la nebbia e il gelo milanese.", note: "Caldo assicurato per le passeggiate di gennaio." },
+      { day: 15, date: "2027-01-08", label: "8 Gen", chapter: "Milano", icon: "🕯️", rarity: 3, cat: "Esperienza", title: "Concerto Candlelight (Coldplay)", hint: "Musica, archi e centinaia di candele.", note: "Tributo ai Coldplay — Appuntamento: Domenica 10 Gennaio 2027 a Milano." },
+      { day: 16, date: "2027-01-09", label: "9 Gen", chapter: "Milano", icon: "💆‍♀️", rarity: 3, cat: "Buono Speciale", title: "Buono: Massaggio completo", hint: "Via la stanchezza, spazio solo al relax.", note: "Da riscattare in una serata tranquilla a scelta." },
+      { day: 17, date: "2027-01-10", label: "10 Gen", chapter: "Milano", icon: "🌌", rarity: 3, cat: "Esperienza", title: "Serata al Planetario", hint: "Una serata con il naso all'insù tra le stelle.", note: "Evento prenotato per Venerdì 15 Gennaio 2027 a Milano!" },
+      { day: 18, date: "2027-01-11", label: "11 Gen", chapter: "Milano", icon: "🍿", rarity: 2, cat: "Esperienza", title: "Cinema: Cambiare l'acqua ai fiori", hint: "Buio in sala, storia emozionante e popcorn.", note: "In sala dal 5 gennaio — da vedere insieme prima della partenza!" },
+      { day: 19, date: "2027-01-12", label: "12 Gen", chapter: "Milano", icon: "⚖️", rarity: 3, cat: "Esperienza", title: "The Jury Experience", hint: "Stasera il verdetto dipende anche da te.", note: "Esperienza interattiva immersiva in tribunale." },
+      { day: 20, date: "2027-01-13", label: "13 Gen", chapter: "Milano", icon: "💅", rarity: 2, cat: "Esperienza", title: "Manicure completa", hint: "Un momento di cura tutto per te prima del grande volo.", note: "Da prenotare tra il 14 e il 17 gennaio prima di partire." },
+      { day: 21, date: "2027-01-14", label: "14 Gen", chapter: "Milano", icon: "🧴", rarity: 2, cat: "Relax & Calore", title: "Crema mani Grown Alchemist", hint: "Una coccola idratante da tenere sempre in borsa.", note: "Salva-mani contro il freddo e l'aria secca dell'aereo." },
+      { day: 22, date: "2027-01-15", label: "15 Gen", chapter: "Milano", icon: "♨️", rarity: 2, cat: "Relax & Calore", title: "Borsa dell'acqua calda", hint: "Il miglior alleato per le serate sul divano a Milano.", note: "Pronta per riscaldarti ogni sera d'inverno." },
+      { day: 23, date: "2027-01-16", label: "16 Gen", chapter: "Milano", icon: "🎻", rarity: 3, cat: "Esperienza", title: "Auditorium: Nati per la Musica", hint: "Un biglietto che ci aspetta dopo il rientro dall'Oriente.", note: "Appuntamento: Sabato 6 Marzo 2027 ore 18:00 all'Auditorium." },
+      { day: 24, date: "2027-01-17", label: "17 Gen", chapter: "Milano", icon: "🛂", rarity: 3, cat: "Oggetti & Foto", title: "Porta passaporto Harry Potter", hint: "La valigia è quasi chiusa: i documenti sono al sicuro.", note: "Domani si decolla verso il Laos!" },
+
+      // TAPPA 3: LAOS & CAMBOGIA
+      { day: 25, date: "2027-01-18", label: "18 Gen", chapter: "Laos & Cambogia", icon: "✈️", rarity: 2, cat: "Relax & Calore", title: "Patch occhi & Mascherina sonno", hint: "Il kit perfetto per sopravvivere alle ore di volo.", note: "Buon viaggio verso l'Oriente!" },
+      { day: 26, date: "2027-01-19", label: "19 Gen", chapter: "Laos & Cambogia", icon: "🏷️", rarity: 2, cat: "Oggetti & Foto", title: "Etichetta valigia Harry Potter", hint: "Perché il nostro bagaglio non si perda mai.", note: "Pronta per tutti gli spostamenti tra Laos e Cambogia." },
+      { day: 27, date: "2027-01-20", label: "20 Gen", chapter: "Laos & Cambogia", icon: "📖", rarity: 3, cat: "Oggetti & Foto", title: "Album per foto istantanee", hint: "Un luogo fisico dove custodire i ricordi di questo viaggio.", note: "Pronto da riempire con le foto di Laos e Cambogia." },
+      { day: 28, date: "2027-01-21", label: "21 Gen", chapter: "Laos & Cambogia", icon: "❓", rarity: 2, cat: "In arrivo", title: "Sorpresa in arrivo...", hint: "L'incantesimo non è ancora completo.", note: "Slot ancora da svelare!" },
+      { day: 29, date: "2027-01-22", label: "22 Gen", chapter: "Laos & Cambogia", icon: "❓", rarity: 3, cat: "In arrivo", title: "Sorpresa in arrivo...", hint: "Manca solo un giorno al grande traguardo.", note: "Slot ancora da svelare!" },
+      { day: 30, date: "2027-01-23", label: "23 Gen", chapter: "Laos & Cambogia", icon: "👑", rarity: 4, cat: "30° Compleanno", title: "Buon 30° Compleanno!", hint: "L'ultimo sigillo d'oro di questa mappa.", note: "Sorpresa finale del tuo trentesimo compleanno!", special: true }
+    ];
+
+    function checkPassword() {
+      const input = document.getElementById("pwd-input").value.trim();
+      const err = document.getElementById("error-msg");
+      if (input.toLowerCase() === PASSWORD_SEGRETA.toLowerCase()) {
+        document.getElementById("lock-screen").classList.add("hidden");
+        localStorage.setItem("mappa30_unlocked", "true");
+        err.textContent = "";
+      } else {
+        err.textContent = "La parola d'ordine non è corretta! Riprova...";
+      }
+    }
+
+    document.getElementById("pwd-input").addEventListener("keypress", function(e) {
+      if (e.key === "Enter") checkPassword();
+    });
+
+    if (localStorage.getItem("mappa30_unlocked") === "true") {
+      document.getElementById("lock-screen").classList.add("hidden");
+    }
+
+    function isDayUnlocked(dateStr) {
+      if (previewMode) return true;
+      const today = new Date();
+      const target = new Date(dateStr + "T00:00:00");
+      return today >= target;
+    }
+
+    function togglePreviewMode() {
+      previewMode = !previewMode;
+      const btn = document.getElementById("toggle-preview");
+      btn.textContent = previewMode ? "Torna al blocco automatico per data" : "Attiva modalità anteprima (sblocca tutto)";
+      renderMap();
+    }
+
+    function renderMap() {
+      const root = document.getElementById("chapters-root");
+      root.innerHTML = "";
+
+      const chapters = [
+        { name: "Sicilia", dates: "25 Dicembre – 1 Gennaio", icon: "🌋" },
+        { name: "Milano", dates: "2 Gennaio – 17 Gennaio", icon: "🏙️" },
+        { name: "Laos & Cambogia", dates: "18 Gennaio – 23 Gennaio", icon: "🛕" }
+      ];
+
+      let unlockedCount = 0;
+
+      chapters.forEach(ch => {
+        const section = document.createElement("section");
+        section.className = "chapter";
+
+        const header = document.createElement("div");
+        header.className = "chapter-header";
+        header.innerHTML = `
+          <div class="chapter-title">${ch.icon} ${ch.name}</div>
+          <div class="chapter-dates">${ch.dates}</div>
+        `;
+        section.appendChild(header);
+
+        const grid = document.createElement("div");
+        grid.className = "grid-days";
+
+        gifts.filter(g => g.chapter === ch.name).forEach(gift => {
+          const unlocked = isDayUnlocked(gift.date);
+          if (unlocked) unlockedCount++;
+
+          const node = document.createElement("div");
+          node.className = `day-node ${unlocked ? "unlocked" : "locked"} ${gift.special ? "special" : ""}`;
+          const stars = "★".repeat(gift.rarity);
+
+          node.innerHTML = `
+            <div class="node-date">Giorno ${gift.day} &bull; ${gift.label}</div>
+            <div class="node-seal">${unlocked ? gift.icon : "🔒"}</div>
+            <div class="node-status">${unlocked ? gift.title : "Sigillato"}</div>
+            <div class="rarity-stars">${stars}</div>
+          `;
+
+          node.addEventListener("click", () => openModal(gift, unlocked));
+          grid.appendChild(node);
+        });
+
+        section.appendChild(grid);
+        root.appendChild(section);
+      });
+
+      document.getElementById("progress-label").textContent = `Sigilli aperti: ${unlockedCount} / 30`;
+      document.getElementById("progress-fill").style.width = `${(unlockedCount / 30) * 100}%`;
+    }
+
+    function openModal(gift, unlocked) {
+      document.getElementById("modal-badge").textContent = `Giorno ${gift.day} — ${gift.label} (${gift.chapter})`;
+      if (unlocked) {
+        document.getElementById("modal-icon").textContent = gift.icon;
+        document.getElementById("modal-title").textContent = gift.title;
+        document.getElementById("modal-body").textContent = gift.hint;
+        document.getElementById("modal-note").textContent = gift.note;
+        document.getElementById("modal-note").style.display = "block";
+      } else {
+        document.getElementById("modal-icon").textContent = "🔒";
+        document.getElementById("modal-title").textContent = "Ancora sigillato!";
+        document.getElementById("modal-body").textContent = `Indizio per il ${gift.label}: "${gift.hint}"`;
+        document.getElementById("modal-note").textContent = "Torna alla mezzanotte di questo giorno per spezzare il sigillo.";
+        document.getElementById("modal-note").style.display = "block";
+      }
+      document.getElementById("modal-overlay").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("modal-overlay").classList.remove("open");
+    }
+
+    renderMap();
+  </script>
+</body>
+</html>
