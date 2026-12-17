@@ -483,4 +483,287 @@
     }
 
     .modal-note {
-      background: rgba(1
+      background: rgba(122,28,28,0.08);
+      border-left: 3px solid var(--wax-red);
+      padding: 10px 14px;
+      font-size: 1rem;
+      color: var(--ink-soft);
+      text-align: left;
+    }
+
+    footer.map-footer {
+      text-align: center;
+      margin-top: 26px;
+      padding-top: 16px;
+      border-top: 1px dashed rgba(42,28,17,0.4);
+      position: relative;
+      z-index: 2;
+      color: var(--ink-soft);
+    }
+
+    .btn-preview {
+      margin-top: 10px;
+      background: transparent;
+      border: 1px dashed var(--ink);
+      color: var(--ink-soft);
+      font-family: 'Cinzel', serif;
+      font-size: 0.74rem;
+      padding: 6px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+
+    .btn-preview:hover {
+      background: rgba(42,28,17,0.08);
+      color: var(--ink);
+    }
+
+    @media (max-width: 520px) {
+      .compass { display: none; }
+      .stop-inner { max-width: 92%; }
+      .seal-pin { width: 50px; height: 50px; font-size: 1.3rem; }
+      .map-stop.special .seal-pin { width: 58px; height: 58px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Schermata Password -->
+  <div id="lock-screen">
+    <div class="lock-parchment">
+      <h1>La Mappa dei 30 Anni</h1>
+      <p class="lock-quote">«Giuro solennemente di non avere buone intenzioni...<br>ma solo 30 sorprese per te.»</p>
+      <input type="password" id="pwd-input" class="ink-input" placeholder="Pronuncia la parola d'ordine..." autocomplete="off">
+      <br>
+      <button class="btn-wax" onclick="checkPassword()">Svela la Mappa</button>
+      <div class="error-msg" id="error-msg"></div>
+    </div>
+  </div>
+
+  <!-- Pergamena Principale -->
+  <main id="map-sheet">
+    <!-- Rosa dei venti SVG -->
+    <svg class="compass" viewBox="0 0 100 100" fill="none" stroke="#2a1c11" stroke-width="1.5">
+      <circle cx="50" cy="50" r="42" stroke-dasharray="3 3"/>
+      <circle cx="50" cy="50" r="34"/>
+      <polygon points="50,6 56,44 50,50 44,44" fill="#2a1c11"/>
+      <polygon points="50,94 56,56 50,50 44,56"/>
+      <polygon points="6,50 44,44 50,50 44,56"/>
+      <polygon points="94,50 56,44 50,50 56,56" fill="#7a1c1c"/>
+      <text x="46" y="18" font-family="Cinzel" font-size="9" fill="#2a1c11" stroke="none" font-weight="bold">N</text>
+    </svg>
+
+    <header class="map-header">
+      <div class="ribbon">Sicilia &bull; Milano &bull; Laos &amp; Cambogia</div>
+      <h1>La Mappa dei 30 Anni</h1>
+      <p>Segui il percorso tratteggiato attraverso tre terre lontane. Ogni giorno, allo scoccare della mezzanotte, un nuovo sigillo si spezzerà.</p>
+      <div class="progress-wrap">
+        <div class="progress-label" id="progress-label">Sigilli aperti: 0 / 30</div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+    </header>
+
+    <div class="trail-canvas" id="trail-canvas">
+      <svg class="trail-svg" id="trail-svg"></svg>
+      <div id="map-nodes-root"></div>
+    </div>
+
+    <footer class="map-footer">
+      <p><em>«Fatto il misfatto!»</em> &mdash; Buon 30° Compleanno</p>
+      <button class="btn-preview" id="toggle-preview" onclick="togglePreviewMode()">Attiva modalità anteprima (sblocca tutto)</button>
+    </footer>
+  </main>
+
+  <!-- Modale -->
+  <div id="modal-overlay" onclick="closeModal()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+      <div class="modal-badge" id="modal-badge"></div>
+      <div class="modal-icon" id="modal-icon"></div>
+      <h2 class="modal-title" id="modal-title"></h2>
+      <p class="modal-body" id="modal-body"></p>
+      <div class="modal-note" id="modal-note"></div>
+    </div>
+  </div>
+
+  <script>
+    const PASSWORD_SEGRETA = "CocoCompleanno30";
+    let previewMode = false;
+
+    const gifts = [
+      // SICILIA
+      { day: 1, date: "2026-12-25", label: "25 Dic", chapter: "Sicilia", icon: "📸", title: "Macchina fotografica istantanea", hint: "Per fermare il tempo e gli incantesimi su carta.", note: "Buon Natale! Il primo grande tassello per documentare questo mese.", special: true },
+      { day: 2, date: "2026-12-26", label: "26 Dic", chapter: "Sicilia", icon: "🧳", title: "Custodia per la fotocamera", hint: "Ogni artefatto magico merita una buona protezione.", note: "Pronta da mettere al collo per ogni avventura." },
+      { day: 3, date: "2026-12-27", label: "27 Dic", chapter: "Sicilia", icon: "⚡", title: "Buono: Maratona Harry Potter", hint: "Stasera decidi tu: coperta, divano e bacchette.", note: "Valido per vedere obbligatoriamente insieme un film di Harry Potter." },
+      { day: 4, date: "2026-12-28", label: "28 Dic", chapter: "Sicilia", icon: "🏜️", title: "Libro di Dune", hint: "Tra sabbie infinite, spezia e nuovi mondi da esplorare.", note: "Una lettura epica per iniziare a viaggiare con la mente." },
+      { day: 5, date: "2026-12-29", label: "29 Dic", chapter: "Sicilia", icon: "🧦", title: "Un paio di calze", hint: "Un piccolo incantesimo per tenere al caldo i piedi.", note: "Perché anche gli elfi domestici sanno quanto contano le calze!" },
+      { day: 6, date: "2026-12-30", label: "30 Dic", chapter: "Sicilia", icon: "🧣", title: "Scaldanaso", hint: "Sembra buffo, ma col vento del Nord ti salverà.", note: "Da testare subito contro il freddo!" },
+      { day: 7, date: "2026-12-31", label: "31 Dic", chapter: "Sicilia", icon: "✨", title: "Completino intimo", hint: "Per chiudere l'anno e iniziarne uno nuovo nel modo migliore.", note: "Buon Capodanno!" },
+      { day: 8, date: "2027-01-01", label: "1 Gen", chapter: "Sicilia", icon: "💇‍♀️", title: "Buono: Asciugatura capelli", hint: "Zero fatica oggi: ci penso io.", note: "Riscattabile quando non hai proprio voglia di prendere il phon." },
+
+      // MILANO
+      { day: 9, date: "2027-01-02", label: "2 Gen", chapter: "Milano", icon: "🎭", title: "Spettacolo Sigfrido Ranucci", hint: "Spegni il telefono: si va a teatro.", note: "Diario di un trapezista — Lunedì 4 Gennaio 2027 al Teatro Carcano." },
+      { day: 10, date: "2027-01-03", label: "3 Gen", chapter: "Milano", icon: "🦙", title: "Cappellino lama", hint: "Morbido, caldo e decisamente unico.", note: "Perfetto per affrontare il rientro a Milano!" },
+      { day: 11, date: "2027-01-04", label: "4 Gen", chapter: "Milano", icon: "🧹", title: "Buono: Oggi sono Cenerentola", hint: "24 ore di relax assoluto per te.", note: "24 ore di faccende di casa fatte interamente da me!" },
+      { day: 12, date: "2027-01-05", label: "5 Gen", chapter: "Milano", icon: "🎞️", title: "Pellicole istantanee", hint: "Senza queste la magia del primo giorno si ferma.", note: "Scorta di ricordi pronti per essere scattati." },
+      { day: 13, date: "2027-01-06", label: "6 Gen", chapter: "Milano", icon: "🎨", title: "Mostra: Dalì e la Moda", hint: "Un tuffo nel surrealismo tra arte e stile.", note: "Biglietti a data libera per la mostra a Milano." },
+      { day: 14, date: "2027-01-07", label: "7 Gen", chapter: "Milano", icon: "🥶", title: "Balaclava (passamontagna)", hint: "Armatura ufficiale contro il gelo milanese.", note: "Caldo assicurato per le passeggiate di gennaio." },
+      { day: 15, date: "2027-01-08", label: "8 Gen", chapter: "Milano", icon: "🕯️", title: "Candlelight: Tributo Coldplay", hint: "Musica, archi e centinaia di candele.", note: "Domenica 10 Gennaio 2027 a Milano." },
+      { day: 16, date: "2027-01-09", label: "9 Gen", chapter: "Milano", icon: "💆‍♀️", title: "Buono: Massaggio completo", hint: "Via la stanchezza, spazio solo al relax.", note: "Da riscattare in una serata tranquilla a scelta." },
+      { day: 17, date: "2027-01-10", label: "10 Gen", chapter: "Milano", icon: "🌌", title: "Serata al Planetario", hint: "Con il naso all'insù tra le stelle.", note: "Prenotato per Venerdì 15 Gennaio 2027 a Milano." },
+      { day: 18, date: "2027-01-11", label: "11 Gen", chapter: "Milano", icon: "🍿", title: "Cinema: Cambiare l'acqua ai fiori", hint: "Buio in sala, emozione e popcorn.", note: "In sala dal 5 gennaio — da vedere prima della partenza!" },
+      { day: 19, date: "2027-01-12", label: "12 Gen", chapter: "Milano", icon: "⚖️", title: "The Jury Experience", hint: "Stasera il verdetto dipende anche da te.", note: "Esperienza interattiva immersiva in tribunale." },
+      { day: 20, date: "2027-01-13", label: "13 Gen", chapter: "Milano", icon: "💅", title: "Manicure completa", hint: "Un momento di cura prima del grande volo.", note: "Da prenotare tra il 14 e il 17 gennaio." },
+      { day: 21, date: "2027-01-14", label: "14 Gen", chapter: "Milano", icon: "🧴", title: "Crema mani Grown Alchemist", hint: "Una coccola idratante sempre in borsa.", note: "Salva-mani contro il freddo e l'aria dell'aereo." },
+      { day: 22, date: "2027-01-15", label: "15 Gen", chapter: "Milano", icon: "♨️", title: "Borsa dell'acqua calda", hint: "Il miglior alleato per le serate sul divano.", note: "Pronta per riscaldarti ogni sera d'inverno." },
+      { day: 23, date: "2027-01-16", label: "16 Gen", chapter: "Milano", icon: "🎻", title: "Auditorium: Nati per la Musica", hint: "Un biglietto che ci aspetta dopo l'Oriente.", note: "Sabato 6 Marzo 2027 ore 18:00 all'Auditorium." },
+      { day: 24, date: "2027-01-17", label: "17 Gen", chapter: "Milano", icon: "🛂", title: "Porta passaporto Harry Potter", hint: "Valigia quasi chiusa: documenti al sicuro.", note: "Domani si decolla verso il Laos!" },
+
+      // LAOS & CAMBOGIA
+      { day: 25, date: "2027-01-18", label: "18 Gen", chapter: "Laos & Cambogia", icon: "✈️", title: "Patch occhi & Mascherina", hint: "Kit perfetto per le ore di volo.", note: "Buon viaggio verso l'Oriente!" },
+      { day: 26, date: "2027-01-19", label: "19 Gen", chapter: "Laos & Cambogia", icon: "🏷️", title: "Etichetta valigia Harry Potter", hint: "Perché il bagaglio non si perda mai.", note: "Pronta per Laos e Cambogia." },
+      { day: 27, date: "2027-01-20", label: "20 Gen", chapter: "Laos & Cambogia", icon: "📖", title: "Album per foto istantanee", hint: "Per custodire i ricordi di questo viaggio.", note: "Da riempire con le foto di Laos e Cambogia." },
+      { day: 28, date: "2027-01-21", label: "21 Gen", chapter: "Laos & Cambogia", icon: "❓", title: "Sorpresa in arrivo...", hint: "L'incantesimo non è ancora completo.", note: "Slot ancora da svelare!" },
+      { day: 29, date: "2027-01-22", label: "22 Gen", chapter: "Laos & Cambogia", icon: "❓", title: "Sorpresa in arrivo...", hint: "Manca solo un giorno al grande traguardo.", note: "Slot ancora da svelare!" },
+      { day: 30, date: "2027-01-23", label: "23 Gen", chapter: "Laos & Cambogia", icon: "👑", title: "Buon 30° Compleanno!", hint: "L'ultimo sigillo d'oro di questa mappa.", note: "Sorpresa finale del tuo trentesimo compleanno!", special: true }
+    ];
+
+    function checkPassword() {
+      const input = document.getElementById("pwd-input").value.trim();
+      const err = document.getElementById("error-msg");
+      if (input.toLowerCase() === PASSWORD_SEGRETA.toLowerCase()) {
+        document.getElementById("lock-screen").classList.add("hidden");
+        localStorage.setItem("mappa30_unlocked", "true");
+        err.textContent = "";
+        setTimeout(drawTrailPath, 100);
+      } else {
+        err.textContent = "La parola d'ordine non è corretta! Riprova...";
+      }
+    }
+
+    document.getElementById("pwd-input").addEventListener("keypress", e => {
+      if (e.key === "Enter") checkPassword();
+    });
+
+    if (localStorage.getItem("mappa30_unlocked") === "true") {
+      document.getElementById("lock-screen").classList.add("hidden");
+    }
+
+    function isDayUnlocked(dateStr) {
+      if (previewMode) return true;
+      return new Date() >= new Date(dateStr + "T00:00:00");
+    }
+
+    function togglePreviewMode() {
+      previewMode = !previewMode;
+      document.getElementById("toggle-preview").textContent = previewMode
+        ? "Torna al blocco automatico per data"
+        : "Attiva modalità anteprima (sblocca tutto)";
+      renderMap();
+    }
+
+    function renderMap() {
+      const root = document.getElementById("map-nodes-root");
+      root.innerHTML = "";
+
+      const chapters = [
+        { name: "Sicilia", dates: "25 Dicembre – 1 Gennaio", icon: "🌋" },
+        { name: "Milano", dates: "2 Gennaio – 17 Gennaio", icon: "🏙️" },
+        { name: "Laos & Cambogia", dates: "18 Gennaio – 23 Gennaio", icon: "🛕" }
+      ];
+
+      let unlockedCount = 0;
+
+      chapters.forEach(ch => {
+        const banner = document.createElement("div");
+        banner.className = "region-banner";
+        banner.innerHTML = `<span>${ch.dates}</span><h2>${ch.icon} ${ch.name}</h2>`;
+        root.appendChild(banner);
+
+        gifts.filter(g => g.chapter === ch.name).forEach(gift => {
+          const unlocked = isDayUnlocked(gift.date);
+          if (unlocked) unlockedCount++;
+
+          const side = gift.special ? "center" : (gift.day % 2 === 1 ? "left" : "right");
+          const stop = document.createElement("div");
+          stop.className = `map-stop ${side} ${unlocked ? "unlocked" : "locked"} ${gift.special ? "special" : ""}`;
+
+          stop.innerHTML = `
+            <div class="stop-inner">
+              <div class="seal-pin">
+                ${unlocked ? gift.icon : "🔒"}
+                <span class="seal-num">${gift.day}</span>
+              </div>
+              <div class="stop-label">
+                <div class="stop-date">${gift.label}</div>
+                <div class="stop-title">${unlocked ? gift.title : "Sigillato"}</div>
+              </div>
+            </div>
+          `;
+
+          stop.addEventListener("click", () => openModal(gift, unlocked));
+          root.appendChild(stop);
+        });
+      });
+
+      document.getElementById("progress-label").textContent = `Sigilli aperti: ${unlockedCount} / 30`;
+      document.getElementById("progress-fill").style.width = `${(unlockedCount / 30) * 100}%`;
+
+      requestAnimationFrame(drawTrailPath);
+    }
+
+    function drawTrailPath() {
+      const canvas = document.getElementById("trail-canvas");
+      const svg = document.getElementById("trail-svg");
+      const pins = Array.from(canvas.querySelectorAll(".seal-pin"));
+      if (pins.length < 2) return;
+
+      const cRect = canvas.getBoundingClientRect();
+      svg.setAttribute("viewBox", `0 0 ${cRect.width} ${cRect.height}`);
+
+      const points = pins.map(pin => {
+        const r = pin.getBoundingClientRect();
+        return {
+          x: r.left - cRect.left + r.width / 2,
+          y: r.top - cRect.top + r.height / 2
+        };
+      });
+
+      let d = `M ${points[0].x} ${points[0].y}`;
+      for (let i = 1; i < points.length; i++) {
+        const prev = points[i - 1];
+        const curr = points[i];
+        const midY = (prev.y + curr.y) / 2;
+        d += ` C ${prev.x} ${midY}, ${curr.x} ${midY}, ${curr.x} ${curr.y}`;
+      }
+
+      svg.innerHTML = `<path d="${d}" fill="none" stroke="#4a321f" stroke-width="3" stroke-dasharray="8 8" stroke-linecap="round" opacity="0.55"/>`;
+    }
+
+    function openModal(gift, unlocked) {
+      document.getElementById("modal-badge").textContent = `Tappa ${gift.day} — ${gift.label} (${gift.chapter})`;
+      if (unlocked) {
+        document.getElementById("modal-icon").textContent = gift.icon;
+        document.getElementById("modal-title").textContent = gift.title;
+        document.getElementById("modal-body").textContent = gift.hint;
+        document.getElementById("modal-note").textContent = gift.note;
+      } else {
+        document.getElementById("modal-icon").textContent = "🔒";
+        document.getElementById("modal-title").textContent = "Ancora sigillato!";
+        document.getElementById("modal-body").textContent = `Indizio per il ${gift.label}: "${gift.hint}"`;
+        document.getElementById("modal-note").textContent = "Torna alla mezzanotte di questo giorno per spezzare il sigillo.";
+      }
+      document.getElementById("modal-overlay").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("modal-overlay").classList.remove("open");
+    }
+
+    window.addEventListener("resize", drawTrailPath);
+    renderMap();
+  </script>
+</body>
+</html>
