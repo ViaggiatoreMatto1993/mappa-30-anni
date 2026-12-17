@@ -548,6 +548,30 @@
       border-color: #fff0c2;
     }
 
+    .builder-date-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 9px;
+      font-family: 'Cinzel', serif;
+      font-size: 0.71rem;
+      color: #f4e8c9;
+    }
+
+    .builder-date-input {
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--parchment-1);
+      color: var(--ink);
+      border: 1.5px solid var(--wax-gold);
+      border-radius: 6px;
+      padding: 4px 8px;
+      cursor: pointer;
+    }
+
     /* =========================================
        SCALE A SIMBOLI & PALLINI (1-5) E CATEGORIE
        ========================================= */
@@ -1669,10 +1693,17 @@
     <!-- Pannello Segreto del Costruttore (nascosto per evitare spoiler accidentali) -->
     <div id="secret-builder-bar">
       <div class="builder-title">⚙️ Pannello Segreto del Costruttore</div>
+      <div class="builder-date-row">
+        <label for="sim-date-input">📅 Data simulata:</label>
+        <input type="date" id="sim-date-input" class="builder-date-input" min="2026-12-20" max="2027-01-31" onchange="setSimulatedDate(this.value)">
+        <span id="builder-effective-date"></span>
+      </div>
       <div class="builder-actions">
-        <button class="btn-builder" id="btn-preview-dates" onclick="togglePreviewDates()">Sblocca tutte le date (Anteprima)</button>
-        <button class="btn-builder" onclick="revealAllSealsPreview()">Rompi tutti i sigilli per test</button>
-        <button class="btn-builder" onclick="resetBrokenSeals()">Richiudi sigilli spezzati &amp; resetta test</button>
+        <button class="btn-builder" id="btn-sim-25dec" onclick="setSimulatedDate('2026-12-25')">Prova 25 Dic</button>
+        <button class="btn-builder" id="btn-sim-26dec" onclick="setSimulatedDate('2026-12-26')">Prova 26 Dic (25 già aperto!)</button>
+        <button class="btn-builder" id="btn-sim-19jan" onclick="setSimulatedDate('2027-01-19')">Prova 19 Gen (Laos)</button>
+        <button class="btn-builder" id="btn-unlock-all" onclick="activateUnlockAllMode()">Apri tutti i 30 sigilli</button>
+        <button class="btn-builder" onclick="resetToRealDateAndClearToday()">Torna a data reale &amp; Resetta click di oggi</button>
         <button class="btn-builder" onclick="closeBuilderBar()">Chiudi pannello</button>
       </div>
     </div>
@@ -1683,7 +1714,7 @@
       <p>Da Natale al tuo compleanno: ogni mezzanotte un nuovo sigillo rivela una città importante della tua storia e l'identikit misterioso del regalo che riceverai ogni giorno.</p>
 
       <div class="progress-wrap">
-        <div class="progress-label" id="progress-label">Sigilli spezzati: 0 / 30</div>
+        <div class="progress-label" id="progress-label">Sigilli aperti: 0 / 30</div>
         <div class="progress-bar">
           <div class="progress-fill" id="progress-fill"></div>
         </div>
@@ -1696,9 +1727,9 @@
 
       <!-- Salto rapido ai 3 capitoli del mese -->
       <nav class="chapter-nav" aria-label="Capitoli della mappa">
-        <button class="chapter-chip" onclick="scrollToChapter('chapter-sicilia')">🌋 Sicilia (25 Dic – 1 Gen)</button>
-        <button class="chapter-chip" onclick="scrollToChapter('chapter-milano')">🏙️ Milano (2 Gen – 18 Gen)</button>
-        <button class="chapter-chip" onclick="scrollToChapter('chapter-laos')">🛕 Laos (19 Gen – 23 Gen)</button>
+        <button class="chapter-chip" onclick="scrollToChapter('chapter-sicilia')">🌋 Sicilia</button>
+        <button class="chapter-chip" onclick="scrollToChapter('chapter-milano')">🏙️ Milano</button>
+        <button class="chapter-chip" onclick="scrollToChapter('chapter-laos')">🛕 Laos</button>
       </nav>
     </header>
 
@@ -1712,7 +1743,7 @@
       <p><em>«Fatto il misfatto!»</em> &mdash; Buon 30° Compleanno, Costanza</p>
       <div class="footer-actions">
         <button class="btn-mischief" onclick="openPassportModal()">🛂 Passaporto dei Luoghi</button>
-        <button class="btn-mischief" onclick="relockMap()">🪄 Fatto il misfatto (Richiudi Mappa)</button>
+        <button class="btn-mischief" onclick="relockMap()">🪄 Fatto il misfatto</button>
       </div>
     </footer>
   </main>
@@ -1750,7 +1781,8 @@
     const STORAGE_BROKEN_KEY = "mappa30_broken_seals";
     const STORAGE_VOUCHERS_KEY = "mappa30_vouchers";
 
-    let previewMode = false;
+    let unlockAllMode = false;
+    let simulatedDateStr = null; // YYYY-MM-DD se attiva simulazione dal pannello segreto
     let lumosActive = false;
     let soundEnabled = true;
     let activeModalStop = null;
@@ -1774,6 +1806,41 @@
     }
 
     /* =========================================
+       DATA LOCALE DEL DISPOSITIVO (MAI UTC / toISOString!)
+       ========================================= */
+    function getLocalTodayStr() {
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, "0");
+      const dd = String(now.getDate()).padStart(2, "0");
+      return `${yyyy}-${mm}-${dd}`;
+    }
+
+    function getEffectiveTodayStr() {
+      return simulatedDateStr || getLocalTodayStr();
+    }
+
+    /* =========================================
+       LOGICA DEI 3 STATI DELLE TAPPE:
+       - 'opened': unlockAllMode || stop.date < effectiveTodayStr (GIORNI PASSATI SEMPRE GIÀ APERTI IN AUTOMATICO!)
+                   || (stop.date === effectiveTodayStr && brokenSeals contiene stop.day)
+       - 'ready':  stop.date === effectiveTodayStr && non ancora spezzato oggi
+       - 'locked': stop.date > effectiveTodayStr
+       ========================================= */
+    function getStopState(stopData) {
+      if (unlockAllMode) return "opened";
+      const effectiveTodayStr = getEffectiveTodayStr();
+
+      if (stopData.date < effectiveTodayStr) {
+        return "opened";
+      }
+      if (stopData.date === effectiveTodayStr) {
+        return brokenSeals.includes(stopData.day) ? "opened" : "ready";
+      }
+      return "locked";
+    }
+
+    /* =========================================
        LE 30 TAPPE DELLA VITA DI COSTANZA (ZERO SPOILER!)
        ========================================= */
     const stops = [
@@ -1783,56 +1850,56 @@
         city: "Palermo", coords: "38°06'N 13°21'E", icon: "🌺",
         memory: "Dove tutto ha avuto inizio: la luce, il mare e la prima pagina della tua storia.",
         category: "Viaggi", rarity: 5, value: 4, size: 3,
-        hint: "Buon Natale! Il primo artefatto serve a fermare il tempo e trasformare gli attimi in qualcosa che puoi stringere tra le dita."
+        hint: "Un artefatto per fermare la luce e trasformare gli istanti di questo mese in ricordi tangibili."
       },
       {
         day: 2, date: "2026-12-26", label: "26 Dic", chapter: "Sicilia",
         city: "Prizzi", coords: "37°43'N 13°25'E", icon: "⛰️",
         memory: "Tra le montagne e le radici più autentiche, lassù dove l'aria profuma di casa e memoria.",
         category: "Viaggi", rarity: 3, value: 2, size: 2,
-        hint: "Ogni oggetto prezioso ha bisogno di una corazza fedele per seguirti ovunque senza temere urti."
+        hint: "Ogni reliquia preziosa ha bisogno di un'armatura su misura per viaggiare sempre con te."
       },
       {
         day: 3, date: "2026-12-27", label: "27 Dic", chapter: "Sicilia", isVoucher: true,
         city: "Terrasini", coords: "38°09'N 13°05'E", icon: "🌊",
         memory: "Il vento salmastro, gli scogli rossi e gli orizzonti aperti sul mare di Sicilia.",
         category: "Buoni", rarity: 4, value: 5, size: 1,
-        hint: "Preparati a impugnare le bacchette dal divano: stasera il programma lo detta la magia, senza diritto di replica."
+        hint: "Coperta, divano e bacchette pronte: stasera il programma magico lo comandi tu."
       },
       {
         day: 4, date: "2026-12-28", label: "28 Dic", chapter: "Sicilia",
         city: "Marsala", coords: "37°47'N 12°26'E", icon: "🌅",
         memory: "Tramonti infuocati sulle saline che sembrano appartenere a un altro pianeta.",
         category: "Oggetti", rarity: 3, value: 2, size: 2,
-        hint: "Tra dune sconfinate, profezie e mondi lontani: centinaia di pagine pronte a farti viaggiare con la mente."
+        hint: "Tra deserti infiniti, profezie e mondi lontani tutti da sfogliare."
       },
       {
         day: 5, date: "2026-12-29", label: "29 Dic", chapter: "Sicilia",
         city: "Napoli", coords: "40°51'N 14°16'E", icon: "🌋",
         memory: "Energia pura, vicoli vivi, calore umano e quella bellezza teatrale che non si dimentica.",
         category: "Da indossare", rarity: 2, value: 1, size: 1,
-        hint: "Un piccolo incantesimo morbido per tenere al caldo le estremità... farebbe felice qualsiasi elfo domestico!"
+        hint: "Anche un elfo domestico farebbe salti di gioia per questo piccolo abbraccio invernale."
       },
       {
         day: 6, date: "2026-12-30", label: "30 Dic", chapter: "Sicilia",
         city: "Roma", coords: "41°54'N 12°29'E", icon: "🏛️",
         memory: "Eterna, maestosa e piena di angoli in cui perdersi col naso all'insù.",
         category: "Da indossare", rarity: 4, value: 3, size: 2,
-        hint: "Pensato per non essere visto da tutti, ma perfetto per salutare l'anno che finisce con un tocco speciale."
+        hint: "Un tocco di charme segreto per salutare l'anno vecchio con un incantesimo speciale."
       },
       {
         day: 7, date: "2026-12-31", label: "31 Dic", chapter: "Sicilia",
         city: "Firenze", coords: "43°46'N 11°15'E", icon: "⚜️",
         memory: "L'arte ad ogni passo, i riflessi sull'Arno e l'eleganza senza tempo.",
         category: "Da indossare", rarity: 3, value: 1, size: 1,
-        hint: "Piccolo, buffo e insospettabilmente geniale: protegge l'unico punto del viso che rimane sempre scoperto al gelo."
+        hint: "Piccolo, buffo e insospettabilmente eroico quando l'aria d'inverno pizzica il viso."
       },
       {
         day: 8, date: "2027-01-01", label: "1 Gen", chapter: "Sicilia", isVoucher: true,
         city: "Ferrara", coords: "44°50'N 11°37'E", icon: "🚲",
         memory: "Nebbia poetica, mura antiche, mattoni rossi e silenzi pieni di fascino.",
         category: "Buoni", rarity: 4, value: 5, size: 1,
-        hint: "Iniziamo l'anno nuovo a fatica zero: tu ti siedi e ti rilassi, al getto caldo e alla piega penso io."
+        hint: "Inizia l'anno nuovo senza alzare un dito: al calore e alla piega perfetta ci penso io."
       },
 
       // CAPITOLO 2: MILANO (2 Gennaio – 18 Gennaio)
@@ -1841,119 +1908,119 @@
         city: "Parma", coords: "44°48'N 10°19'E", icon: "🎼",
         memory: "Raffinata, musicale e accogliente, una tappa preziosa lungo la via.",
         category: "Esperienze & Eventi", rarity: 4, value: 3, size: 1,
-        hint: "Si spengono le luci in sala e si apre il sipario: parole coraggiose in equilibrio come su un filo."
+        hint: "Si apre il sipario: voci libere e racconti in equilibrio sopra un palco milanese."
       },
       {
         day: 10, date: "2027-01-03", label: "3 Gen", chapter: "Milano",
         city: "Forlì", coords: "44°13'N 12°02'E", icon: "🌿",
         memory: "Giorni intensi, strade familiari e pezzi di vita che ti hanno portata fin qui.",
         category: "Da indossare", rarity: 3, value: 2, size: 2,
-        hint: "Morbido, caldissimo e con uno spirito decisamente andino pronto a proteggerti dal freddo cittadino."
+        hint: "Morbido, caldo e con uno spirito simpatico arrivato dritto dalle Ande."
       },
       {
         day: 11, date: "2027-01-04", label: "4 Gen", chapter: "Milano", isVoucher: true,
-        city: "Milano", coords: "45°27'N 09°11'E", icon: "🏙️",
+        city: "Milano", coords: "45°27'N 9°11'E", icon: "🏙️",
         memory: "La città del presente, delle corse, delle serate insieme e di casa nostra.",
         category: "Buoni", rarity: 5, value: 5, size: 1,
-        hint: "Per 24 ore intere non dovrai alzare un dito in casa: oggi il grembiule e la bacchetta delle faccende passano a me."
+        hint: "Per 24 ore intere la bacchetta delle faccende passa di mano: a te resta solo il meritato riposo."
       },
       {
         day: 12, date: "2027-01-05", label: "5 Gen", chapter: "Milano",
-        city: "Malaga", coords: "36°43'N 04°25'W", icon: "☀️",
+        city: "Malaga", coords: "36°43'N 4°25'W", icon: "☀️",
         memory: "Luce andalusa, palme sul mare e il sapore della libertà meridionale.",
-        category: "Esperienze & Eventi", rarity: 4, value: 3, size: 1,
-        hint: "Calici che roteano, profumi intensi e un brindisi guidato tutto da assaporare insieme."
+        category: "Esperienze & Eventi", rarity: 4, value: 4, size: 1,
+        hint: "Calici che tintinnano, profumi intensi e sfumature rosse e dorate tutte da assaporare."
       },
       {
         day: 13, date: "2027-01-06", label: "6 Gen", chapter: "Milano",
-        city: "Nerja", coords: "36°44'N 03°52'W", icon: "🏖️",
+        city: "Nerja", coords: "36°44'N 3°52'W", icon: "🏖️",
         memory: "Affacciata sul Balcón de Europa, sospesa tra bianco calce e blu profondo.",
         category: "Esperienze & Eventi", rarity: 4, value: 3, size: 1,
-        hint: "Orologi che si sciolgono, sogni ad occhi aperti ed eleganza fuori dagli schemi: un viaggio nel surrealismo."
+        hint: "Un incontro ravvicinato tra sogno surreale, arte visionaria e alta sartoria."
       },
       {
         day: 14, date: "2027-01-07", label: "7 Gen", chapter: "Milano",
-        city: "Siviglia", coords: "37°23'N 05°59'W", icon: "💃",
+        city: "Siviglia", coords: "37°23'N 5°59'W", icon: "💃",
         memory: "Profumo d'aranci amari, azulejos colorati e piazze che tolgono il fiato.",
         category: "Da indossare", rarity: 3, value: 2, size: 2,
-        hint: "Avvolge testa e collo come un'armatura morbida: il vento di gennaio non avrà alcuna possibilità."
+        hint: "Un cappuccio avvolgente per sfidare senza paura le giornate più rigide di gennaio."
       },
       {
         day: 15, date: "2027-01-08", label: "8 Gen", chapter: "Milano",
-        city: "Valencia", coords: "39°28'N 00°22'W", icon: "🍊",
+        city: "Valencia", coords: "39°28'N 0°22'W", icon: "🍊",
         memory: "Futuro e tradizione che danzano insieme sotto il sole del Mediterraneo.",
-        category: "Esperienze & Eventi", rarity: 4, value: 3, size: 1,
-        hint: "Centinaia di fiammelle tremolanti al buio e archi che suonano melodie capaci di far brillare le stelle."
+        category: "Esperienze & Eventi", rarity: 5, value: 4, size: 1,
+        hint: "Centinaia di fiammelle danzanti e archi dal vivo sulle melodie che fanno brillare le stelle."
       },
       {
         day: 16, date: "2027-01-09", label: "9 Gen", chapter: "Milano", isVoucher: true,
-        city: "Aberdeen", coords: "57°08'N 02°05'W", icon: "🏰",
-        memory: "Granito scintillante, vento del Mare del Nord e atmosfere scozzesi indimenticabili.",
-        category: "Buoni", rarity: 4, value: 5, size: 1,
-        hint: "Chiudi gli occhi e sciogli ogni tensione: ti aspetta una sessione completa di puro relax dalle spalle in giù."
+        city: "Edimburgo", coords: "55°57'N 3°11'W", icon: "⚡",
+        memory: "Guglie gotiche, vicoli di pietra che sanno di magia e storie scritte davanti a un tè caldo.",
+        category: "Buoni", rarity: 5, value: 5, size: 1,
+        hint: "Chiudi gli occhi e dimentica la fretta: una serata dedicata a sciogliere ogni stanchezza."
       },
       {
         day: 17, date: "2027-01-10", label: "10 Gen", chapter: "Milano",
-        city: "Inverness", coords: "57°28'N 04°13'W", icon: "🦌",
-        memory: "La porta delle Highlands, tra brughiere selvagge, fiumi e leggende antiche.",
+        city: "Aberdeen", coords: "57°08'N 2°05'W", icon: "🏰",
+        memory: "Granito scintillante, vento del Mare del Nord e atmosfere scozzesi indimenticabili.",
         category: "Esperienze & Eventi", rarity: 4, value: 2, size: 1,
-        hint: "Sotto una cupola stellata dove l'universo incontra l'armonia della musica."
+        hint: "Sotto una volta celeste, tra orbite lontane e armonie dell'universo."
       },
       {
         day: 18, date: "2027-01-11", label: "11 Gen", chapter: "Milano",
-        city: "Edimburgo", coords: "55°57'N 03°11'W", icon: "⚡",
-        memory: "Guglie gotiche, vicoli di pietra che sanno di magia e storie scritte davanti a un tè caldo.",
+        city: "Inverness", coords: "57°28'N 4°13'W", icon: "🦌",
+        memory: "La porta delle Highlands, tra brughiere selvagge, fiumi e leggende antiche.",
         category: "Esperienze & Eventi", rarity: 3, value: 2, size: 1,
-        hint: "Buio in sala, grande schermo e una storia poetica tratta da un romanzo amatissimo."
+        hint: "Luci spente in sala per lasciarsi emozionare da una storia delicata sul grande schermo."
       },
       {
         day: 19, date: "2027-01-12", label: "12 Gen", chapter: "Milano",
-        city: "Atene & Agistri", coords: "37°58'N 23°43'E", icon: "🏛️",
+        city: "Atene & Agistri", coords: "37°59'N 23°43'E", icon: "🏛️",
         memory: "Dalla storia millenaria dell'Acropoli alle acque cristalline di un'isola fuori dal tempo.",
-        category: "Viaggi", rarity: 3, value: 2, size: 3,
-        hint: "Uno scrigno di pagine bianche pronto a custodire tutti gli scatti del nostro grande viaggio in Laos."
+        category: "Viaggi", rarity: 4, value: 3, size: 3,
+        hint: "Uno scrigno di pagine pronte ad accogliere ogni istante impresso nel nostro prossimo grande viaggio."
       },
       {
         day: 20, date: "2027-01-13", label: "13 Gen", chapter: "Milano",
         city: "Copenaghen", coords: "55°40'N 12°34'E", icon: "🧜‍♀️",
         memory: "Case colorate sul canale, design nordico e tutta la magia dell'hygge.",
         category: "Beauty", rarity: 3, value: 3, size: 1,
-        hint: "Una coccola professionale per avere mani impeccabili prima di preparare i bagagli."
+        hint: "Una coccola di precisione e colore per avere mani impeccabili prima del decollo."
       },
       {
         day: 21, date: "2027-01-14", label: "14 Gen", chapter: "Milano",
-        city: "Porto", coords: "41°09'N 08°37'W", icon: "🍷",
+        city: "Porto", coords: "41°09'N 8°37'W", icon: "🍷",
         memory: "Ponti di ferro sul Douro, facciate di piastrelle azzurre e tramonti sull'oceano.",
-        category: "Beauty", rarity: 3, value: 2, size: 1,
-        hint: "Un elisir botanico profumatissimo da tenere sempre in borsa, perfetto contro il freddo e l'aria d'alta quota."
+        category: "Beauty", rarity: 4, value: 3, size: 1,
+        hint: "Una pozione botanica vellutata da portare sempre con te, dal gelo cittadino alle nuvole."
       },
       {
         day: 22, date: "2027-01-15", label: "15 Gen", chapter: "Milano",
-        city: "Lisbona", coords: "38°43'N 09°08'W", icon: "🚋",
+        city: "Lisbona", coords: "38°43'N 9°08'W", icon: "🚋",
         memory: "Tram gialli in salita, miradouros pieni di luce e quella dolce nostalgia che conquista il cuore.",
         category: "Oggetti", rarity: 2, value: 2, size: 3,
-        hint: "Il compagno più fedele e bollente per scaldare le ultime sere d'inverno sul divano."
+        hint: "Il rimedio più classico e avvolgente per trasformare il divano in un rifugio caldissimo."
       },
       {
         day: 23, date: "2027-01-16", label: "16 Gen", chapter: "Milano",
         city: "Berlino", coords: "52°31'N 13°24'E", icon: "🐻",
         memory: "Libera, creativa, vibrante e capace di reinventarsi ad ogni angolo.",
         category: "Esperienze & Eventi", rarity: 4, value: 3, size: 1,
-        hint: "Una promessa sinfonica che ci aspetterà al nostro rientro dall'Oriente, tra grandi accordi dal vivo."
+        hint: "Un appuntamento sinfonico che ci aspetta già in calendario per quando torneremo dall'Oriente."
       },
       {
         day: 24, date: "2027-01-17", label: "17 Gen", chapter: "Milano",
         city: "Taipei", coords: "25°02'N 121°33'E", icon: "🏮",
         memory: "Lanterne nella notte, mercati profumati e il primo grande abbraccio dell'Asia.",
         category: "Viaggi", rarity: 3, value: 2, size: 1,
-        hint: "Custodisce il documento più importante di tutti con uno stemma degno del binario 9 e ¾."
+        hint: "Emblemi magici a protezione del libretto che apre tutte le frontiere del mondo."
       },
       {
         day: 25, date: "2027-01-18", label: "18 Gen", chapter: "Milano",
         city: "Tainan", coords: "22°59'N 120°12'E", icon: "⛩️",
         memory: "Templi antichi, ritmi lenti e l'anima più autentica e spirituale dell'isola.",
-        category: "Viaggi", rarity: 3, value: 1, size: 1,
-        hint: "Ultima vigilia prima del decollo: si aggancia al bagaglio per far sì che trovi sempre la strada verso di te."
+        category: "Viaggi", rarity: 3, value: 2, size: 1,
+        hint: "Valigie chiuse alla vigilia della partenza: un segno incantato perché non smarriscano mai la rotta."
       },
 
       // CAPITOLO 3: LAOS (19 Gennaio – 23 Gennaio)
@@ -1962,35 +2029,35 @@
         city: "Jaipur", coords: "26°54'N 75°47'E", icon: "🕌",
         memory: "La Città Rosa, un caleidoscopio di palazzi, colori intensi e meraviglia.",
         category: "Viaggi", rarity: 3, value: 2, size: 1,
-        hint: "Oggi si vola in Laos! Morbida oscurità per sognare ad alta quota mentre attraversiamo i fusi orari."
+        hint: "Oggi si vola verso Est: morbida oscurità per sognare ad alta quota."
       },
       {
         day: 27, date: "2027-01-20", label: "20 Gen", chapter: "Laos",
         city: "Varanasi", coords: "25°19'N 82°58'E", icon: "🪔",
         memory: "L'alba sul fiume sacro, i ghat senza tempo e un'emozione che resta incisa dentro.",
-        category: "Sorpresa Segreta", rarity: 4, value: 3, size: 2,
-        hint: "Siamo finalmente in Oriente: questo sigillo custodisce un mistero che scoprirai direttamente lungo il cammino."
+        category: "Da aggiungere", rarity: 4, value: 3, size: 2,
+        hint: "Un incantesimo ancora segreto che prenderà forma lungo le strade dell'Oriente."
       },
       {
         day: 28, date: "2027-01-21", label: "21 Gen", chapter: "Laos",
-        city: "Vientiane", coords: "17°58'N 102°36'E", icon: "🛕",
+        city: "Vientiane", coords: "17°58'N 102°37'E", icon: "🛕",
         memory: "I templi dorati lungo il Mekong: il presente del nostro viaggio scrive un nuovo ricordo.",
-        category: "Sorpresa Segreta", rarity: 4, value: 3, size: 2,
-        hint: "Tra le rive del Mekong ti attende una nuova sorpresa ancora avvolta nel segreto."
+        category: "Da aggiungere", rarity: 4, value: 3, size: 2,
+        hint: "Sulle rive del Mekong, una nuova sorpresa attende di essere svelata dal vivo."
       },
       {
         day: 29, date: "2027-01-22", label: "22 Gen", chapter: "Laos",
         city: "Vang Vieng", coords: "18°55'N 102°26'E", icon: "🏞️",
         memory: "Montagne carsiche avvolte nella bruma, lagune turchesi e la vigilia dei tuoi trent'anni.",
-        category: "Sorpresa Segreta", rarity: 4, value: 4, size: 2,
-        hint: "Manca un solo battito di ciglia al grande traguardo: l'incantesimo della vigilia sta per compiersi."
+        category: "Da aggiungere", rarity: 4, value: 4, size: 2,
+        hint: "Tra profili carsici e tramonti dorati, l'ultimo passo prima dei tuoi trent'anni."
       },
       {
         day: 30, date: "2027-01-23", label: "23 Gen", chapter: "Laos", special: true,
         city: "Luang Prabang", coords: "19°53'N 102°08'E", icon: "👑",
         memory: "Tra lanterne, monaci all'alba e due fiumi che si incontrano: qui iniziano i tuoi meravigliosi 30 anni!",
-        category: "Speciale 30° Compleanno", rarity: 5, value: 5, size: 2,
-        hint: "Buon 30° Compleanno, Costanza! L'ultimo sigillo d'oro si spezza a Luang Prabang per la sorpresa finale."
+        category: "Speciale 30 Anni", rarity: 5, value: 5, size: 3,
+        hint: "Il trentesimo sigillo d'oro nel cuore del Laos: buon 30° compleanno, Costanza!"
       }
     ];
 
@@ -2218,6 +2285,27 @@
     let compassClicks = 0;
     let compassTimer = null;
 
+    function updateBuilderBarUI() {
+      const input = document.getElementById("sim-date-input");
+      const effSpan = document.getElementById("builder-effective-date");
+      const eff = getEffectiveTodayStr();
+      if (input) input.value = eff;
+      if (effSpan) {
+        if (unlockAllMode) {
+          effSpan.textContent = "Modalità: TUTTI I 30 SIGILLI APERTI";
+        } else if (simulatedDateStr) {
+          effSpan.textContent = `(Simulata: ${simulatedDateStr})`;
+        } else {
+          effSpan.textContent = `(Oggi reale: ${eff})`;
+        }
+      }
+
+      document.getElementById("btn-sim-25dec")?.classList.toggle("active-mode", !unlockAllMode && simulatedDateStr === "2026-12-25");
+      document.getElementById("btn-sim-26dec")?.classList.toggle("active-mode", !unlockAllMode && simulatedDateStr === "2026-12-26");
+      document.getElementById("btn-sim-19jan")?.classList.toggle("active-mode", !unlockAllMode && simulatedDateStr === "2027-01-19");
+      document.getElementById("btn-unlock-all")?.classList.toggle("active-mode", unlockAllMode);
+    }
+
     function handleCompassClick() {
       const compass = document.getElementById("compass-rose");
       compassClicks++;
@@ -2230,37 +2318,37 @@
         setTimeout(() => compass.classList.remove("spin-secret"), 700);
         const bar = document.getElementById("secret-builder-bar");
         bar.classList.toggle("visible");
+        updateBuilderBarUI();
         playSound("chime");
         requestAnimationFrame(drawTrailPath);
       }
     }
 
-    function togglePreviewDates() {
-      previewMode = !previewMode;
-      const btn = document.getElementById("btn-preview-dates");
-      btn.textContent = previewMode
-        ? "Torna al blocco reale per data"
-        : "Sblocca tutte le date (Anteprima)";
-      btn.classList.toggle("active-mode", previewMode);
+    function setSimulatedDate(dateStr) {
+      if (!dateStr) return;
+      unlockAllMode = false;
+      simulatedDateStr = dateStr;
+      closeModal();
+      updateBuilderBarUI();
+      playSound("lumos");
       renderMap();
     }
 
-    function revealAllSealsPreview() {
-      previewMode = true;
-      const btn = document.getElementById("btn-preview-dates");
-      btn.textContent = "Torna al blocco reale per data";
-      btn.classList.add("active-mode");
-      brokenSeals = stops.map(s => s.day);
-      saveJSON(STORAGE_BROKEN_KEY, brokenSeals);
+    function activateUnlockAllMode() {
+      unlockAllMode = true;
+      closeModal();
+      updateBuilderBarUI();
       playSound("special");
       renderMap();
     }
 
-    function resetBrokenSeals() {
+    function resetToRealDateAndClearToday() {
+      unlockAllMode = false;
+      simulatedDateStr = null;
       brokenSeals = [];
-      redeemedVouchers = {};
       saveJSON(STORAGE_BROKEN_KEY, brokenSeals);
-      saveJSON(STORAGE_VOUCHERS_KEY, redeemedVouchers);
+      closeModal();
+      updateBuilderBarUI();
       renderMap();
     }
 
@@ -2270,17 +2358,8 @@
     }
 
     /* =========================================
-       LOGICA DATE E ILLUSTRAZIONI WATERMARK SVG
+       ILLUSTRAZIONI WATERMARK SVG DEI 3 CAPITOLI
        ========================================= */
-    function isDayUnlocked(dateStr) {
-      if (previewMode) return true;
-      return new Date() >= new Date(dateStr + "T00:00:00");
-    }
-
-    function isSealBroken(dayNum) {
-      return brokenSeals.includes(dayNum);
-    }
-
     function getChapterWatermarkSVG(chapterName) {
       if (chapterName === "Sicilia") {
         // Etna, sole e onde mediterranee
@@ -2305,7 +2384,6 @@
             <line x1="28" y1="68" x2="212" y2="68"/>
           </svg>`;
       }
-      // Laos & Cambogia: Templi Khmer / Stupa & fiume Mekong
       // Laos: Stupa dorati, montagne carsiche & fiume Mekong
       return `
         <svg viewBox="0 0 240 80" fill="none" stroke="#2a1c11" stroke-width="1.5" stroke-linecap="round">
@@ -2347,23 +2425,20 @@
         root.appendChild(wm);
 
         stops.filter(s => s.chapter === ch.name).forEach(stopData => {
-          const dateReached = isDayUnlocked(stopData.date);
-          const broken = dateReached && isSealBroken(stopData.day);
-          if (broken) openedCount++;
+          const state = getStopState(stopData);
+          const isOpened = state === "opened";
+          if (isOpened) openedCount++;
 
-          let stateClass = "locked";
           let pinSymbol = "🔒";
           let titleHTML = "Sigillato";
           let subHTML = "";
           const catClass = getCategoryClass(stopData.category);
 
-          if (dateReached && !broken) {
-            stateClass = "ready";
+          if (state === "ready") {
             pinSymbol = stopData.special ? "👑" : "✉️";
-            titleHTML = "Sigillo pronto da spezzare ✨";
-            subHTML = `<div class="stop-sub">Tocca la ceralacca per svelare la città</div>`;
-          } else if (broken) {
-            stateClass = "opened";
+            titleHTML = "Pronto da spezzare ✨";
+            subHTML = `<div class="stop-sub">Tocca la ceralacca per svelare la città di oggi</div>`;
+          } else if (state === "opened") {
             pinSymbol = stopData.icon;
             titleHTML = stopData.city;
             subHTML = `<div class="stop-sub"><span class="cat-pill ${catClass}">${stopData.category}</span></div>`;
@@ -2372,14 +2447,14 @@
           }
 
           const isRedeemed = stopData.isVoucher && redeemedVouchers[stopData.day];
-          const redeemedBadgeHTML = (broken && isRedeemed)
+          const redeemedBadgeHTML = (isOpened && isRedeemed)
             ? `<span class="redeemed-mini-badge">✓ Riscattato</span>`
             : "";
 
           const side = stopData.special ? "center" : (stopData.day % 2 === 1 ? "left" : "right");
           const stopEl = document.createElement("div");
           stopEl.id = `stop-day-${stopData.day}`;
-          stopEl.className = `map-stop ${side} ${stateClass} ${stopData.special ? "special" : ""}`;
+          stopEl.className = `map-stop ${side} ${state} ${stopData.special ? "special" : ""}`;
 
           stopEl.innerHTML = `
             <div class="stop-inner">
@@ -2390,7 +2465,7 @@
               <div class="stop-label">
                 <div class="stop-date">
                   <span>${stopData.label}</span>
-                  ${broken ? renderRarityDots(stopData.rarity, true) : ""}
+                  ${isOpened ? renderRarityDots(stopData.rarity, true) : ""}
                   ${redeemedBadgeHTML}
                 </div>
                 <div class="stop-title">${titleHTML}</div>
@@ -2404,10 +2479,11 @@
         });
       });
 
-      document.getElementById("progress-label").textContent = `Sigilli spezzati: ${openedCount} / 30`;
+      document.getElementById("progress-label").textContent = `Sigilli aperti: ${openedCount} / 30`;
       document.getElementById("progress-fill").style.width = `${(openedCount / 30) * 100}%`;
       document.getElementById("passport-btn-label").textContent = `Passaporto (${openedCount}/30)`;
 
+      updateBuilderBarUI();
       updateHeaderStatusBanner();
       requestAnimationFrame(drawTrailPath);
     }
@@ -2425,9 +2501,17 @@
     /* =========================================
        CONTO ALLA ROVESCIA LIVE E STATO PROSSIMO SIGILLO
        ========================================= */
+    function getReferenceNowMs() {
+      if (!simulatedDateStr) return Date.now();
+      const now = new Date();
+      const [y, m, d] = simulatedDateStr.split("-").map(Number);
+      return new Date(y, m - 1, d, now.getHours(), now.getMinutes(), now.getSeconds()).getTime();
+    }
+
     function formatCountdown(targetDateStr) {
-      const target = new Date(targetDateStr + "T00:00:00").getTime();
-      const diff = target - Date.now();
+      const [y, m, d] = targetDateStr.split("-").map(Number);
+      const target = new Date(y, m - 1, d, 0, 0, 0).getTime();
+      const diff = target - getReferenceNowMs();
       if (diff <= 0) return "0g 00h 00m 00s";
 
       const days = Math.floor(diff / (1000 * 60 * 60 * 24));
@@ -2439,24 +2523,30 @@
       return `${days}g ${pad(hours)}h ${pad(mins)}m ${pad(secs)}s`;
     }
 
+    let lastObservedEffectiveDate = getEffectiveTodayStr();
+
     function updateHeaderStatusBanner() {
+      const currentEff = getEffectiveTodayStr();
+      if (currentEff !== lastObservedEffectiveDate) {
+        lastObservedEffectiveDate = currentEff;
+        renderMap();
+        return;
+      }
+
       const banner = document.getElementById("next-seal-status");
       if (!banner) return;
 
-      const readyList = stops.filter(s => isDayUnlocked(s.date) && !isSealBroken(s.day));
+      const readyList = stops.filter(s => getStopState(s) === "ready");
       if (readyList.length > 0) {
         const firstReady = readyList[0];
-        const msg = readyList.length === 1
-          ? `✨ Il sigillo del <strong>${firstReady.label}</strong> è pronto da spezzare!`
-          : `✨ Ci sono <strong>${readyList.length} sigilli</strong> pronti da spezzare!`;
         banner.innerHTML = `
-          <span>${msg}</span>
+          <span>✨ Il sigillo di oggi (<strong>${firstReady.label}</strong>) è pronto da spezzare!</span>
           <button class="btn-jump-next" onclick="scrollToDay(${firstReady.day})">Vai alla tappa ${firstReady.day}</button>
         `;
         return;
       }
 
-      const nextLocked = stops.find(s => !isDayUnlocked(s.date));
+      const nextLocked = stops.find(s => getStopState(s) === "locked");
       if (nextLocked) {
         const cd = formatCountdown(nextLocked.date);
         banner.innerHTML = `
@@ -2470,7 +2560,7 @@
 
     setInterval(() => {
       updateHeaderStatusBanner();
-      if (activeModalStop && !isDayUnlocked(activeModalStop.date)) {
+      if (activeModalStop && getStopState(activeModalStop) === "locked") {
         const cdEl = document.getElementById("modal-live-countdown");
         if (cdEl) {
           cdEl.textContent = `⏳ Mancano ${formatCountdown(activeModalStop.date)} alla mezzanotte del ${activeModalStop.label}`;
@@ -2507,15 +2597,15 @@
         fullD += ` C ${prev.x} ${midY}, ${curr.x} ${midY}, ${curr.x} ${curr.y}`;
       }
 
-      let lastUnlockedIdx = -1;
+      let lastActiveIdx = -1;
       stops.forEach((s, idx) => {
-        if (isDayUnlocked(s.date)) lastUnlockedIdx = idx;
+        if (getStopState(s) !== "locked") lastActiveIdx = idx;
       });
 
       let activeD = "";
-      if (lastUnlockedIdx >= 1) {
+      if (lastActiveIdx >= 1) {
         activeD = `M ${points[0].x} ${points[0].y}`;
-        for (let i = 1; i <= lastUnlockedIdx; i++) {
+        for (let i = 1; i <= lastActiveIdx; i++) {
           const prev = points[i - 1];
           const curr = points[i];
           const midY = (prev.y + curr.y) / 2;
@@ -2534,7 +2624,7 @@
       if (!pathForSteps || !footprintsLayer) return;
 
       const totalLen = pathForSteps.getTotalLength();
-      const walkLen = lastUnlockedIdx >= 1 ? totalLen : Math.min(totalLen, 250);
+      const walkLen = lastActiveIdx >= 1 ? totalLen : Math.min(totalLen, 250);
       const stepSpacing = 34;
       const numSteps = Math.min(48, Math.floor(walkLen / stepSpacing));
 
@@ -2558,11 +2648,11 @@
     }
 
     /* =========================================
-       MODALE TAPPA: TEASER, CERIMONIA CERALACCA & IDENTIKIT
+       MODALE TAPPA: BLOCCATA, CERIMONIA CERALACCA O GIÀ APERTA
        ========================================= */
     function handleStopClick(stopData, stopEl) {
-      const unlocked = isDayUnlocked(stopData.date);
-      if (!unlocked) {
+      const state = getStopState(stopData);
+      if (state === "locked") {
         playSound("locked");
         stopEl.classList.remove("shake");
         void stopEl.offsetWidth;
@@ -2573,14 +2663,13 @@
 
     function openModal(stopData) {
       activeModalStop = stopData;
-      const unlocked = isDayUnlocked(stopData.date);
-      const broken = unlocked && isSealBroken(stopData.day);
+      const state = getStopState(stopData);
 
-      document.getElementById("modal-badge").textContent = `Tappa ${stopData.day} — ${stopData.label} • Capitolo ${stopData.chapter}`;
+      document.getElementById("modal-badge").textContent = `Tappa ${stopData.day} • ${stopData.label} • ${stopData.chapter}`;
       const container = document.getElementById("modal-dynamic-content");
 
-      if (!unlocked) {
-        // STATO 1: Ancora sigillato (solo data e avviso mezzanotte, zero spoiler)
+      if (state === "locked") {
+        // STATO 3: Sigillato (futuro, zero spoiler + countdown alla mezzanotte)
         container.innerHTML = `
           <div style="font-size: 2.8rem; margin: 8px 0;">🔒</div>
           <h2 class="city-name" style="margin-bottom: 8px;">Sigillo del ${stopData.label}</h2>
@@ -2591,11 +2680,11 @@
             ⏳ Mancano ${formatCountdown(stopData.date)} alla mezzanotte del ${stopData.label}
           </div>
         `;
-      } else if (!broken) {
-        // STATO 2: Cerimonia di rottura del sigillo in ceralacca 3D
+      } else if (state === "ready") {
+        // STATO 2: Pronto da spezzare OGGI (cerimonia interattiva del grande sigillo 3D)
         container.innerHTML = `
-          <h2 class="city-name" style="margin-bottom: 6px;">Il Sigillo del ${stopData.label}</h2>
-          <p class="city-memory">Una città importante della tua vita e l'identikit segreto del regalo ti attendono sotto la ceralacca...</p>
+          <h2 class="city-name" style="margin-bottom: 6px;">Il Sigillo di Oggi (${stopData.label})</h2>
+          <p class="city-memory">Una città importante della tua storia e l'identikit segreto del regalo ti attendono sotto la ceralacca...</p>
           <div class="wax-ceremony-wrap">
             <button class="big-wax-seal ${stopData.special ? "special-gold" : ""}" id="wax-break-btn" onclick="breakSealCeremony(${stopData.day})">
               <span class="big-wax-emblem">C &bull; ${stopData.day}</span>
@@ -2605,7 +2694,7 @@
           </div>
         `;
       } else {
-        // STATO 3: Città + Scheda Identikit del Regalo
+        // STATO 1: Già aperto (automaticamente per tutti i giorni passati, oppure già spezzato oggi)
         renderOpenedStopContent(stopData, false);
       }
 
@@ -2655,7 +2744,7 @@
         } else {
           bottomActionHTML = `
             <div class="voucher-section">
-              <button class="btn-redeem-voucher" onclick="redeemVoucher(${stopData.day})">✒️ Timbra buono come riscattato</button>
+              <button class="btn-redeem-voucher" onclick="redeemVoucher(${stopData.day})">✒️ Timbra Buono come Riscattato</button>
             </div>
           `;
         }
@@ -2705,7 +2794,7 @@
             </div>
 
             <div class="riddle-box">
-              <strong>Indizio del Giorno</strong>
+              <strong>Indizio Enigmatico</strong>
               «${stopData.hint}»
             </div>
 
@@ -2747,7 +2836,7 @@
       let count = 0;
 
       stops.forEach(s => {
-        const opened = isDayUnlocked(s.date) && isSealBroken(s.day);
+        const opened = getStopState(s) === "opened";
         if (opened) count++;
 
         const card = document.createElement("div");
