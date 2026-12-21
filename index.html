@@ -41,6 +41,19 @@
       justify-content: center;
       padding: 16px;
       overflow-x: hidden;
+      position: relative;
+    }
+
+    /* =========================================
+       CANVAS POLVERE MAGICA & LUCCIOLE DORATE
+       ========================================= */
+    #magic-dust-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 38;
     }
 
     /* =========================================
@@ -246,57 +259,57 @@
         rgba(255, 244, 195, 0.15) 0%,
         rgba(255, 220, 130, 0.07) 38%,
         rgba(15, 10, 6, 0.83) 78%,
-        rgba(10, 6, 3, 0.93) 100%
-      );
+    /* Pergamena Principale + Animazione Srotolamento */
+    @keyframes mapUnfurl {
+      0% { opacity: 0.4; transform: translateY(16px) scale(0.985); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    #map-sheet.lumos-active #lumos-darkness {
-      opacity: 1;
+    #map-sheet.unfurling {
+      animation: mapUnfurl 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    .secret-ink {
-      position: absolute;
-      font-family: 'IM Fell English', serif;
-      font-style: italic;
-      font-size: 0.96rem;
-      color: #fff2be;
-      text-shadow:
-        0 0 6px rgba(255, 210, 95, 0.95),
-        0 0 14px rgba(184, 138, 45, 0.85);
-      pointer-events: none;
-      z-index: 26;
+    @keyframes cascadeNodeIn {
+      0% { opacity: 0; transform: translateY(16px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .cascade-enter {
       opacity: 0;
-      transition: opacity 0.45s ease;
-      max-width: 215px;
-      line-height: 1.3;
-      user-select: none;
+      animation: cascadeNodeIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    #map-sheet.lumos-active .secret-ink {
-      opacity: 0.94;
+    /* Rosa dei venti decorativa + ago vivo oscillante + trigger segreto 5 click */
+    @keyframes compassAlive {
+      0%, 100% { transform: rotate(-3.5deg); }
+      50% { transform: rotate(4.5deg); }
     }
 
-    /* Rosa dei venti decorativa + trigger segreto 5 click (sempre visibile anche su mobile!) */
     .compass {
       position: absolute;
       top: 20px;
       right: 20px;
       width: 64px;
       height: 64px;
-      opacity: 0.6;
+      opacity: 0.65;
       cursor: pointer;
       z-index: 32;
-      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease;
+      transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease;
       -webkit-tap-highlight-color: transparent;
     }
 
+    .compass .compass-needle-group {
+      transform-origin: 50px 50px;
+      animation: compassAlive 5.5s ease-in-out infinite;
+    }
+
     .compass:hover {
-      opacity: 0.9;
-      transform: rotate(22deg) scale(1.05);
+      opacity: 0.95;
+      transform: rotate(28deg) scale(1.07);
     }
 
     .compass.spin-secret {
-      transform: rotate(360deg) scale(1.12);
+      transform: rotate(360deg) scale(1.14);
       opacity: 1;
     }
 
@@ -346,6 +359,50 @@
       background: linear-gradient(135deg, #efe0b8, #d7b676);
       border-color: var(--wax-red);
       color: var(--wax-red);
+    }
+
+    .tool-pill.music-pill {
+      position: relative;
+      overflow: visible;
+    }
+
+    .tool-pill.music-pill.playing {
+      background: linear-gradient(135deg, #f8e8be, #dfc07c);
+      border-color: #7a1c1c;
+      color: #5e1111;
+      box-shadow: 0 0 12px rgba(184, 138, 45, 0.45);
+    }
+
+    .floating-notes {
+      position: absolute;
+      top: -6px;
+      right: 4px;
+      pointer-events: none;
+      display: none;
+    }
+
+    .tool-pill.music-pill.playing .floating-notes {
+      display: block;
+    }
+
+    .note-float {
+      position: absolute;
+      font-size: 0.72rem;
+      color: var(--wax-red);
+      opacity: 0;
+      animation: floatMusicalNote 2.4s ease-in-out infinite;
+    }
+
+    .note-float.n2 {
+      right: -10px;
+      animation-delay: 1.15s;
+      color: #8f630a;
+    }
+
+    @keyframes floatMusicalNote {
+      0% { transform: translateY(4px) scale(0.7) rotate(-8deg); opacity: 0; }
+      35% { opacity: 0.95; }
+      100% { transform: translateY(-18px) translateX(6px) scale(1.08) rotate(12deg); opacity: 0; }
     }
 
     /* =========================================
@@ -668,6 +725,17 @@
       filter: grayscale(1);
     }
 
+    @keyframes popStatSymbol {
+      0% { transform: scale(0.25); opacity: 0; }
+      70% { transform: scale(1.26); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .seq-pop {
+      opacity: 0;
+      animation: popStatSymbol 0.36s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
     .inestimabile-tag {
       font-family: 'Cinzel', serif;
       font-size: 0.6rem;
@@ -956,13 +1024,13 @@
     /* Orme animate della Mappa del Malandrino */
     .footprint-step {
       opacity: 0;
-      animation: stepFade 3.4s infinite ease-in-out;
+    .active-trail-flow {
+      animation: inkFlowDash 18s linear infinite;
     }
 
-    @keyframes stepFade {
-      0%, 15% { opacity: 0; }
-      35%, 60% { opacity: 0.7; }
-      85%, 100% { opacity: 0; }
+    @keyframes inkFlowDash {
+      from { stroke-dashoffset: 180; }
+      to { stroke-dashoffset: 0; }
     }
 
     /* =========================================
@@ -1320,16 +1388,32 @@
       letter-spacing: 0.8px;
     }
 
+    .wax-cracks-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.12s ease;
+    }
+
     @keyframes crackSealAnim {
-      0% { transform: scale(1); }
-      30% { transform: scale(1.14) rotate(5deg); filter: brightness(1.25); }
-      60% { transform: scale(0.88) rotate(-7deg); opacity: 0.8; }
-      100% { transform: scale(1.35); opacity: 0; }
+      0% { transform: scale(1) rotate(0deg); }
+      15% { transform: translate(-3px, 2px) rotate(-4deg) scale(1.04); }
+      32% { transform: translate(4px, -2px) rotate(5deg) scale(1.09); filter: brightness(1.2); }
+      52% { transform: translate(-3px, -1px) rotate(-6deg) scale(1.14); filter: brightness(1.38); }
+      75% { transform: scale(0.9) rotate(4deg); opacity: 0.85; }
+      100% { transform: scale(1.42); opacity: 0; }
     }
 
     .cracking {
-      animation: crackSealAnim 0.42s ease forwards;
+      animation: crackSealAnim 0.56s ease forwards;
       pointer-events: none;
+    }
+
+    .cracking .wax-cracks-svg {
+      opacity: 1;
     }
 
     @keyframes revealPop {
@@ -1628,6 +1712,12 @@
 </head>
 <body>
 
+  <!-- Polvere dorata e lucciole magiche in movimento -->
+  <canvas id="magic-dust-canvas" aria-hidden="true"></canvas>
+
+  <!-- Audio esterno opzionale (carica automaticamente musica.mp3 se presente nella stessa cartella o da pannello segreto) -->
+  <audio id="custom-bg-audio" src="musica.mp3" loop preload="auto"></audio>
+
   <!-- =========================================
        SCHERMATA PASSWORD
        ========================================= -->
@@ -1681,27 +1771,36 @@
       «30 anni e il viaggio più bello deve ancora iniziare ♥»
     </div>
 
-    <!-- Barra incantesimi: Lumos, Suoni e Passaporto delle Città -->
+    <!-- Barra incantesimi: Lumos, Melodia, Effetti e Passaporto delle Città -->
     <div class="magic-toolbar">
       <button class="tool-pill" id="btn-lumos" onclick="toggleLumos()" title="Illumina l'inchiostro segreto sulla pergamena">
         <span>🪄</span> <span id="lumos-label">Lumos</span>
       </button>
-      <button class="tool-pill" id="btn-sound" onclick="toggleSound()" title="Attiva o disattiva gli effetti sonori">
-        <span id="sound-icon">🔔</span> <span>Suoni</span>
+      <button class="tool-pill music-pill" id="btn-music" onclick="toggleMusic()" title="Attiva o disattiva la melodia incantata di sottofondo">
+        <span id="music-icon">🎵</span> <span id="music-label">Melodia: ON</span>
+        <span class="floating-notes" aria-hidden="true">
+          <span class="note-float n1">♪</span>
+          <span class="note-float n2">♫</span>
+        </span>
+      </button>
+      <button class="tool-pill" id="btn-sound" onclick="toggleSound()" title="Attiva o disattiva gli effetti sonori dei sigilli">
+        <span id="sound-icon">🔔</span> <span>Effetti</span>
       </button>
       <button class="tool-pill passport-pill" onclick="openPassportModal()" title="Apri il Passaporto delle Città Svelate">
         <span>🛂</span> <span id="passport-btn-label">Passaporto (0/30)</span>
       </button>
     </div>
 
-    <!-- Rosa dei venti SVG (5 tocchi rapidi = Pannello Segreto del Costruttore) -->
+    <!-- Rosa dei venti SVG animata (5 tocchi rapidi = Pannello Segreto del Costruttore) -->
     <svg class="compass" id="compass-rose" onclick="handleCompassClick()" title="Rosa dei Venti" viewBox="0 0 100 100" fill="none" stroke="#2a1c11" stroke-width="1.5">
       <circle cx="50" cy="50" r="42" stroke-dasharray="3 3"/>
       <circle cx="50" cy="50" r="34"/>
-      <polygon points="50,6 56,44 50,50 44,44" fill="#2a1c11"/>
-      <polygon points="50,94 56,56 50,50 44,56"/>
-      <polygon points="6,50 44,44 50,50 44,56"/>
-      <polygon points="94,50 56,44 50,50 56,56" fill="#7a1c1c"/>
+      <g class="compass-needle-group">
+        <polygon points="50,6 56,44 50,50 44,44" fill="#2a1c11"/>
+        <polygon points="50,94 56,56 50,50 44,56"/>
+        <polygon points="6,50 44,44 50,50 44,56"/>
+        <polygon points="94,50 56,44 50,50 56,56" fill="#7a1c1c"/>
+      </g>
       <text x="46" y="18" font-family="Cinzel" font-size="9" fill="#2a1c11" stroke="none" font-weight="bold">N</text>
     </svg>
 
@@ -1718,9 +1817,11 @@
         <button class="btn-builder" id="btn-sim-26dec" onclick="setSimulatedDate('2026-12-26')">Prova 26 Dic (25 già aperto!)</button>
         <button class="btn-builder" id="btn-sim-19jan" onclick="setSimulatedDate('2027-01-19')">Prova 19 Gen (Laos)</button>
         <button class="btn-builder" id="btn-sim-23jan" onclick="setSimulatedDate('2027-01-23')">Prova 23 Gen (Compleanno)</button>
-        <button class="btn-builder" id="btn-unlock-all" onclick="activateUnlockAllMode()">Sblocca tutto</button>
+        <button class="btn-builder" id="btn-unlock-all" onclick="activateUnlockAllMode()">Sblocca tutto (anteprima)</button>
         <button class="btn-builder" onclick="resetTodaySealsOnly()">Reset sigilli oggi</button>
         <button class="btn-builder" onclick="returnToRealDate()">Torna a data reale</button>
+        <button class="btn-builder" onclick="triggerLocalMp3Picker()">🎵 Carica MP3 locale</button>
+        <input type="file" id="local-mp3-input" accept="audio/*" style="display:none" onchange="handleLocalMp3Upload(event)">
         <button class="btn-builder" onclick="closeBuilderBar()">Chiudi pannello</button>
       </div>
     </div>
@@ -1797,11 +1898,15 @@
     const STORAGE_UNLOCKED_KEY = "mappa30_costanza_unlocked";
     const STORAGE_BROKEN_KEY = "mappa30_broken_seals";
     const STORAGE_VOUCHERS_KEY = "mappa30_vouchers";
+    const STORAGE_MUSIC_PREF_KEY = "mappa30_music_enabled";
 
     let unlockAllMode = false;
     let simulatedDateStr = null; // YYYY-MM-DD se attiva simulazione dal pannello segreto
     let lumosActive = false;
     let soundEnabled = true;
+    let musicWanted = localStorage.getItem(STORAGE_MUSIC_PREF_KEY) !== "false";
+    let musicIsPlaying = false;
+    let animateCascadeNextRender = false;
     let activeModalStop = null;
 
     let brokenSeals = loadJSON(STORAGE_BROKEN_KEY, []);
@@ -1823,284 +1928,230 @@
     }
 
     /* =========================================
-       DATA LOCALE DEL DISPOSITIVO (MAI UTC / toISOString!)
-       ========================================= */
-    function getLocalTodayStr() {
-      const now = new Date();
-      const yyyy = now.getFullYear();
-      const mm = String(now.getMonth() + 1).padStart(2, "0");
-      const dd = String(now.getDate()).padStart(2, "0");
-      return `${yyyy}-${mm}-${dd}`;
-    }
-
-    function getEffectiveTodayStr() {
-      return simulatedDateStr || getLocalTodayStr();
-    }
-
-    /* =========================================
-       LOGICA DEI 3 STATI DELLE TAPPE:
-       - 'opened': unlockAllMode || stop.date < effectiveTodayStr (GIORNI PASSATI SEMPRE GIÀ APERTI IN AUTOMATICO!)
-                   || (stop.date === effectiveTodayStr && brokenSeals contiene stop.day)
-       - 'ready':  stop.date === effectiveTodayStr && non ancora spezzato oggi
-       - 'locked': stop.date > effectiveTodayStr
-       ========================================= */
-    function getStopState(stopData) {
-      if (unlockAllMode) return "opened";
-      const effectiveTodayStr = getEffectiveTodayStr();
-
-      if (stopData.date < effectiveTodayStr) {
-        return "opened";
-      }
-      if (stopData.date === effectiveTodayStr) {
-        return brokenSeals.includes(stopData.day) ? "opened" : "ready";
-      }
-      return "locked";
-    }
-
-    /* =========================================
-       LE 30 TAPPE DELLA VITA DI COSTANZA (ZERO SPOILER!)
+       LE 30 TAPPE DELLA VITA DI COSTANZA (ZERO SPOILER ASSOLUTI!)
        ========================================= */
     const stops = [
       // CAPITOLO 1: SICILIA (25 Dicembre – 1 Gennaio)
       {
         day: 1, date: "2026-12-25", label: "25 Dic", chapter: "Sicilia", special: true,
         city: "Palermo", coords: "38°06'N 13°21'E", icon: "🌺",
-        memory: "Dove il tuo viaggio nel mondo ha avuto inizio: luce, radici e profumo di casa.",
+        memory: "Dove tutto ha avuto inizio: le radici, la luce e il primo capitolo della tua storia.",
         category: "Viaggi", rarity: 5, value: 4, size: 3,
-        hint: "Cattura un istante di luce e lo trasforma subito in qualcosa che puoi stringere tra le dita."
+        hint: "Un piccolo incantesimo meccanico per fermare l'attimo e trasformarlo subito in qualcosa da toccare."
       },
       {
         day: 2, date: "2026-12-26", label: "26 Dic", chapter: "Sicilia",
         city: "Prizzi", coords: "37°43'N 13°25'E", icon: "⛰️",
-        memory: "Tra le vette e le pietre antiche dell'entroterra, dove i ricordi hanno radici profonde.",
+        memory: "Tra le montagne alte e i ricordi di famiglia che profumano di casa e tradizioni.",
         category: "Viaggi", rarity: 3, value: 2, size: 2,
-        hint: "Ogni tesoro appena conquistato merita uno scudo su misura da portare sempre con sé."
+        hint: "Ogni compagno d'avventura prezioso merita uno scudo su misura, pronto a seguirti ovunque."
       },
       {
-        day: 3, date: "2026-12-27", label: "27 Dic", chapter: "Sicilia",
+        day: 3, date: "2026-12-27", label: "27 Dic", chapter: "Sicilia", isVoucher: true,
         city: "Terrasini", coords: "38°09'N 13°05'E", icon: "🌊",
-        memory: "Il vento salmastro e l'orizzonte aperto sul mare che sa sempre di libertà.",
+        memory: "Il rumore del mare, gli orizzonti rossi al tramonto e la brezza salmastra.",
         category: "Buoni", rarity: 4, value: 5, size: 1,
-        hint: "Nessun pacchetto da scartare, ma un patto solenne tra divano, coperte e mondi incantati: stasera comandi tu."
+        hint: "Un incantesimo senza scadenza da evocare nel giorno o nella serata che preferisci: quando deciderai di usarlo, l'atmosfera sarà magica e non saranno ammesse obiezioni."
       },
       {
         day: 4, date: "2026-12-28", label: "28 Dic", chapter: "Sicilia",
         city: "Marsala", coords: "37°47'N 12°26'E", icon: "🌅",
-        memory: "Tramonti color rame sulle saline, dove il cielo sembra toccare un altro pianeta.",
+        memory: "Saline dorate, riflessi infuocati sull'acqua e vento che sa di libertà.",
         category: "Oggetti", rarity: 3, value: 2, size: 2,
-        hint: "Centinaia di pagine che profumano di sabbie lontane, profezie e mondi desertici tutti da attraversare."
+        hint: "Un portale silenzioso verso un orizzonte epico e lontanissimo: sta comodamente tra due mani, ma custodisce un intero universo."
       },
       {
         day: 5, date: "2026-12-29", label: "29 Dic", chapter: "Sicilia",
         city: "Napoli", coords: "40°51'N 14°16'E", icon: "🌋",
-        memory: "Energia viva, vicoli pieni di voci e il mare ai piedi del vulcano.",
+        memory: "Energia pura, vicoli vivi e quella bellezza intensa che resta negli occhi.",
         category: "Da indossare", rarity: 3, value: 2, size: 2,
-        hint: "Un'armatura morbida e avvolgente che lascia scoperti solo gli occhi quando soffia il vento più gelido."
+        hint: "Morbido, audace e avvolgente: un alleato inaspettato per sentirti subito protetta quando fuori l'aria si fa pungente."
       },
       {
         day: 6, date: "2026-12-30", label: "30 Dic", chapter: "Sicilia",
         city: "Roma", coords: "41°54'N 12°29'E", icon: "🏛️",
-        memory: "La bellezza eterna che sorprende a ogni angolo illuminato di notte.",
-        category: "Da indossare", rarity: 4, value: 3, size: 2,
-        hint: "Leggero, segreto e pensato per farti brillare lontano dagli sguardi del mondo."
+        memory: "La grande bellezza eterna, tra pietre antiche e passeggiate senza tempo.",
+        category: "Da indossare", rarity: 4, value: 3, size: 1,
+        hint: "Leggero, segreto e pensato per farti sentire speciale fin dal primo istante."
       },
       {
         day: 7, date: "2026-12-31", label: "31 Dic", chapter: "Sicilia",
         city: "Firenze", coords: "43°46'N 11°15'E", icon: "⚜️",
-        memory: "Arte, ponti dorati e passeggiate d'inverno lungo il fiume.",
+        memory: "L'arte ad ogni angolo, i riflessi sull'Arno e la meraviglia nelle piazze.",
         category: "Da indossare", rarity: 4, value: 1, size: 1,
-        hint: "Piccolissimo, buffo e insospettabile: protegge l'unico punto del viso che tutti dimenticano al freddo."
+        hint: "Minuscolo, ironico e assolutamente insospettabile: un piccolo dettaglio artigianale pensato per un punto preciso a cui quasi nessuno pensa mai."
       },
       {
-        day: 8, date: "2027-01-01", label: "1 Gen", chapter: "Sicilia",
+        day: 8, date: "2027-01-01", label: "1 Gen", chapter: "Sicilia", isVoucher: true,
         city: "Ferrara", coords: "44°50'N 11°37'E", icon: "🏰",
-        memory: "Nebbie poetiche, mura silenziose e biciclette che scivolano sul selciato.",
+        memory: "Nebbia romantica, biciclette e mura silenziose cariche di fascino.",
         category: "Buoni", rarity: 4, value: 5, size: 1,
-        hint: "Chiudi gli occhi e dimentica la fatica: a un soffio caldo e rilassante tra le ciocche ci penso interamente io."
+        hint: "Riscattabile ogni volta che la pigrizia vince: tu ti siedi e ti rilassi, a tutto il resto penso io."
       },
 
       // CAPITOLO 2: MILANO (2 Gennaio – 18 Gennaio)
       {
         day: 9, date: "2027-01-02", label: "2 Gen", chapter: "Milano",
         city: "Parma", coords: "44°48'N 10°19'E", icon: "🎭",
-        memory: "Eleganza discreta, musica nell'aria e teatri pieni di storia.",
-        category: "Esperienze & Eventi", rarity: 4, value: 3, size: 1,
-        hint: "Si abbassano le luci in platea: una voce coraggiosa racconta storie vere sul filo dell'equilibrio."
+        memory: "Eleganza discreta, piazze raccolte e atmosfere d'altri tempi.",
+        category: "Esperienze & Eventi", rarity: 5, value: 4, size: 1,
+        hint: "Luci che si abbassano in sala, parole coraggiose e il fascino del racconto dal vivo."
       },
       {
         day: 10, date: "2027-01-03", label: "3 Gen", chapter: "Milano",
         city: "Forlì", coords: "44°13'N 12°02'E", icon: "🌿",
-        memory: "Tappe di strada, incontri e giornate che hanno costruito il tuo cammino.",
-        category: "Da indossare", rarity: 3, value: 2, size: 2,
-        hint: "Caldo sulla testa e con uno spirito simpatico che arriva dritto dalle Ande."
+        memory: "Una tappa lungo la via che ha lasciato il suo ricordo nel percorso.",
+        category: "Da indossare", rarity: 4, value: 2, size: 2,
+        hint: "Caldo, buffo quanto basta e con una personalità decisamente unica per affrontare l'inverno."
       },
       {
-        day: 11, date: "2027-01-04", label: "4 Gen", chapter: "Milano",
-        city: "Milano", coords: "45°27'N 09°11'E", icon: "🏙️",
-        memory: "La città del presente, delle corse quotidiane, dei sogni grandi e di casa nostra.",
+        day: 11, date: "2027-01-04", label: "4 Gen", chapter: "Milano", isVoucher: true,
+        city: "Milano", coords: "45°27'N 9°11'E", icon: "🏙️",
+        memory: "La città del presente, delle corse quotidiane, dei sogni condivisi e di casa nostra.",
         category: "Buoni", rarity: 5, value: 5, size: 1,
-        hint: "Per ventiquattr'ore intere la bacchetta delle faccende passa solo nelle mie mani: tu hai il divieto assoluto di muovere un dito."
+        hint: "Un incantesimo di riposo assoluto da attivare nel giorno che desideri: dall'alba a mezzanotte ogni incombenza quotidiana intorno a te svanirà senza che tu debba muovere un solo dito."
       },
       {
         day: 12, date: "2027-01-05", label: "5 Gen", chapter: "Milano",
-        city: "Malaga", coords: "36°43'N 04°25'W", icon: "🍷",
-        memory: "Sole andaluso, risate tardive e brindisi che sanno d'estate.",
+        city: "Malaga", coords: "36°43'N 4°25'W", icon: "✨",
+        memory: "Il sole dell'Andalusia, le palme sul mare e la leggerezza spagnola.",
         category: "Esperienze & Eventi", rarity: 4, value: 4, size: 1,
-        hint: "Calici che tintinnano, profumi intensi da indovinare e sorsi da scoprire insieme senza fretta."
+        hint: "Un'esperienza sensoriale da vivere in due senza fretta, lasciandosi guidare tra sfumature, profumi e racconti."
       },
       {
         day: 13, date: "2027-01-06", label: "6 Gen", chapter: "Milano",
-        city: "Nerja", coords: "36°44'N 03°52'W", icon: "🌊",
-        memory: "Un balcone bianco affacciato sull'infinito blu del Mediterraneo.",
+        city: "Nerja", coords: "36°44'N 3°52'W", icon: "🌊",
+        memory: "Il Balcón de Europa affacciato sull'azzurro infinito del Mediterraneo.",
         category: "Esperienze & Eventi", rarity: 4, value: 3, size: 1,
-        hint: "Dove i sogni più surreali incontrano l'eleganza delle stoffe e delle forme fuori dal tempo."
+        hint: "Dove il sogno incontra lo stile e la fantasia sfida tutte le forme della realtà."
       },
       {
         day: 14, date: "2027-01-07", label: "7 Gen", chapter: "Milano",
-        city: "Siviglia", coords: "37°23'N 05°59'W", icon: "🍊",
-        memory: "Profumo d'aranci amari, azulejos e passi che risuonano nelle piazze calde.",
+        city: "Siviglia", coords: "37°23'N 5°59'W", icon: "🍊",
+        memory: "Profumo d'aranci in fiore, azulejos intrecciati e il calore vibrante del Sud.",
         category: "Da indossare", rarity: 2, value: 1, size: 1,
-        hint: "Vanno sempre in coppia, scaldano dal basso e renderebbero felicissimo qualsiasi elfo libero."
+        hint: "Un piccolo classico quotidiano che accompagna ogni passo (e renderebbe felicissimo anche un elfo)."
       },
       {
         day: 15, date: "2027-01-08", label: "8 Gen", chapter: "Milano",
-        city: "Valencia", coords: "39°28'N 00°22'W", icon: "🕯️",
-        memory: "Luce dorata, architetture futuristiche e notti piene di vita.",
-        category: "Esperienze & Eventi", rarity: 4, value: 3, size: 1,
-        hint: "Centinaia di piccole fiamme tremolanti e corde d'arco che suonano melodie che conosciamo a memoria."
+        city: "Valencia", coords: "39°28'N 0°22'W", icon: "🕯️",
+        memory: "Tra architetture luminose, giardini infiniti e la brezza della costa.",
+        category: "Esperienze & Eventi", rarity: 5, value: 4, size: 1,
+        hint: "Centinaia di fiammelle tremolanti nel buio e note amatissime trasformate in pura emozione."
       },
       {
-        day: 16, date: "2027-01-09", label: "9 Gen", chapter: "Milano",
-        city: "Edimburgo", coords: "55°57'N 03°11'W", icon: "🏰",
-        memory: "Castelli avvolti nella bruma, vicoli gotici e atmosfera da vero incantesimo.",
-        category: "Buoni", rarity: 4, value: 5, size: 1,
-        hint: "Zero pensieri, luci soffuse e tutto il tempo che serve per sciogliere ogni singola tensione."
+        day: 16, date: "2027-01-09", label: "9 Gen", chapter: "Milano", isVoucher: true,
+        city: "Edimburgo", coords: "55°57'N 3°11'W", icon: "🏰",
+        memory: "Pietra gotica, vicoli nella bruma e l'atmosfera più incantata del Nord.",
+        category: "Buoni", rarity: 5, value: 5, size: 1,
+        hint: "Chiudi gli occhi e sciogli ogni tensione: un rituale lento di puro relax da riscattare quando vuoi."
       },
       {
         day: 17, date: "2027-01-10", label: "10 Gen", chapter: "Milano",
-        city: "Aberdeen", coords: "57°08'N 02°05'W", icon: "🌌",
-        memory: "Granito lucente sotto il cielo del Nord e il vento fiero del Mare di Scozia.",
+        city: "Aberdeen", coords: "57°08'N 2°05'W", icon: "🌌",
+        memory: "La città di granito affacciata sui mari freddi e selvaggi della Scozia.",
         category: "Esperienze & Eventi", rarity: 4, value: 3, size: 1,
-        hint: "Col naso all'insù sotto una volta infinita, dove le costellazioni danzano insieme alle note."
+        hint: "Con lo sguardo rivolto verso l'alto, dove la musica incontra l'infinito."
       },
       {
         day: 18, date: "2027-01-11", label: "11 Gen", chapter: "Milano",
-        city: "Inverness", coords: "57°28'N 04°13'W", icon: "🦌",
-        memory: "La porta delle Highlands, tra fiumi silenziosi, leggende e cieli immensi.",
+        city: "Inverness", coords: "57°28'N 4°13'W", icon: "🦌",
+        memory: "La porta delle Highlands, tra acque silenziose e leggende scozzesi.",
         category: "Esperienze & Eventi", rarity: 3, value: 2, size: 1,
-        hint: "Buio in sala, grande schermo ed emozioni delicate che sbocciano come petali."
+        hint: "Il buio che avvolge la sala e una storia delicata pronta a emozionare sul grande schermo."
       },
       {
         day: 19, date: "2027-01-12", label: "12 Gen", chapter: "Milano",
         city: "Atene & Agistri", coords: "37°58'N 23°43'E", icon: "🏛️",
-        memory: "Dalle colonne antiche dell'Acropoli alle acque cristalline di una piccola isola greca.",
-        category: "Viaggi", rarity: 4, value: 2, size: 3,
-        hint: "Uno scrigno vuoto che aspetta solo di essere riempito, scatto dopo scatto, con i cieli d'Oriente."
+        memory: "Dal marmo antico dell'Acropoli alle acque cristalline di una piccola isola greca.",
+        category: "Viaggi", rarity: 4, value: 3, size: 3,
+        hint: "Uno scrigno ancora tutto da riempire, pronto a custodire i frammenti più belli delle prossime avventure."
       },
       {
         day: 20, date: "2027-01-13", label: "13 Gen", chapter: "Milano",
         city: "Copenaghen", coords: "55°40'N 12°34'E", icon: "🧜‍♀️",
-        memory: "Canali colorati, design essenziale e tutta la magia calda dell'hygge.",
+        memory: "Canali colorati, vento del Nord e la dolce arte dell'hygge.",
         category: "Beauty", rarity: 3, value: 3, size: 1,
-        hint: "Un appuntamento tutto per te: mani curate alla perfezione prima di chiudere le valigie."
+        hint: "Una parentesi di cura e bellezza tutta per te prima di chiudere le valigie."
       },
       {
         day: 21, date: "2027-01-14", label: "14 Gen", chapter: "Milano",
-        city: "Porto", coords: "41°09'N 08°37'W", icon: "🌉",
-        memory: "Piastrelle blu, ponti sospesi sul Douro e tramonti che scaldano l'anima.",
+        city: "Porto", coords: "41°09'N 8°36'W", icon: "🌉",
+        memory: "Ponti di ferro sul Douro, facciate d'azulejos blu e tramonti sull'Atlantico.",
         category: "Beauty", rarity: 4, value: 3, size: 1,
-        hint: "Una formula botanica preziosa da tenere sempre in borsa contro il gelo e l'aria d'alta quota."
+        hint: "Una coccola profumata e preziosa da tenere sempre con te, ad ogni latitudine."
       },
       {
         day: 22, date: "2027-01-15", label: "15 Gen", chapter: "Milano",
-        city: "Lisbona", coords: "38°43'N 09°08'W", icon: "🚋",
-        memory: "Tram gialli in salita, miradouros sul Tago e malinconia dolcissima.",
-        category: "Oggetti", rarity: 2, value: 2, size: 3,
-        hint: "Un abbraccio bollente che trasforma il divano o il letto nel rifugio più accogliente dell'inverno."
+        city: "Lisbona", coords: "38°43'N 9°08'W", icon: "🚋",
+        memory: "Tram gialli in salita, miradouros panoramici e luce oceanica.",
+        category: "Oggetti", rarity: 3, value: 2, size: 3,
+        hint: "Un abbraccio tiepido e rassicurante per le sere d'inverno più fredde."
       },
       {
         day: 23, date: "2027-01-16", label: "16 Gen", chapter: "Milano",
         city: "Berlino", coords: "52°31'N 13°24'E", icon: "🎶",
-        memory: "Storia, avanguardia e libertà creativa che vibra in ogni quartiere.",
+        memory: "Storia, avanguardia e libertà creativa ad ogni incrocio.",
         category: "Esperienze & Eventi", rarity: 4, value: 3, size: 1,
-        hint: "Una promessa sinfonica che ci aspetterà al ritorno dall'Oriente, in una grande sala d'ascolto."
+        hint: "Una promessa armoniosa che ci aspetterà al nostro ritorno per continuare a sognare."
       },
       {
         day: 24, date: "2027-01-17", label: "17 Gen", chapter: "Milano",
         city: "Taipei", coords: "25°02'N 121°33'E", icon: "🏮",
-        memory: "Lanterne rosse nella pioggia, mercati notturni e il fascino magnetico dell'Asia.",
-        category: "Viaggi", rarity: 3, value: 2, size: 1,
-        hint: "Custodisce il documento più importante per varcare i confini, protetto da un sigillo del mondo magico."
+        memory: "Luci nella pioggia, mercati notturni e il primo grande abbraccio d'Oriente.",
+        category: "Viaggi", rarity: 4, value: 2, size: 1,
+        hint: "Una veste incantata per custodire ciò che apre ogni confine."
       },
       {
         day: 25, date: "2027-01-18", label: "18 Gen", chapter: "Milano",
         city: "Tainan", coords: "22°59'N 120°12'E", icon: "⛩️",
-        memory: "Templi antichi, vicoli tranquilli e l'anima più autentica di Taiwan. Domani si vola!",
-        category: "Viaggi", rarity: 3, value: 1, size: 1,
-        hint: "Si aggancia fuori dal tuo bagaglio perché nessuna magia o scalo aereo possa mai fargli perdere la rotta."
+        memory: "Lanterne rosse, templi antichi e l'anima più autentica di Taiwan, alla vigilia della partenza.",
+        category: "Viaggi", rarity: 4, value: 2, size: 1,
+        hint: "Un piccolo emblema magico perché ciò che viaggia con te non smarrisca mai la via."
       },
 
       // CAPITOLO 3: LAOS (19 Gennaio – 23 Gennaio)
       {
         day: 26, date: "2027-01-19", label: "19 Gen", chapter: "Laos",
         city: "Jaipur", coords: "26°54'N 75°47'E", icon: "🕌",
-        memory: "I palazzi rosa del Rajasthan, i colori accesi e la meraviglia dell'India. Buon volo verso il Laos!",
+        memory: "I palazzi rosa del Rajasthan, i colori intensi... e oggi finalmente si vola verso il Laos!",
         category: "Viaggi", rarity: 3, value: 2, size: 1,
-        hint: "Spegne la luce del mondo intorno a te per regalarti sogni d'oro anche a diecimila metri d'altezza."
+        hint: "Morbida quiete per accompagnare il riposo anche tra le nuvole."
       },
       {
-        day: 27, date: "2027-01-20", label: "20 Gen", chapter: "Laos",
+        day: 27, date: "2027-01-20", label: "20 Gen", chapter: "Laos", isVoucher: true,
         city: "Varanasi", coords: "25°19'N 82°58'E", icon: "🪔",
-        memory: "L'alba mistica sul Gange, un luogo che resta inciso dentro per sempre.",
+        memory: "L'alba sul Gange, i rituali senza tempo e la spiritualità più profonda.",
         category: "Buoni", rarity: 5, value: 5, size: 1,
-        hint: "Un potere supremo e insindacabile: una carta segreta per ribaltare senza appello qualsiasi mia decisione."
+        hint: "Un asso nella manica dal potere assoluto: ti basterà sfoderarlo per ribaltare qualsiasi mia scelta, senza diritto di replica."
       },
       {
         day: 28, date: "2027-01-21", label: "21 Gen", chapter: "Laos",
-        city: "Vientiane", coords: "17°58'N 102°37'E", icon: "🛕",
-        memory: "Il Mekong che scorre lento e i templi dorati della capitale del Laos, vissuti qui e ora.",
+        city: "Vientiane", coords: "17°58'N 102°36'E", icon: "🛕",
+        memory: "Il Mekong che scorre lento, gli stupa dorati e i nostri passi nella capitale del Laos.",
         category: "Oggetti", rarity: 3, value: 2, size: 1,
-        hint: "Sottile, silenzioso e fedele: custodisce il punto esatto in cui hai interrotto la tua storia tra le pagine."
+        hint: "Sottile, elegante e fedele: custodisce in silenzio il punto esatto in cui ti eri fermata."
       },
       {
         day: 29, date: "2027-01-22", label: "22 Gen", chapter: "Laos",
         city: "Vang Vieng", coords: "18°55'N 102°26'E", icon: "🏞️",
-        memory: "Montagne carsiche avvolte nella foschia, lagune turchesi e l'ultima vigilia dei tuoi vent'anni.",
+        memory: "Montagne carsiche avvolte nella foschia tropicale e lagune smeraldo, a un solo giorno dai 30.",
         category: "Da indossare", rarity: 4, value: 4, size: 2,
-        hint: "Un filtro di stile sul tuo sguardo per affrontare la luce tropicale dell'Oriente."
+        hint: "Un tocco di stile per guardare la luce dei tropici con occhi nuovi."
       },
       {
         day: 30, date: "2027-01-23", label: "23 Gen", chapter: "Laos", special: true,
         city: "Luang Prabang", coords: "19°53'N 102°08'E", icon: "👑",
-        memory: "Tra fiumi sacri, lanterne e meraviglia: benvenuta nei tuoi splendidi 30 anni, Costanza!",
+        memory: "Tra lanterne accese, templi dorati e la magia senza tempo di Luang Prabang: buon 30° compleanno, Costanza!",
         category: "Compleanno <3", rarity: 5, value: 5, size: 3,
-        hint: "L'ultimo sigillo d'oro di questo viaggio lungo trenta giorni e trent'anni. Buon Compleanno, amore mio!"
+        hint: "L'ultimo sigillo d'oro di questo viaggio lungo trenta giorni e trent'anni: buon compleanno, amore!"
       }
     ];
 
     /* =========================================
        UTILITÀ SCALE 1-5 (RARITÀ, VALORE, GRANDEZZA) & CATEGORIE
        ========================================= */
-    function getCategoryClass(category) {
-      const c = (category || "").toLowerCase();
-      if (c.includes("viaggi")) return "cat-viaggi";
-      if (c.includes("buoni")) return "cat-buoni";
-      if (c.includes("oggetti")) return "cat-oggetti";
-      if (c.includes("indossare")) return "cat-indossare";
-      if (c.includes("esperienze")) return "cat-esperienze";
-      if (c.includes("beauty")) return "cat-beauty";
-      if (c.includes("compleanno") || c.includes("speciale")) return "cat-speciale";
-      return "cat-segreta";
-    }
-
-    function escapeHTML(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;");
-    }
-
-    function renderRarityDots(score, mini = false) {
+    function renderRarityDots(score, mini = false, sequentialAnim = false) {
       const n = Math.max(1, Math.min(5, Number(score) || 1));
       if (mini) {
         let html = `<span class="mini-dots" aria-label="Rarità ${n} su 5" title="Rarità ${n}/5">`;
@@ -2111,27 +2162,31 @@
       }
       let html = `<span class="dots-scale" aria-label="Rarità ${n} su 5">`;
       for (let i = 1; i <= 5; i++) {
-        html += `<span class="rarity-dot ${i <= n ? "filled" : ""}"></span>`;
+        const animCls = (sequentialAnim && i <= n) ? "seq-pop" : "";
+        const delayStyle = (sequentialAnim && i <= n) ? `style="animation-delay: ${0.08 + i * 0.08}s"` : "";
+        html += `<span class="rarity-dot ${i <= n ? "filled" : ""} ${animCls}" ${delayStyle}></span>`;
       }
       return html + `</span>`;
     }
 
-    function renderSymbolScale(score, symbol, label) {
+    function renderSymbolScale(score, symbol, label, sequentialAnim = false, baseDelay = 0.22) {
       const n = Math.max(1, Math.min(5, Number(score) || 1));
       let html = `<span class="symbol-scale" aria-label="${label}: ${n} su 5">`;
       for (let i = 1; i <= 5; i++) {
-        html += `<span class="sym-unit ${i <= n ? "on" : "off"}">${symbol}</span>`;
+        const isOn = i <= n;
+        const animCls = (sequentialAnim && isOn) ? "seq-pop" : "";
+        const delayStyle = (sequentialAnim && isOn) ? `style="animation-delay: ${(baseDelay + i * 0.075).toFixed(2)}s"` : "";
+        html += `<span class="sym-unit ${isOn ? "on" : "off"} ${animCls}" ${delayStyle}>${symbol}</span>`;
       }
       return html + `</span>`;
     }
 
     /* =========================================
-       EFFETTI SONORI SINTETIZZATI (WEB AUDIO API)
+       EFFETTI SONORI & COLONNA SONORA DI SOTTOFONDO (VALZER 3/4 + MP3)
        ========================================= */
     let audioCtx = null;
 
-    function getAudioCtx() {
-      if (!soundEnabled) return null;
+    function ensureSharedAudioCtx() {
       if (!audioCtx) {
         const AudioContext = window.AudioContext || window.webkitAudioContext;
         if (AudioContext) audioCtx = new AudioContext();
@@ -2141,6 +2196,338 @@
       }
       return audioCtx;
     }
+
+    function getAudioCtx() {
+      if (!soundEnabled) return null;
+      return ensureSharedAudioCtx();
+    }
+
+    /* --- Motore Musicale Polifonico: supporto MP3 esterno + Valzer 3/4 Celesta, Arpa & Archi (24 battute) --- */
+    let customAudioAvailable = false;
+    let musicMasterGain = null;
+    let musicSchedulerTimer = null;
+    let nextBeatTime = 0;
+    let currentWaltzBeat = 0;
+
+    const customAudioEl = document.getElementById("custom-bg-audio");
+    if (customAudioEl) {
+      customAudioEl.volume = 0;
+      customAudioEl.addEventListener("canplaythrough", () => {
+        customAudioAvailable = true;
+      });
+      customAudioEl.addEventListener("error", () => {
+        customAudioAvailable = false;
+      });
+    }
+
+    // Frequenze temperamento equabile per il valzer incantato in Mi minore / Sol maggiore
+    const NOTE_FREQS = {
+      C3: 130.81, D3: 146.83, E3: 164.81, F3: 174.61, Fs3: 185.00, G3: 196.00, A3: 220.00, B3: 246.94,
+      C4: 261.63, D4: 293.66, Ds4: 311.13, E4: 329.63, Fs4: 369.99, G4: 392.00, A4: 440.00, B4: 493.88,
+      C5: 523.25, D5: 587.33, Ds5: 622.25, E5: 659.25, Fs5: 739.99, G5: 783.99, A5: 880.00, B5: 987.77
+    };
+
+    // 24 battute armoniche in 3/4 (72 semiminime in loop continuo morbido)
+    const WALTZ_BARS = [
+      // Sezione A (Battute 1-8): Tema misterioso e romantico in Mi minore -> Sol maggiore
+      { pad: "E3", arp: ["E3", "B3", "G4"], mel: [null, "B4", "E5"] },
+      { pad: "E3", arp: ["E3", "B3", "G4"], mel: ["G5", "Fs5", "E5"] },
+      { pad: "C3", arp: ["C3", "G3", "E4"], mel: ["D5", "C5", "B4"] },
+      { pad: "A3", arp: ["A3", "E4", "C5"], mel: ["C5", null, "A4"] },
+      { pad: "D3", arp: ["D3", "A3", "Fs4"], mel: ["Fs4", "A4", "D5"] },
+      { pad: "G3", arp: ["G3", "D4", "B4"], mel: ["B4", "D5", "G5"] },
+      { pad: "C3", arp: ["C3", "G3", "E4"], mel: ["Fs5", "E5", "D5"] },
+      { pad: "B3", arp: ["B3", "Fs4", "Ds4"], mel: ["Ds5", null, "B4"] },
+
+      // Sezione B (Battute 9-16): Apertura luminosa e sognante
+      { pad: "E3", arp: ["E3", "B3", "G4"], mel: ["E5", "Fs5", "G5"] },
+      { pad: "D3", arp: ["D3", "B3", "G4"], mel: ["B5", "A5", "G5"] },
+      { pad: "C3", arp: ["C3", "G3", "E4"], mel: ["A5", "G5", "E5"] },
+      { pad: "G3", arp: ["G3", "D4", "B4"], mel: ["D5", null, "B4"] },
+      { pad: "A3", arp: ["A3", "E4", "C5"], mel: ["C5", "D5", "E5"] },
+      { pad: "E3", arp: ["E3", "B3", "G4"], mel: ["G5", "Fs5", "E5"] },
+      { pad: "Fs3", arp: ["D3", "A3", "C5"], mel: ["Fs5", "E5", "Ds5"] },
+      { pad: "B3", arp: ["B3", "Fs4", "A4"], mel: ["B4", null, null] },
+
+      // Sezione C (Battute 17-24): Valzer dei ricordi di viaggio e cadenza dolce
+      { pad: "G3", arp: ["G3", "D4", "B4"], mel: ["D5", "G5", "Fs5"] },
+      { pad: "D3", arp: ["D3", "A3", "Fs4"], mel: ["A5", "Fs5", "D5"] },
+      { pad: "E3", arp: ["E3", "B3", "G4"], mel: ["E5", "G5", "B5"] },
+      { pad: "C3", arp: ["C3", "G3", "E4"], mel: ["A5", "G5", "E5"] },
+      { pad: "A3", arp: ["A3", "E4", "C5"], mel: ["C5", "E5", "A5"] },
+      { pad: "B3", arp: ["B3", "Fs4", "Ds4"], mel: ["G5", "Fs5", "Ds5"] },
+      { pad: "E3", arp: ["E3", "B3", "G4"], mel: ["E5", null, "B4"] },
+      { pad: "E3", arp: ["E3", "G3", "B3"], mel: ["E4", null, null] }
+    ];
+
+    let musicBusReady = false;
+    let musicDryBus = null;
+
+    function setupMusicGraph(ctx) {
+      if (musicBusReady && musicMasterGain) return;
+      musicMasterGain = ctx.createGain();
+      musicMasterGain.gain.setValueAtTime(0.0001, ctx.currentTime);
+
+      // Filtro low-pass caldo per eliminare qualsiasi asprezza digitale
+      const warmthFilter = ctx.createBiquadFilter();
+      warmthFilter.type = "lowpass";
+      warmthFilter.frequency.setValueAtTime(2150, ctx.currentTime);
+      warmthFilter.Q.setValueAtTime(0.6, ctx.currentTime);
+
+      // Eco/riverbero soffuso da sala incantata
+      const delayNode = ctx.createDelay(1.2);
+      delayNode.delayTime.setValueAtTime(0.36, ctx.currentTime);
+      const feedbackGain = ctx.createGain();
+      feedbackGain.gain.setValueAtTime(0.32, ctx.currentTime);
+      const wetFilter = ctx.createBiquadFilter();
+      wetFilter.type = "lowpass";
+      wetFilter.frequency.setValueAtTime(1350, ctx.currentTime);
+      const wetGain = ctx.createGain();
+      wetGain.gain.setValueAtTime(0.36, ctx.currentTime);
+
+      musicDryBus = warmthFilter;
+      warmthFilter.connect(musicMasterGain);
+
+      warmthFilter.connect(delayNode);
+      delayNode.connect(wetFilter);
+      wetFilter.connect(feedbackGain);
+      feedbackGain.connect(delayNode);
+      wetFilter.connect(wetGain);
+      wetGain.connect(musicMasterGain);
+
+      musicMasterGain.connect(ctx.destination);
+      musicBusReady = true;
+    }
+
+    function playCelestaNote(ctx, freq, startTime, duration = 1.35) {
+      if (!freq || !musicDryBus) return;
+      const osc1 = ctx.createOscillator();
+      const osc2 = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      osc1.type = "sine";
+      osc2.type = "triangle";
+      osc1.frequency.setValueAtTime(freq, startTime);
+      osc2.frequency.setValueAtTime(freq * 2, startTime);
+
+      const g2 = ctx.createGain();
+      g2.gain.setValueAtTime(0.08, startTime);
+      g2.gain.exponentialRampToValueAtTime(0.001, startTime + 0.28);
+
+      gain.gain.setValueAtTime(0.0001, startTime);
+      gain.gain.linearRampToValueAtTime(0.115, startTime + 0.028);
+      gain.gain.exponentialRampToValueAtTime(0.0005, startTime + duration);
+
+      osc1.connect(gain);
+      osc2.connect(g2);
+      g2.connect(gain);
+      gain.connect(musicDryBus);
+
+      osc1.start(startTime);
+      osc2.start(startTime);
+      osc1.stop(startTime + duration + 0.05);
+      osc2.stop(startTime + duration + 0.05);
+    }
+
+    function playHarpPluck(ctx, freq, startTime, duration = 1.15) {
+      if (!freq || !musicDryBus) return;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(freq, startTime);
+
+      gain.gain.setValueAtTime(0.0001, startTime);
+      gain.gain.linearRampToValueAtTime(0.062, startTime + 0.022);
+      gain.gain.exponentialRampToValueAtTime(0.0005, startTime + duration);
+
+      osc.connect(gain);
+      gain.connect(musicDryBus);
+      osc.start(startTime);
+      osc.stop(startTime + duration + 0.04);
+    }
+
+    function playWarmStringPad(ctx, freq, startTime, duration = 1.65) {
+      if (!freq || !musicDryBus) return;
+      const oscA = ctx.createOscillator();
+      const oscB = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      oscA.type = "sine";
+      oscB.type = "triangle";
+      oscA.frequency.setValueAtTime(freq, startTime);
+      oscB.frequency.setValueAtTime(freq * 1.003, startTime); // leggerissimo detune caldo d'archi
+
+      gain.gain.setValueAtTime(0.0001, startTime);
+      gain.gain.linearRampToValueAtTime(0.05, startTime + 0.42);
+      gain.gain.setValueAtTime(0.045, startTime + duration - 0.45);
+      gain.gain.exponentialRampToValueAtTime(0.0005, startTime + duration);
+
+      oscA.connect(gain);
+      oscB.connect(gain);
+      gain.connect(musicDryBus);
+      oscA.start(startTime);
+      oscB.start(startTime);
+      oscA.stop(startTime + duration + 0.06);
+      oscB.stop(startTime + duration + 0.06);
+    }
+
+    function scheduleWaltzTicks() {
+      if (!musicIsPlaying || customAudioAvailable) return;
+      const ctx = ensureSharedAudioCtx();
+      if (!ctx) return;
+
+      const beatSec = 0.54; // Valzer dolce ~111 BPM in 3/4
+      while (nextBeatTime < ctx.currentTime + 0.25) {
+        const totalBeats = WALTZ_BARS.length * 3;
+        const barIdx = Math.floor((currentWaltzBeat % totalBeats) / 3);
+        const beatInBar = currentWaltzBeat % 3;
+        const bar = WALTZ_BARS[barIdx];
+
+        if (beatInBar === 0 && bar.pad) {
+          playWarmStringPad(ctx, NOTE_FREQS[bar.pad], nextBeatTime, beatSec * 3.05);
+        }
+        const arpNote = bar.arp[beatInBar];
+        if (arpNote) {
+          playHarpPluck(ctx, NOTE_FREQS[arpNote], nextBeatTime, beatSec * 2.2);
+        }
+        const melNote = bar.mel[beatInBar];
+        if (melNote) {
+          playCelestaNote(ctx, NOTE_FREQS[melNote], nextBeatTime, beatSec * 2.5);
+        }
+
+        nextBeatTime += beatSec;
+        currentWaltzBeat = (currentWaltzBeat + 1) % totalBeats;
+      }
+    }
+
+    function updateMusicButtonUI() {
+      const btn = document.getElementById("btn-music");
+      const icon = document.getElementById("music-icon");
+      const lbl = document.getElementById("music-label");
+      if (!btn || !icon || !lbl) return;
+
+      if (musicWanted) {
+        icon.textContent = "🎵";
+        lbl.textContent = "Melodia: ON";
+        btn.classList.toggle("playing", musicIsPlaying);
+      } else {
+        icon.textContent = "🔇";
+        lbl.textContent = "Melodia: OFF";
+        btn.classList.remove("playing");
+      }
+    }
+
+    let mp3FadeInterval = null;
+
+    function startBackgroundMusic() {
+      if (!musicWanted) {
+        updateMusicButtonUI();
+        return;
+      }
+
+      if (customAudioAvailable && customAudioEl) {
+        clearInterval(mp3FadeInterval);
+        customAudioEl.play().then(() => {
+          musicIsPlaying = true;
+          updateMusicButtonUI();
+          mp3FadeInterval = setInterval(() => {
+            if (customAudioEl.volume < 0.42) {
+              customAudioEl.volume = Math.min(0.42, customAudioEl.volume + 0.03);
+            } else {
+              clearInterval(mp3FadeInterval);
+            }
+          }, 110);
+        }).catch(() => {
+          updateMusicButtonUI();
+        });
+        return;
+      }
+
+      const ctx = ensureSharedAudioCtx();
+      if (!ctx) return;
+      setupMusicGraph(ctx);
+
+      if (!musicIsPlaying) {
+        musicIsPlaying = true;
+        nextBeatTime = ctx.currentTime + 0.08;
+        clearInterval(musicSchedulerTimer);
+        musicSchedulerTimer = setInterval(scheduleWaltzTicks, 95);
+      }
+
+      const now = ctx.currentTime;
+      musicMasterGain.gain.cancelScheduledValues(now);
+      musicMasterGain.gain.setValueAtTime(Math.max(0.0001, musicMasterGain.gain.value), now);
+      musicMasterGain.gain.linearRampToValueAtTime(0.68, now + 1.8); // Fade-in dolce
+      updateMusicButtonUI();
+    }
+
+    function stopBackgroundMusic(fadeOut = true) {
+      musicIsPlaying = false;
+      clearInterval(musicSchedulerTimer);
+      musicSchedulerTimer = null;
+
+      if (customAudioEl && !customAudioEl.paused) {
+        clearInterval(mp3FadeInterval);
+        if (fadeOut) {
+          mp3FadeInterval = setInterval(() => {
+            if (customAudioEl.volume > 0.04) {
+              customAudioEl.volume = Math.max(0, customAudioEl.volume - 0.05);
+            } else {
+              customAudioEl.volume = 0;
+              customAudioEl.pause();
+              clearInterval(mp3FadeInterval);
+            }
+          }, 70);
+        } else {
+          customAudioEl.pause();
+          customAudioEl.volume = 0;
+        }
+      }
+
+      if (audioCtx && musicMasterGain) {
+        const now = audioCtx.currentTime;
+        musicMasterGain.gain.cancelScheduledValues(now);
+        musicMasterGain.gain.setValueAtTime(Math.max(0.0001, musicMasterGain.gain.value), now);
+        musicMasterGain.gain.exponentialRampToValueAtTime(0.0001, now + (fadeOut ? 0.85 : 0.08));
+      }
+      updateMusicButtonUI();
+    }
+
+    function toggleMusic() {
+      musicWanted = !musicWanted;
+      try { localStorage.setItem(STORAGE_MUSIC_PREF_KEY, String(musicWanted)); } catch (e) {}
+      if (musicWanted) {
+        startBackgroundMusic();
+      } else {
+        stopBackgroundMusic(true);
+      }
+    }
+
+    function triggerLocalMp3Picker() {
+      document.getElementById("local-mp3-input")?.click();
+    }
+
+    function handleLocalMp3Upload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file || !customAudioEl) return;
+      stopBackgroundMusic(false);
+      const blobUrl = URL.createObjectURL(file);
+      customAudioEl.src = blobUrl;
+      customAudioAvailable = true;
+      musicWanted = true;
+      try { localStorage.setItem(STORAGE_MUSIC_PREF_KEY, "true"); } catch (e) {}
+      startBackgroundMusic();
+    }
+
+    // Se la mappa era già sbloccata in precedenza, avvia dolcemente la musica al primo tocco dell'utente
+    function tryAutoStartMusicOnFirstGesture() {
+      const lockHidden = document.getElementById("lock-screen").classList.contains("hidden");
+      if (lockHidden && musicWanted && !musicIsPlaying) {
+        startBackgroundMusic();
+      }
+    }
+    document.addEventListener("pointerdown", tryAutoStartMusicOnFirstGesture, { passive: true });
+    document.addEventListener("keydown", tryAutoStartMusicOnFirstGesture);
 
     function playSound(type) {
       const ctx = getAudioCtx();
@@ -2235,11 +2622,23 @@
 
       if (input.toLowerCase() === PASSWORD_SEGRETA.toLowerCase()) {
         playSound("special");
+        const rect = card.getBoundingClientRect();
+        spawnMagicParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, 36, true);
+
         document.getElementById("lock-screen").classList.add("hidden");
         try { localStorage.setItem(STORAGE_UNLOCKED_KEY, "true"); } catch (e) {}
         err.textContent = "";
         inputEl.value = "";
-        setTimeout(drawTrailPath, 140);
+
+        // Animazione di srotolamento della pergamena e cascata delle tappe + fade-in musica
+        const sheet = document.getElementById("map-sheet");
+        sheet.classList.remove("unfurling");
+        void sheet.offsetWidth;
+        sheet.classList.add("unfurling");
+        animateCascadeNextRender = true;
+        renderMap();
+        startBackgroundMusic();
+        setTimeout(drawTrailPath, 160);
       } else {
         playSound("locked");
         err.textContent = "La parola d'ordine non è corretta! Riprova...";
@@ -2261,6 +2660,7 @@
 
     function relockMap() {
       playSound("lumos");
+      stopBackgroundMusic(true);
       if (lumosActive) toggleLumos();
       closeModal();
       closePassportModal();
@@ -2437,6 +2837,9 @@
     function renderMap() {
       const root = document.getElementById("map-nodes-root");
       root.innerHTML = "";
+      const doCascade = animateCascadeNextRender;
+      animateCascadeNextRender = false;
+      let cascadeIndex = 0;
 
       const chapters = [
         { id: "chapter-sicilia", name: "Sicilia", title: "Sicilia", dates: "25 Dicembre – 1 Gennaio", icon: "🌋" },
@@ -2448,7 +2851,10 @@
 
       chapters.forEach(ch => {
         const banner = document.createElement("div");
-        banner.className = "region-banner";
+        banner.className = `region-banner ${doCascade ? "cascade-enter" : ""}`;
+        if (doCascade) {
+          banner.style.animationDelay = `${(cascadeIndex++ * 0.035).toFixed(2)}s`;
+        }
         banner.id = ch.id;
         banner.innerHTML = `<span>${ch.dates}</span><h2>${ch.icon} ${ch.title}</h2>`;
         root.appendChild(banner);
@@ -2480,7 +2886,7 @@
             subHTML = `<div class="stop-sub">Mezzanotte del ${stopData.label}</div>`;
           }
 
-          const isVoucherStop = stopData.category === "Buoni";
+          const isVoucherStop = Boolean(stopData.isVoucher || stopData.category === "Buoni");
           const isRedeemed = isVoucherStop && redeemedVouchers[stopData.day];
           const redeemedBadgeHTML = (isOpened && isRedeemed)
             ? `<span class="redeemed-mini-badge">✓ Riscattato</span>`
@@ -2489,7 +2895,10 @@
           const side = stopData.special ? "center" : (stopData.day % 2 === 1 ? "left" : "right");
           const stopEl = document.createElement("div");
           stopEl.id = `stop-day-${stopData.day}`;
-          stopEl.className = `map-stop ${side} ${state} ${stopData.special ? "special" : ""}`;
+          stopEl.className = `map-stop ${side} ${state} ${stopData.special ? "special" : ""} ${doCascade ? "cascade-enter" : ""}`;
+          if (doCascade) {
+            stopEl.style.animationDelay = `${(cascadeIndex++ * 0.032).toFixed(2)}s`;
+          }
 
           stopEl.innerHTML = `
             <div class="stop-inner">
@@ -2649,25 +3058,25 @@
       }
 
       svg.innerHTML = `
-        <path id="full-trail-path" d="${fullD}" fill="none" stroke="#4a321f" stroke-width="3" stroke-dasharray="8 8" stroke-linecap="round" opacity="0.42"/>
-        ${activeD ? `<path id="active-trail-path" d="${activeD}" fill="none" stroke="#7a1c1c" stroke-width="3.2" stroke-dasharray="2 7" stroke-linecap="round" opacity="0.8"/>` : ""}
+        <path id="full-trail-path" d="${fullD}" fill="none" stroke="#4a321f" stroke-width="3" stroke-dasharray="8 8" stroke-linecap="round" opacity="0.38"/>
+        ${activeD ? `<path d="${activeD}" fill="none" stroke="#b88a2d" stroke-width="6.5" stroke-linecap="round" opacity="0.22"/>` : ""}
+        ${activeD ? `<path id="active-trail-path" class="active-trail-flow" d="${activeD}" fill="none" stroke="#7a1c1c" stroke-width="3.3" stroke-dasharray="9 6" stroke-linecap="round" opacity="0.88"/>` : ""}
         <g id="footprints-layer"></g>
       `;
 
-      const pathForSteps = svg.querySelector("#active-trail-path") || svg.querySelector("#full-trail-path");
+      const pathForSteps = svg.querySelector("#active-trail-path");
       const footprintsLayer = svg.querySelector("#footprints-layer");
-      if (!pathForSteps || !footprintsLayer) return;
+      if (!pathForSteps || !footprintsLayer || lastActiveIdx < 1) return;
 
       const totalLen = pathForSteps.getTotalLength();
-      const walkLen = lastActiveIdx >= 1 ? totalLen : Math.min(totalLen, 250);
-      const stepSpacing = 34;
-      const numSteps = Math.min(48, Math.floor(walkLen / stepSpacing));
+      const stepSpacing = 32;
+      const numSteps = Math.min(54, Math.floor(totalLen / stepSpacing));
 
       let stepsHTML = "";
       for (let s = 1; s <= numSteps; s++) {
         const dist = s * stepSpacing;
         const pt = pathForSteps.getPointAtLength(dist);
-        const ptAhead = pathForSteps.getPointAtLength(Math.min(walkLen, dist + 4));
+        const ptAhead = pathForSteps.getPointAtLength(Math.min(totalLen, dist + 4));
         const angle = Math.atan2(ptAhead.y - pt.y, ptAhead.x - pt.x) * (180 / Math.PI) + 90;
         const sideOffset = (s % 2 === 0 ? 5.5 : -5.5);
         const delay = ((s % 8) * 0.42).toFixed(2);
@@ -2716,12 +3125,16 @@
           </div>
         `;
       } else if (state === "ready") {
-        // STATO 2: Pronto da spezzare OGGI (cerimonia interattiva del grande sigillo 3D)
+        // STATO 2: Pronto da spezzare OGGI (cerimonia interattiva del grande sigillo 3D con crepe dorate)
         container.innerHTML = `
           <h2 class="city-name" style="margin-bottom: 6px;">Il Sigillo di Oggi (${stopData.label})</h2>
           <p class="city-memory">Una città importante della tua storia e l'identikit segreto del regalo ti attendono sotto la ceralacca...</p>
           <div class="wax-ceremony-wrap">
             <button class="big-wax-seal ${stopData.special ? "special-gold" : ""}" id="wax-break-btn" onclick="breakSealCeremony(${stopData.day})">
+              <svg class="wax-cracks-svg" viewBox="0 0 120 120" fill="none">
+                <path d="M60 60 L22 25 M60 60 L98 28 M60 60 L104 76 M60 60 L54 112 M60 60 L14 82" stroke="#ffe799" stroke-width="2.6" stroke-linecap="round"/>
+                <path d="M42 43 L28 52 M78 44 L89 55 M57 84 L72 98" stroke="#fff7d6" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
               <span class="big-wax-emblem">C &bull; ${stopData.day}</span>
               <span class="big-wax-sub">${stopData.special ? "Sigillo d'Oro" : "Spezza Sigillo"}</span>
             </button>
@@ -2746,7 +3159,7 @@
       const rect = btn
         ? btn.getBoundingClientRect()
         : { left: window.innerWidth / 2, top: window.innerHeight / 2, width: 0, height: 0 };
-      spawnMagicParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, stopData.special ? 38 : 24, stopData.special);
+      spawnMagicParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, stopData.special ? 46 : 36, stopData.special);
 
       playSound(stopData.special ? "special" : "chime");
 
@@ -2758,14 +3171,14 @@
       setTimeout(() => {
         renderOpenedStopContent(stopData, true);
         renderMap();
-      }, 390);
+      }, 490);
     }
 
     function renderOpenedStopContent(stopData, animateReveal) {
       const container = document.getElementById("modal-dynamic-content");
       const animClass = animateReveal ? "reveal-animate" : "";
       const catClass = getCategoryClass(stopData.category);
-      const isVoucherStop = stopData.category === "Buoni";
+      const isVoucherStop = Boolean(stopData.isVoucher || stopData.category === "Buoni");
 
       let bottomActionHTML = "";
       if (isVoucherStop) {
@@ -2787,8 +3200,8 @@
       }
 
       const valueHTML = isVoucherStop
-        ? `${renderSymbolScale(stopData.value, "🪙", "Valore Stimato")}<span class="inestimabile-tag">Inestimabile</span>`
-        : renderSymbolScale(stopData.value, "🪙", "Valore Stimato");
+        ? `${renderSymbolScale(stopData.value, "🪙", "Valore Stimato", animateReveal, 0.24)}<span class="inestimabile-tag">Inestimabile</span>`
+        : renderSymbolScale(stopData.value, "🪙", "Valore Stimato", animateReveal, 0.24);
 
       container.innerHTML = `
         <div class="${animClass}">
@@ -2816,7 +3229,7 @@
               <div class="stat-box">
                 <div class="stat-label">Rarità</div>
                 <div class="stat-val">
-                  ${renderRarityDots(stopData.rarity, false)}
+                  ${renderRarityDots(stopData.rarity, false, animateReveal)}
                 </div>
               </div>
               <div class="stat-box">
@@ -2828,13 +3241,13 @@
               <div class="stat-box">
                 <div class="stat-label">Grandezza</div>
                 <div class="stat-val">
-                  ${renderSymbolScale(stopData.size, "📦", "Grandezza")}
+                  ${renderSymbolScale(stopData.size, "📦", "Grandezza", animateReveal, 0.42)}
                 </div>
               </div>
             </div>
 
             <div class="riddle-box">
-              <strong>Indizio Enigmatico</strong>
+              <strong>Indizio del Giorno</strong>
               «${stopData.hint}»
             </div>
 
@@ -2915,31 +3328,89 @@
 
     function spawnMagicParticles(x, y, count, isGoldSpecial) {
       const colors = isGoldSpecial
-        ? ["#f7dc88", "#d4a237", "#fff4cc", "#b88a2d"]
-        : ["#f5d376", "#b88a2d", "#9e2727", "#7a1c1c"];
+        ? ["#f7dc88", "#d4a237", "#fff4cc", "#b88a2d", "#9e2727"]
+        : ["#f5d376", "#b88a2d", "#c73838", "#7a1c1c", "#ffeab3"];
 
       for (let i = 0; i < count; i++) {
         const p = document.createElement("div");
         p.className = "magic-particle";
-        const size = Math.random() * 7 + 4;
-        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
-        const dist = Math.random() * 115 + 45;
+        const size = Math.random() * 8 + 4;
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.55;
+        const dist = Math.random() * 130 + 45;
         const dx = Math.cos(angle) * dist;
         const dy = Math.sin(angle) * dist;
 
         p.style.width = `${size}px`;
         p.style.height = `${size}px`;
+        p.style.borderRadius = i % 3 === 0 ? "2px" : "50%";
         p.style.left = `${x - size / 2}px`;
         p.style.top = `${y - size / 2}px`;
         p.style.background = colors[i % colors.length];
-        p.style.boxShadow = `0 0 8px ${colors[i % colors.length]}`;
+        p.style.boxShadow = `0 0 9px ${colors[i % colors.length]}`;
         p.style.setProperty("--dx", `${dx}px`);
         p.style.setProperty("--dy", `${dy}px`);
 
         document.body.appendChild(p);
-        setTimeout(() => p.remove(), 900);
+        setTimeout(() => p.remove(), 920);
       }
     }
+
+    /* =========================================
+       CANVAS POLVERE MAGICA DORATA & LUCCIOLE
+       ========================================= */
+    (function initMagicDustCanvas() {
+      const canvas = document.getElementById("magic-dust-canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      let w = 0;
+      let h = 0;
+      let motes = [];
+
+      function resizeDust() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+        const count = Math.min(44, Math.max(22, Math.floor((w * h) / 28000)));
+        motes = Array.from({ length: count }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 2.1 + 0.8,
+          vx: (Math.random() - 0.5) * 0.24,
+          vy: -Math.random() * 0.28 - 0.06,
+          phase: Math.random() * Math.PI * 2,
+          speed: Math.random() * 0.02 + 0.008,
+          warm: Math.random() > 0.3
+        }));
+      }
+
+      function drawDust() {
+        ctx.clearRect(0, 0, w, h);
+        for (let i = 0; i < motes.length; i++) {
+          const m = motes[i];
+          m.phase += m.speed;
+          m.x += m.vx + Math.sin(m.phase) * 0.14;
+          m.y += m.vy;
+
+          if (m.y < -10) { m.y = h + 10; m.x = Math.random() * w; }
+          if (m.x < -10) m.x = w + 10;
+          if (m.x > w + 10) m.x = -10;
+
+          const alpha = (0.25 + 0.45 * (0.5 + 0.5 * Math.sin(m.phase))) * (lumosActive ? 1.25 : 0.85);
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+          ctx.fillStyle = m.warm
+            ? `rgba(248, 216, 132, ${alpha.toFixed(3)})`
+            : `rgba(255, 244, 210, ${alpha.toFixed(3)})`;
+          ctx.shadowBlur = 8;
+          ctx.shadowColor = "rgba(245, 200, 95, 0.65)";
+          ctx.fill();
+        }
+        requestAnimationFrame(drawDust);
+      }
+
+      window.addEventListener("resize", resizeDust);
+      resizeDust();
+      requestAnimationFrame(drawDust);
+    })();
 
     function closeModal() {
       document.getElementById("modal-overlay").classList.remove("open");
@@ -2958,10 +3429,12 @@
       document.fonts.ready.then(() => requestAnimationFrame(drawTrailPath));
     }
     window.addEventListener("load", () => {
+      updateMusicButtonUI();
       renderMap();
       setTimeout(drawTrailPath, 150);
     });
 
+    updateMusicButtonUI();
     renderMap();
   </script>
 </body>
