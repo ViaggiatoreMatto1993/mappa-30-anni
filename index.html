@@ -9,16 +9,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@400;600;700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
   <style>
     :root {
-      --parchment-1: #f4e8c9;
-      --parchment-2: #e5cf9b;
-      --parchment-3: #d2b275;
+      --parchment-light: #efe0bb;
+      --parchment-base: #e8d5a7;
+      --parchment-deep: #d5b77a;
       --ink: #2a1c11;
       --ink-soft: #5c4028;
       --wax-red: #7a1c1c;
       --wax-gold: #b88a2d;
       --path-ink: #4a321f;
       --lumos-x: 50%;
-      --lumos-y: 30%;
+      --lumos-y: 25%;
     }
 
     * {
@@ -33,8 +33,8 @@
 
     body {
       font-family: 'IM Fell English', 'Crimson Pro', Georgia, serif;
-      background-color: #17100b;
-      background-image: radial-gradient(circle at center, #2d1e13 0%, #0e0905 100%);
+      background-color: #160f0a;
+      background-image: radial-gradient(circle at center, #2b1d12 0%, #0e0905 100%);
       color: var(--ink);
       min-height: 100vh;
       display: flex;
@@ -44,7 +44,7 @@
     }
 
     /* =========================================
-       SCHERMATA DI ACCESSO A TEMA PERGAMENA
+       1. SCHERMATA DI ACCESSO (PASSWORD)
        ========================================= */
     #lock-screen {
       position: fixed;
@@ -55,7 +55,7 @@
       justify-content: center;
       padding: 20px;
       z-index: 1000;
-      transition: opacity 0.8s ease, visibility 0.8s ease;
+      transition: opacity 0.7s ease, visibility 0.7s ease;
     }
 
     #lock-screen.hidden {
@@ -65,57 +65,47 @@
     }
 
     .lock-parchment {
-      background:
-        radial-gradient(circle at 14% 88%, rgba(88, 52, 18, 0.28) 0%, transparent 32%),
-        radial-gradient(circle at 88% 12%, rgba(74, 42, 14, 0.24) 0%, transparent 28%),
-        radial-gradient(circle at 30% 20%, rgba(255,250,235,0.58), transparent 60%),
-        linear-gradient(145deg, var(--parchment-1), var(--parchment-2) 58%, var(--parchment-3));
+      background-color: var(--parchment-base);
+      background-image:
+        radial-gradient(circle at 15% 85%, rgba(92, 56, 22, 0.22) 0%, transparent 35%),
+        radial-gradient(circle at 86% 14%, rgba(82, 48, 18, 0.18) 0%, transparent 30%),
+        radial-gradient(circle at 32% 22%, rgba(255, 250, 235, 0.6), transparent 58%),
+        linear-gradient(145deg, var(--parchment-light), var(--parchment-base) 60%, var(--parchment-deep));
       border: 4px double var(--ink);
       box-shadow:
-        0 25px 70px rgba(0,0,0,0.88),
-        inset 0 0 26px rgba(40, 22, 8, 0.58),
-        inset 0 0 65px rgba(102, 66, 26, 0.42);
-      border-radius: 5px 3px 6px 4px;
-      max-width: 440px;
+        0 25px 70px rgba(0, 0, 0, 0.88),
+        inset 0 0 55px rgba(92, 56, 22, 0.42),
+        inset 0 0 18px rgba(52, 30, 10, 0.32);
+      border-radius: 4px;
+      max-width: 450px;
       width: 100%;
-      padding: 42px 30px;
+      padding: 40px 28px;
       text-align: center;
       position: relative;
-      overflow: hidden;
-    }
-
-    .lock-parchment::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(90deg, transparent 49.4%, rgba(42,28,17,0.12) 49.8%, rgba(255,248,228,0.32) 50.3%, transparent 50.8%),
-        linear-gradient(180deg, transparent 48.8%, rgba(42,28,17,0.09) 49.5%, rgba(255,248,228,0.25) 50.2%, transparent 51%);
-      pointer-events: none;
     }
 
     .lock-parchment h1 {
       font-family: 'Cinzel Decorative', serif;
-      font-size: 1.7rem;
+      font-size: 1.65rem;
       color: var(--ink);
       margin-bottom: 12px;
-      letter-spacing: 1px;
-      line-height: 1.25;
+      letter-spacing: 0.8px;
+      line-height: 1.28;
     }
 
     .lock-quote {
       font-style: italic;
-      font-size: 1.16rem;
+      font-size: 1.15rem;
       color: var(--ink-soft);
-      margin-bottom: 28px;
+      margin-bottom: 26px;
       line-height: 1.45;
     }
 
     .ink-input {
-      width: 85%;
+      width: 86%;
       padding: 10px 8px;
       font-family: 'Cinzel', serif;
-      font-size: 1.02rem;
+      font-size: 1rem;
       text-align: center;
       background: transparent;
       border: none;
@@ -134,15 +124,15 @@
     .btn-wax {
       font-family: 'Cinzel', serif;
       font-weight: 700;
-      letter-spacing: 1.2px;
+      letter-spacing: 1.1px;
       background: radial-gradient(circle at 35% 35%, #9b2626, #5e1111);
       color: #f9eccf;
       border: 2px solid #3f0909;
       padding: 12px 30px;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       border-radius: 40px;
       cursor: pointer;
-      box-shadow: 0 5px 15px rgba(0,0,0,0.45), inset 0 1px 2px rgba(255,220,200,0.3);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.45), inset 0 1px 2px rgba(255, 220, 200, 0.3);
       transition: transform 0.15s ease, filter 0.2s ease;
     }
 
@@ -160,7 +150,7 @@
       font-style: italic;
     }
 
-    @keyframes shakeCard {
+    @keyframes shakeLock {
       0%, 100% { transform: translateX(0); }
       20% { transform: translateX(-8px); }
       40% { transform: translateX(7px); }
@@ -169,366 +159,175 @@
     }
 
     .shake {
-      animation: shakeCard 0.4s ease;
+      animation: shakeLock 0.4s ease;
     }
 
     /* =========================================
-       PERGAMENA PRINCIPALE MAPPA (VISSUTA & RIPIEGATA)
+       2. PERGAMENA PRINCIPALE VISSUTA (PURO CSS)
        ========================================= */
     #map-sheet {
+      max-width: 840px;
       width: 100%;
-      max-width: 820px;
-      background-color: #dfbe82;
-      background-image:
-        /* Macchie d'inchiostro / caffè discrete agli angoli */
-        radial-gradient(circle at 6% 4%, rgba(56, 33, 14, 0.24) 0%, rgba(76, 46, 18, 0.1) 6%, transparent 13%),
-        radial-gradient(circle at 94% 11%, rgba(65, 38, 15, 0.18) 0%, transparent 10%),
-        radial-gradient(circle at 91% 78%, rgba(82, 48, 16, 0.2) 0%, rgba(82, 48, 16, 0.06) 5%, transparent 11%),
-        radial-gradient(circle at 8% 64%, rgba(78, 48, 18, 0.16) 0%, transparent 12%),
-        /* Aloni antichi d'umidità e usura */
-        radial-gradient(ellipse at 18% 16%, rgba(255,248,225,0.62), transparent 44%),
-        radial-gradient(ellipse at 82% 38%, rgba(145,98,38,0.28), transparent 48%),
-        radial-gradient(ellipse at 24% 76%, rgba(132,86,32,0.28), transparent 50%),
-        radial-gradient(ellipse at 52% 52%, rgba(252,240,208,0.35), transparent 62%),
-        /* Trama incrociata fibra pergamena */
-        repeating-linear-gradient(45deg, rgba(55,35,16,0.025) 0px, rgba(55,35,16,0.025) 2px, transparent 2px, transparent 7px),
-        repeating-linear-gradient(-38deg, rgba(75,46,18,0.02) 0px, rgba(75,46,18,0.02) 1px, transparent 1px, transparent 9px);
-      border: 6px double var(--ink);
-      border-radius: 6px 4px 7px 3px;
-      /* Bordi bruciacchiati e scuriti dal tempo stratificati */
-      box-shadow:
-        0 30px 95px rgba(0,0,0,0.92),
-        inset 0 0 18px rgba(28, 15, 5, 0.72),
-        inset 0 0 48px rgba(68, 39, 14, 0.52),
-        inset 0 0 115px rgba(108, 68, 25, 0.38);
-      padding: 36px 20px 44px;
+      margin: 0 auto;
       position: relative;
       overflow: hidden;
+      padding: 38px 22px 46px;
+      border: 5px double #2a1c11;
+      border-radius: 4px;
+      background-color: #e8d5a7;
+      background-image:
+        /* Pieghe sottili della pergamena: 1 verticale centrale + 4 orizzontali */
+        linear-gradient(90deg,
+          transparent calc(50% - 1px),
+          rgba(58, 36, 16, 0.09) 50%,
+          rgba(255, 250, 235, 0.28) calc(50% + 1px),
+          transparent calc(50% + 3px)
+        ),
+        linear-gradient(180deg,
+          transparent calc(20% - 1px),
+          rgba(58, 36, 16, 0.08) 20%,
+          rgba(255, 250, 235, 0.26) calc(20% + 1px),
+          transparent calc(20% + 3px)
+        ),
+        linear-gradient(180deg,
+          transparent calc(40% - 1px),
+          rgba(58, 36, 16, 0.08) 40%,
+          rgba(255, 250, 235, 0.26) calc(40% + 1px),
+          transparent calc(40% + 3px)
+        ),
+        linear-gradient(180deg,
+          transparent calc(60% - 1px),
+          rgba(58, 36, 16, 0.08) 60%,
+          rgba(255, 250, 235, 0.26) calc(60% + 1px),
+          transparent calc(60% + 3px)
+        ),
+        linear-gradient(180deg,
+          transparent calc(80% - 1px),
+          rgba(58, 36, 16, 0.08) 80%,
+          rgba(255, 250, 235, 0.26) calc(80% + 1px),
+          transparent calc(80% + 3px)
+        ),
+        /* Aloni antichi color tè/seppia ai margini e punti luminosi caldi */
+        radial-gradient(circle at 7% 5%, rgba(112, 70, 26, 0.22) 0%, transparent 18%),
+        radial-gradient(circle at 93% 12%, rgba(105, 64, 22, 0.18) 0%, transparent 16%),
+        radial-gradient(circle at 8% 58%, rgba(110, 68, 24, 0.17) 0%, transparent 20%),
+        radial-gradient(circle at 92% 76%, rgba(108, 66, 22, 0.20) 0%, transparent 19%),
+        radial-gradient(circle at 22% 18%, rgba(255, 249, 230, 0.58) 0%, transparent 42%),
+        radial-gradient(circle at 76% 46%, rgba(255, 247, 222, 0.44) 0%, transparent 45%),
+        radial-gradient(circle at 30% 84%, rgba(160, 112, 46, 0.22) 0%, transparent 48%),
+        repeating-linear-gradient(45deg, rgba(58, 36, 16, 0.018) 0px, rgba(58, 36, 16, 0.018) 2px, transparent 2px, transparent 8px);
+      box-shadow:
+        0 28px 85px rgba(0, 0, 0, 0.88),
+        inset 0 0 75px rgba(92, 56, 22, 0.48),
+        inset 0 0 22px rgba(52, 30, 10, 0.35);
     }
 
-    /* Cornice interna da antica carta */
+    /* Cornice interna incisa a inchiostro */
     #map-sheet::before {
       content: "";
       position: absolute;
       inset: 10px;
-      border: 1.5px solid rgba(42,28,17,0.46);
-      outline: 1px dashed rgba(42,28,17,0.25);
-      outline-offset: -5px;
-      pointer-events: none;
-      z-index: 5;
-    }
-
-    /* Pieghe realistiche dei lembi della Mappa del Malandrino */
-    #map-sheet::after {
-      content: "";
-      position: absolute;
-      inset: 0;
+      border: 1px solid rgba(42, 28, 17, 0.46);
       pointer-events: none;
       z-index: 4;
-      background-image:
-        /* Piega verticale centrale principale (ombra + filo di luce) */
-        linear-gradient(90deg,
-          transparent 0%,
-          transparent calc(50% - 2px),
-          rgba(38, 22, 9, 0.17) calc(50% - 0.5px),
-          rgba(255, 250, 232, 0.36) calc(50% + 1px),
-          rgba(42, 24, 10, 0.05) calc(50% + 4px),
-          transparent calc(50% + 14px)
-        ),
-        /* Pieghe verticali secondarie dei lembi laterali */
-        linear-gradient(90deg,
-          transparent 24.7%,
-          rgba(42, 24, 10, 0.07) 25%,
-          rgba(255, 248, 225, 0.2) 25.2%,
-          transparent 25.6%,
-          transparent 74.7%,
-          rgba(42, 24, 10, 0.07) 75%,
-          rgba(255, 248, 225, 0.2) 75.2%,
-          transparent 75.6%
-        ),
-        /* Pieghe orizzontali regolari lungo tutta la pergamena */
-        repeating-linear-gradient(180deg,
-          transparent 0px,
-          transparent 336px,
-          rgba(36, 21, 8, 0.14) 338px,
-          rgba(255, 250, 232, 0.34) 340px,
-          rgba(42, 24, 10, 0.04) 344px,
-          transparent 352px
-        );
     }
 
-    /* Grana di carta antica SVG (feTurbulence) + Macchie d'inchiostro */
-    .parchment-grain-layer {
+    /* Cartografia decorativa a penna sullo sfondo */
+    .bg-cartography-svg {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 2;
-      opacity: 0.26;
-      mix-blend-mode: multiply;
-    }
-
-    /* Livello cartografico di sfondo (linee lossodromiche, corridoi, rilievi, onde) */
-    .cartography-bg-layer {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 2;
-      overflow: hidden;
-    }
-    /* Singola Tappa sul Sentiero: posizionamento organico asimmetrico (nessuna animazione che sposti le coordinate!) */
-    .map-stop {
-      position: relative;
-      z-index: 6;
-      display: flex;
-      align-items: center;
-      justify-content: flex-start;
-      width: 100%;
-      margin-top: var(--mt, 16px);
-      margin-bottom: var(--mb, 16px);
-      padding-left: var(--x-pos, 10%);
-      padding-right: 3%;
-      cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    /* Se il sigillo si trova nella metà destra della mappa, si ancora da destra e l'etichetta punta verso l'interno */
-    .map-stop.anchor-right {
-      justify-content: flex-end;
-      padding-left: 3%;
-      padding-right: var(--x-right, 10%);
-    }
-
-    .map-stop.center-special {
-      justify-content: center;
-      padding-left: 4%;
-      padding-right: 4%;
-    }
-
-    .stop-inner {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      max-width: 88%;
-      transition: transform 0.2s ease;
-    }
-
-    .map-stop.anchor-right .stop-inner {
-      flex-direction: row-reverse;
-      text-align: right;
-    }
-
-    .map-stop.center-special .stop-inner {
-      text-align: left;
-    }
-
-    .map-stop:hover .stop-inner {
-      transform: scale(1.045);
+      z-index: 0;
+      opacity: 0.10;
     }
 
     /* =========================================
-       EFFETTO LUMOS & SCRITTE IN INCHIOSTRO SIMPATICO
+       3. INCANTESIMO LUMOS & NOTE SEGRETE DORATE
        ========================================= */
-    #lumos-overlay {
+    #lumos-spotlight {
       position: absolute;
       inset: 0;
       pointer-events: none;
-      z-index: 20;
-    /* Etichetta inchiostrata accanto al sigillo con lieve rotazione fatta a mano */
-    .stop-label {
-      background: rgba(244, 232, 201, 0.84);
-      border: 1px solid rgba(42, 28, 17, 0.22);
-      border-bottom: 1.5px dashed rgba(42,28,17,0.52);
-      padding: 5px 11px;
-      border-radius: 4px 3px 5px 2px;
-      box-shadow: 1px 2px 6px rgba(42, 24, 10, 0.12);
-      transform: rotate(var(--lbl-rot, 0deg));
+      z-index: 12;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      background: radial-gradient(
+        circle 195px at var(--lumos-x) var(--lumos-y),
+        rgba(255, 246, 200, 0.34) 0%,
+        rgba(255, 220, 125, 0.12) 45%,
+        rgba(18, 11, 5, 0.38) 100%
+      );
     }
 
-    #map-sheet.lumos-on #lumos-overlay {
+    #map-sheet.lumos-active #lumos-spotlight {
       opacity: 1;
     }
 
-    .secret-ink {
+    .marauder-secret-note {
       position: absolute;
-      z-index: 22;
+      z-index: 13;
       pointer-events: none;
-      font-style: italic;
-      font-size: 0.92rem;
-      line-height: 1.3;
       max-width: 195px;
-      color: #ffe89e;
-      text-shadow: 0 0 8px rgba(255, 215, 100, 0.9), 0 1px 2px rgba(0, 0, 0, 0.85);
+      font-style: italic;
+      font-size: 0.9rem;
+      line-height: 1.3;
+      color: #7a4f07;
+      background: rgba(255, 244, 198, 0.86);
+      border: 1px dashed rgba(145, 98, 18, 0.55);
+      padding: 4px 8px;
+      border-radius: 4px;
+      box-shadow: 0 0 12px rgba(240, 192, 74, 0.65);
       opacity: 0;
       transition: opacity 0.4s ease;
     }
 
-    #map-sheet.lumos-on .secret-ink {
-      opacity: 0.95;
+    #map-sheet.lumos-active .marauder-secret-note {
+      opacity: 0.96;
     }
 
-    /* Rosa dei venti decorativa (5 click rapidi = Pannello Segreto) */
+    /* =========================================
+       4. ROSA DEI VENTI, TOOLBAR & HEADER
+       ========================================= */
     .compass {
       position: absolute;
-      top: 22px;
-      right: 22px;
-      width: 68px;
-      height: 68px;
-      opacity: 0.6;
+      top: 20px;
+      right: 20px;
+      width: 66px;
+      height: 66px;
+      opacity: 0.62;
+      pointer-events: auto;
       cursor: pointer;
-      z-index: 30;
+      z-index: 15;
       transition: opacity 0.25s ease, transform 0.55s ease;
       -webkit-tap-highlight-color: transparent;
     }
 
     .compass:hover {
-      opacity: 0.92;
+      opacity: 0.95;
     }
 
-    .compass.spin-once {
+    .compass.spin {
       transform: rotate(360deg);
     }
 
-    @keyframes needleSway {
+    @keyframes needleFloat {
       0%, 100% { transform: rotate(-3deg); }
       50% { transform: rotate(4deg); }
     }
 
     .compass-needle {
       transform-origin: 50px 50px;
-      animation: needleSway 5.5s ease-in-out infinite;
+      animation: needleFloat 5s ease-in-out infinite;
     }
 
-    /* Barra Strumenti compatta in alto */
-    .utility-bar {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      position: relative;
-      z-index: 25;
-      margin-bottom: 14px;
-      padding-right: 74px;
-    }
-
-    .util-pill {
-      font-family: 'Cinzel', serif;
-      font-size: 0.73rem;
-      font-weight: 700;
-      letter-spacing: 0.6px;
-      background: rgba(244, 232, 201, 0.82);
-      color: var(--ink);
-      border: 1.5px solid rgba(42, 28, 17, 0.65);
-      padding: 6px 12px;
-      border-radius: 30px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.12);
-      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
-    }
-
-    .util-pill:hover {
-      background: var(--parchment-1);
-      transform: translateY(-1px);
-    }
-
-    .util-pill.active-gold {
-      background: linear-gradient(135deg, #f5d884, #c59535);
-      border-color: #5c3e06;
-      color: #231408;
-      box-shadow: 0 0 12px rgba(215, 168, 68, 0.65);
-    }
-
-    .util-pill.passport-btn {
-      border-color: var(--wax-red);
-      color: var(--wax-red);
-    }
-
-    /* Pannello Segreto del Costruttore (5 click sulla bussola) */
-    #secret-builder-panel {
-      display: none;
-      position: relative;
-      z-index: 30;
-      background: rgba(42, 28, 17, 0.94);
-      color: var(--parchment-1);
-      border: 2px solid var(--wax-gold);
-      border-radius: 6px;
-      padding: 12px 14px;
-      margin: 0 auto 18px;
-      text-align: center;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.45);
-    }
-
-    #secret-builder-panel.open {
-      display: block;
-    }
-
-    .builder-heading {
-      font-family: 'Cinzel', serif;
-      font-size: 0.75rem;
-      letter-spacing: 1.2px;
-      text-transform: uppercase;
-      color: #f2cf78;
-      margin-bottom: 8px;
-    }
-
-    .builder-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: center;
-      gap: 7px;
-      margin-top: 6px;
-    }
-
-    .builder-date {
-      font-family: 'Cinzel', serif;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 4px 8px;
-      border-radius: 4px;
-      border: 1px solid var(--wax-gold);
-      background: var(--parchment-1);
-      color: var(--ink);
-    }
-
-    .builder-btn {
-      font-family: 'Cinzel', serif;
-      font-size: 0.68rem;
-      font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 16px;
-      border: 1px solid #d2b275;
-      background: rgba(244, 232, 201, 0.14);
-      color: #f9eccf;
-      cursor: pointer;
-      transition: background 0.2s ease;
-    }
-
-    .builder-btn:hover {
-      background: rgba(244, 232, 201, 0.28);
-    }
-
-    .builder-btn.is-on {
-      background: var(--wax-gold);
-      color: #1f1309;
-      border-color: #fff1c7;
-    }
-
-    /* =========================================
-       HEADER MAPPA, PROGRESSO & SALTO CAPITOLI
-       ========================================= */
     header.map-header {
       text-align: center;
       margin-bottom: 22px;
       position: relative;
-      z-index: 10;
-      padding: 0 10px;
+      z-index: 5;
+      padding: 4px 10px 0;
     }
 
     .ribbon {
@@ -539,29 +338,77 @@
       color: var(--wax-red);
       font-weight: 700;
       margin-bottom: 6px;
+      padding: 0 54px;
     }
 
     header.map-header h1 {
       font-family: 'Cinzel Decorative', serif;
-      font-size: clamp(1.65rem, 5vw, 2.5rem);
+      font-size: clamp(1.65rem, 4.8vw, 2.5rem);
       color: var(--ink);
       margin-bottom: 8px;
-      text-shadow: 1px 1px 0 rgba(255,250,230,0.6);
-      line-height: 1.2;
+      text-shadow: 1px 1px 0 rgba(255, 250, 230, 0.65);
+      line-height: 1.22;
+      padding: 0 36px;
     }
 
-    header.map-header p {
-      font-size: 1.06rem;
+    header.map-header p.intro-text {
+      font-size: 1.07rem;
       font-style: italic;
       color: var(--ink-soft);
-      max-width: 560px;
+      max-width: 570px;
       margin: 0 auto 16px;
-      line-height: 1.42;
+      line-height: 1.44;
     }
 
+    /* Barra strumenti interattiva */
+    .toolbar-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin: 0 auto 16px;
+    }
+
+    .tool-btn {
+      font-family: 'Cinzel', serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      background: rgba(246, 235, 207, 0.88);
+      color: var(--ink);
+      border: 1.5px solid rgba(42, 28, 17, 0.65);
+      padding: 7px 14px;
+      border-radius: 26px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 6px rgba(42, 24, 10, 0.14);
+      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .tool-btn:hover {
+      background: var(--parchment-light);
+      transform: translateY(-1px);
+    }
+
+    .tool-btn.active-gold {
+      background: linear-gradient(135deg, #f5d986, #c69635);
+      border-color: #5b3d05;
+      color: #241508;
+      box-shadow: 0 0 12px rgba(204, 155, 52, 0.6);
+    }
+
+    .tool-btn.passport-pill {
+      border-color: var(--wax-red);
+      color: var(--wax-red);
+    }
+
+    /* Progresso & Countdown */
     .progress-wrap {
-      max-width: 340px;
-      margin: 0 auto 10px;
+      max-width: 350px;
+      margin: 0 auto 11px;
     }
 
     .progress-label {
@@ -569,11 +416,12 @@
       font-size: 0.82rem;
       font-weight: 700;
       margin-bottom: 5px;
+      color: var(--ink);
     }
 
     .progress-bar {
       height: 10px;
-      background: rgba(42,28,17,0.16);
+      background: rgba(42, 28, 17, 0.16);
       border: 1px solid var(--ink);
       border-radius: 10px;
       overflow: hidden;
@@ -583,63 +431,136 @@
       height: 100%;
       width: 0%;
       background: linear-gradient(90deg, var(--wax-red), var(--wax-gold));
-      transition: width 0.5s ease;
+      transition: width 0.45s ease;
     }
 
-    .next-seal-line {
-      font-size: 0.92rem;
-      color: var(--ink);
-      background: rgba(244, 232, 201, 0.72);
-      border: 1px dashed rgba(42, 28, 17, 0.45);
+    .countdown-pill {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 7px;
-      padding: 6px 14px;
+      gap: 6px;
+      font-size: 0.94rem;
+      color: var(--ink);
+      background: rgba(246, 235, 207, 0.8);
+      border: 1px dashed rgba(42, 28, 17, 0.48);
+      padding: 6px 15px;
       border-radius: 24px;
-      margin: 4px auto 12px;
+      margin: 2px auto 13px;
     }
 
-    .next-seal-line strong {
+    .countdown-pill strong {
       font-family: 'Cinzel', serif;
       font-size: 0.8rem;
       color: var(--wax-red);
     }
 
-    .chapter-jumps {
+    /* Pillole navigazione capitoli */
+    .chapter-pills {
       display: flex;
       justify-content: center;
-      gap: 8px;
       flex-wrap: wrap;
+      gap: 8px;
     }
 
-    .chapter-jump-btn {
+    .chapter-pill {
       font-family: 'Cinzel', serif;
-      font-size: 0.72rem;
-      font-weight: 600;
+      font-size: 0.73rem;
+      font-weight: 700;
       color: var(--ink);
-      background: rgba(229, 207, 155, 0.7);
-      border: 1px solid rgba(42, 28, 17, 0.45);
-      padding: 5px 13px;
+      background: rgba(232, 211, 163, 0.82);
+      border: 1px solid rgba(42, 28, 17, 0.48);
+      padding: 5px 14px;
       border-radius: 20px;
       cursor: pointer;
       transition: background 0.2s ease, transform 0.15s ease;
     }
 
-    .chapter-jump-btn:hover {
-      background: var(--parchment-1);
+    .chapter-pill:hover {
+      background: var(--parchment-light);
       transform: translateY(-1px);
     }
 
+    /* Pannello Segreto del Costruttore (5 tocchi sulla Rosa dei Venti) */
+    #secret-builder-panel {
+      display: none;
+      position: relative;
+      z-index: 16;
+      background: #281a10;
+      color: var(--parchment-light);
+      border: 2px solid var(--wax-gold);
+      border-radius: 6px;
+      padding: 12px 14px;
+      margin: 0 auto 18px;
+      text-align: center;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+    }
+
+    #secret-builder-panel.open {
+      display: block;
+    }
+
+    .builder-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.74rem;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: #f3cf7a;
+      margin-bottom: 8px;
+    }
+
+    .builder-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 7px;
+      margin-top: 6px;
+    }
+
+    .builder-date-input {
+      font-family: 'Cinzel', serif;
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--wax-gold);
+      background: var(--parchment-light);
+      color: var(--ink);
+    }
+
+    .builder-btn {
+      font-family: 'Cinzel', serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 16px;
+      border: 1px solid #d5b77a;
+      background: rgba(239, 224, 187, 0.14);
+      color: #f9eccf;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .builder-btn:hover {
+      background: rgba(239, 224, 187, 0.28);
+    }
+
+    .builder-btn.active {
+      background: var(--wax-gold);
+      color: #1f1309;
+      border-color: #fff2cc;
+    }
+
     /* =========================================
-       AREA PERCORSO MAPPA & TAPPE
+       5. SENTIERO TORTUOSO & TAPPE ORGANICHE
        ========================================= */
     .trail-canvas {
       position: relative;
-      max-width: 680px;
-      margin: 22px auto 10px;
-      padding: 10px 0 30px;
+      max-width: 710px;
+      margin: 20px auto 12px;
+      padding: 8px 0 28px;
+      z-index: 3;
     }
 
     .trail-svg {
@@ -652,46 +573,22 @@
       z-index: 1;
     }
 
-    /* Illustrazioni filigrana di sfondo */
-    .watermark-wrap {
-      display: flex;
-      justify-content: center;
-      pointer-events: none;
-      margin: -6px 0 -8px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .watermark-wrap svg {
-      width: 220px;
-      height: 70px;
-      opacity: 0.08;
-    }
-
-    /* Cartello Regione */
     .region-banner {
       position: relative;
       z-index: 3;
       text-align: center;
       margin: 28px auto 18px;
-      padding: 8px 22px;
+      padding: 8px 24px;
       display: table;
-      background: linear-gradient(180deg, #efe0b8, #dcc088);
+      background: linear-gradient(180deg, #f1e2bc, #dbc089);
       border: 2px solid var(--ink);
       border-radius: 3px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.18);
+      box-shadow: 0 4px 11px rgba(42, 24, 10, 0.2);
       transform: rotate(-1deg);
     }
 
-    .region-banner.tilt-right {
+    .region-banner.alt-tilt {
       transform: rotate(1deg);
-    }
-
-    .region-banner h2 {
-      font-family: 'Cinzel Decorative', serif;
-      font-size: 1.25rem;
-      color: var(--ink);
-      letter-spacing: 1px;
     }
 
     .region-banner span {
@@ -702,28 +599,34 @@
       text-transform: uppercase;
       font-weight: 700;
       display: block;
+      margin-bottom: 2px;
     }
 
-    /* Singola Tappa sul Sentiero (nessuna animazione che sposti le coordinate!) */
+    .region-banner h2 {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.24rem;
+      color: var(--ink);
+      letter-spacing: 1px;
+    }
+
+    /* Singola tappa in flusso verticale sicuro */
     .map-stop {
-      position: relative;
-      z-index: 3;
       display: flex;
       align-items: center;
       width: 100%;
-      margin: 18px 0;
+      margin: 20px 0;
+      position: relative;
+      z-index: 3;
       cursor: pointer;
       -webkit-tap-highlight-color: transparent;
     }
 
     .map-stop.left {
       justify-content: flex-start;
-      padding-left: 4%;
     }
 
     .map-stop.right {
       justify-content: flex-end;
-      padding-right: 4%;
     }
 
     .map-stop.center {
@@ -734,7 +637,7 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      max-width: 78%;
+      max-width: 82%;
       transition: transform 0.2s ease;
     }
 
@@ -751,7 +654,7 @@
       transform: scale(1.04);
     }
 
-    /* Sigillo circolare */
+    /* Sigillo circolare sulla mappa */
     .seal-pin {
       width: 58px;
       height: 58px;
@@ -760,22 +663,22 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.5rem;
+      font-size: 1.48rem;
       position: relative;
       border: 2.5px solid var(--ink);
-      background: radial-gradient(circle at 35% 35%, #e6d2a4, #bfa065);
-      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      background: radial-gradient(circle at 35% 35%, #ead6a9, #c0a063);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
     }
 
     .map-stop.opened .seal-pin {
-      background: radial-gradient(circle at 35% 35%, #9e2727, #5e1111);
+      background: radial-gradient(circle at 35% 35%, #a12828, #5e1111);
       color: #f9eccf;
       border-color: #3a0909;
     }
 
-    @keyframes pulseReadySeal {
+    @keyframes pulseWaxReady {
       0%, 100% {
-        box-shadow: 0 0 0 0 rgba(184, 138, 45, 0.55), 0 4px 10px rgba(0,0,0,0.32);
+        box-shadow: 0 0 0 0 rgba(184, 138, 45, 0.55), 0 4px 10px rgba(0, 0, 0, 0.32);
       }
       50% {
         box-shadow: 0 0 0 9px rgba(184, 138, 45, 0), 0 0 18px rgba(184, 138, 45, 0.85);
@@ -783,35 +686,36 @@
     }
 
     .map-stop.ready .seal-pin {
-      background: radial-gradient(circle at 32% 32%, #bf3232, #681111);
-      color: #fce9b8;
+      background: radial-gradient(circle at 32% 32%, #c43434, #681111);
+      color: #fceab9;
       border: 2.5px solid #d4a445;
-      animation: pulseReadySeal 2s infinite ease-in-out;
+      animation: pulseWaxReady 2s infinite ease-in-out;
     }
 
     .map-stop.special .seal-pin {
       width: 68px;
       height: 68px;
-      font-size: 1.8rem;
+      font-size: 1.78rem;
     }
 
     .map-stop.special.opened .seal-pin,
     .map-stop.special.ready .seal-pin {
-      background: radial-gradient(circle at 35% 35%, #e2b955, #9c6f18);
+      background: radial-gradient(circle at 35% 35%, #e5bc57, #9c6f18);
       border-color: #4f3607;
-      box-shadow: 0 0 18px rgba(184,138,45,0.65), 0 4px 12px rgba(0,0,0,0.35);
+      color: #291804;
+      box-shadow: 0 0 18px rgba(184, 138, 45, 0.68), 0 4px 12px rgba(0, 0, 0, 0.36);
     }
 
     .map-stop.locked .seal-pin {
       border-style: dashed;
-      opacity: 0.85;
+      opacity: 0.86;
     }
 
     .seal-num {
       position: absolute;
       bottom: -6px;
       right: -4px;
-      background: var(--parchment-1);
+      background: var(--parchment-light);
       border: 1px solid var(--ink);
       color: var(--ink);
       font-family: 'Cinzel', serif;
@@ -825,17 +729,27 @@
       justify-content: center;
     }
 
-    /* Etichetta inchiostrata accanto al sigillo */
+    /* Cartellino inchiostrato artigianale */
     .stop-label {
-      background: rgba(244, 232, 201, 0.82);
-      border-bottom: 1.5px dashed rgba(42,28,17,0.45);
-      padding: 5px 11px;
+      background: rgba(246, 235, 207, 0.88);
+      border: 1px solid rgba(42, 28, 17, 0.28);
+      border-bottom: 2px dashed rgba(42, 28, 17, 0.5);
+      box-shadow: 2px 3px 8px rgba(42, 28, 17, 0.12);
+      padding: 5px 12px;
       border-radius: 4px;
     }
 
+    .stop-label.tilt-neg {
+      transform: rotate(-1.2deg);
+    }
+
+    .stop-label.tilt-pos {
+      transform: rotate(1.2deg);
+    }
+
     .map-stop.ready .stop-label {
-      background: linear-gradient(135deg, rgba(255, 246, 218, 0.96), rgba(235, 210, 152, 0.92));
-      border: 1px solid rgba(184, 138, 45, 0.75);
+      background: linear-gradient(135deg, rgba(255, 247, 220, 0.96), rgba(236, 211, 152, 0.93));
+      border: 1.5px solid rgba(184, 138, 45, 0.8);
     }
 
     .stop-date {
@@ -850,7 +764,7 @@
       flex-wrap: wrap;
     }
 
-    .map-stop.anchor-right .stop-date {
+    .map-stop.right .stop-date {
       justify-content: flex-end;
     }
 
@@ -873,7 +787,7 @@
       font-weight: 600;
     }
 
-    .redeemed-chip {
+    .voucher-mini-tag {
       font-family: 'Cinzel', serif;
       font-size: 0.58rem;
       padding: 1px 5px;
@@ -883,19 +797,18 @@
       color: var(--wax-red);
     }
 
-    /* Orme animate sul sentiero sbloccato */
-    @keyframes stepFadeWalk {
-      0%, 100% { opacity: 0.08; }
-      45% { opacity: 0.65; }
+    @keyframes footprintPulse {
+      0%, 100% { opacity: 0.14; }
+      50% { opacity: 0.72; }
     }
 
-    .marauder-step {
-      opacity: 0.15;
-      animation: stepFadeWalk 3.6s ease-in-out infinite;
+    .marauder-footprint {
+      opacity: 0.25;
+      animation: footprintPulse 3.4s ease-in-out infinite;
     }
 
     /* =========================================
-       MODALE TAPPA & IDENTIKIT SEGRETO DEL REGALO
+       6. MODALI (TAPPA, CERIMONIA CERALACCA, PASSAPORTO)
        ========================================= */
     #modal-overlay,
     #passport-overlay {
@@ -919,17 +832,17 @@
     }
 
     .modal-card {
-      background: linear-gradient(155deg, var(--parchment-1), var(--parchment-2));
+      background: linear-gradient(155deg, var(--parchment-light), var(--parchment-base));
       border: 4px double var(--ink);
       border-radius: 4px;
-      max-width: 490px;
+      max-width: 495px;
       width: 100%;
       max-height: 90vh;
       overflow-y: auto;
       padding: 28px 24px 24px;
       text-align: center;
       position: relative;
-      box-shadow: 0 25px 70px rgba(0,0,0,0.88);
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.88), inset 0 0 40px rgba(92, 56, 22, 0.28);
     }
 
     .modal-close {
@@ -950,16 +863,17 @@
 
     .modal-badge {
       font-family: 'Cinzel', serif;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       text-transform: uppercase;
-      letter-spacing: 1.5px;
+      letter-spacing: 1.3px;
       color: var(--wax-red);
       font-weight: 700;
       margin-bottom: 8px;
+      padding: 0 18px;
     }
 
     .modal-icon {
-      font-size: 2.5rem;
+      font-size: 2.55rem;
       margin: 6px 0;
       line-height: 1;
     }
@@ -969,13 +883,13 @@
       font-size: 1.45rem;
       color: var(--ink);
       margin-bottom: 4px;
-      line-height: 1.25;
+      line-height: 1.26;
     }
 
-    .coords-pill {
+    .coords-line {
       display: inline-block;
       font-family: 'Cinzel', serif;
-      font-size: 0.68rem;
+      font-size: 0.69rem;
       letter-spacing: 1.1px;
       color: var(--ink-soft);
       border-bottom: 1px dotted rgba(42, 28, 17, 0.45);
@@ -985,22 +899,22 @@
 
     .city-memory {
       font-size: 1.08rem;
-      line-height: 1.42;
+      line-height: 1.43;
       color: var(--ink);
       font-style: italic;
       margin-bottom: 16px;
     }
 
-    /* Sotto-scheda Identikit Segreto del Regalo */
-    .identikit-card {
-      background: rgba(232, 210, 162, 0.65);
+    /* Scheda Identikit Segreto del Regalo */
+    .identikit-box {
+      background: rgba(226, 203, 150, 0.66);
       border: 2px solid var(--ink);
       border-radius: 4px;
       padding: 13px;
       text-align: left;
     }
 
-    .identikit-header {
+    .identikit-heading {
       font-family: 'Cinzel', serif;
       font-size: 0.75rem;
       font-weight: 700;
@@ -1020,24 +934,24 @@
       margin-bottom: 10px;
     }
 
-    .id-cell {
-      background: rgba(249, 241, 220, 0.78);
+    .stat-cell {
+      background: rgba(250, 242, 221, 0.84);
       border: 1px solid rgba(42, 28, 17, 0.28);
       border-radius: 4px;
       padding: 7px 9px;
     }
 
-    .id-label {
+    .stat-label {
       font-family: 'Cinzel', serif;
       font-size: 0.62rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.8px;
       color: var(--ink-soft);
-      margin-bottom: 3px;
+      margin-bottom: 4px;
     }
 
-    .id-value {
+    .stat-value {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
@@ -1045,7 +959,6 @@
       min-height: 22px;
     }
 
-    /* Badge Categorie */
     .cat-badge {
       display: inline-block;
       font-family: 'Cinzel', serif;
@@ -1060,16 +973,16 @@
       color: var(--wax-red);
     }
 
-    .cat-viaggi { background: rgba(184, 138, 45, 0.22); border-color: #8f6817; color: #5c3f05; }
-    .cat-buoni { background: rgba(29, 78, 122, 0.15); border-color: #235784; color: #163d5f; }
+    .cat-viaggi { background: rgba(184, 138, 45, 0.24); border-color: #8f6817; color: #5c3f05; }
+    .cat-buoni { background: rgba(29, 78, 122, 0.16); border-color: #235784; color: #163d5f; }
     .cat-oggetti { background: rgba(92, 64, 40, 0.16); border-color: #6d4f35; color: #4a321f; }
-    .cat-indossare { background: rgba(107, 33, 118, 0.14); border-color: #70237d; color: #561661; }
-    .cat-esperienze { background: rgba(122, 28, 28, 0.14); border-color: #7a1c1c; color: #681212; }
-    .cat-beauty { background: rgba(158, 56, 86, 0.15); border-color: #963452; color: #6e1d36; }
-    .cat-compleanno { background: rgba(214, 169, 71, 0.34); border-color: #8f630a; color: #573a02; }
+    .cat-indossare { background: rgba(107, 33, 118, 0.15); border-color: #70237d; color: #561661; }
+    .cat-esperienze { background: rgba(122, 28, 28, 0.15); border-color: #7a1c1c; color: #681212; }
+    .cat-beauty { background: rgba(158, 56, 86, 0.16); border-color: #963452; color: #6e1d36; }
+    .cat-compleanno { background: rgba(214, 169, 71, 0.36); border-color: #8f630a; color: #573a02; }
 
-    /* Pallini Rarità (1-5) e Simboli Valore/Grandezza (1-5) */
-    .dots-row {
+    /* Pallini Rarità e Simboli 1-5 */
+    .rarity-dots {
       display: inline-flex;
       align-items: center;
       gap: 5px;
@@ -1084,13 +997,13 @@
       display: inline-block;
     }
 
-    .r-dot.on {
+    .r-dot.filled {
       background: radial-gradient(circle at 35% 35%, #f7d87c, #b88a2d 65%, #7a1c1c);
       border-color: #5a1515;
-      box-shadow: 0 0 6px rgba(184, 138, 45, 0.7);
+      box-shadow: 0 0 6px rgba(184, 138, 45, 0.72);
     }
 
-    .sym-row {
+    .symbol-scale {
       display: inline-flex;
       align-items: center;
       gap: 2px;
@@ -1099,44 +1012,34 @@
       user-select: none;
     }
 
-    .sym-item.off {
-      opacity: 0.2;
+    .sym-unit.faded {
+      opacity: 0.22;
       filter: grayscale(1);
     }
 
-    @keyframes popItemIn {
-      0% { transform: scale(0.4); opacity: 0.2; }
-      70% { transform: scale(1.22); }
-      100% { transform: scale(1); opacity: 1; }
-    }
-
-    .pop-stagger {
-      animation: popItemIn 0.34s ease forwards;
-    }
-
-    .inestimabile-pill {
+    .inestimabile-tag {
       font-family: 'Cinzel', serif;
       font-size: 0.58rem;
       font-weight: 700;
       text-transform: uppercase;
       color: var(--wax-red);
-      background: rgba(122, 28, 28, 0.1);
-      border: 1px solid rgba(122, 28, 28, 0.35);
+      background: rgba(122, 28, 28, 0.11);
+      border: 1px solid rgba(122, 28, 28, 0.38);
       padding: 1px 5px;
       border-radius: 8px;
     }
 
-    .clue-box {
-      background: rgba(255, 250, 236, 0.85);
+    .hint-box {
+      background: rgba(255, 250, 236, 0.88);
       border-left: 3px solid var(--wax-red);
       padding: 9px 12px;
-      font-size: 1rem;
+      font-size: 1.01rem;
       font-style: italic;
       color: var(--ink);
-      line-height: 1.4;
+      line-height: 1.42;
     }
 
-    .clue-box strong {
+    .hint-box strong {
       display: block;
       font-family: 'Cinzel', serif;
       font-style: normal;
@@ -1147,19 +1050,20 @@
       margin-bottom: 3px;
     }
 
-    .modal-countdown {
+    .locked-notice {
       margin-top: 12px;
       background: rgba(122, 28, 28, 0.08);
       border: 1px dashed rgba(42, 28, 17, 0.45);
-      padding: 9px 12px;
+      padding: 10px 12px;
       border-radius: 4px;
       font-family: 'Cinzel', serif;
       font-size: 0.77rem;
       color: var(--ink);
+      line-height: 1.4;
     }
 
-    /* Cerimonia rottura sigillo ceralacca 3D */
-    .wax-ceremony {
+    /* Cerimonia Ceralacca 3D */
+    .wax-ceremony-wrap {
       margin: 18px 0 8px;
       display: flex;
       flex-direction: column;
@@ -1167,14 +1071,14 @@
       gap: 12px;
     }
 
-    .wax-seal-3d {
-      width: 114px;
-      height: 114px;
+    .wax-seal-btn {
+      width: 116px;
+      height: 116px;
       border-radius: 50%;
       background: radial-gradient(circle at 32% 28%, #cf3a3a, #7d1414 64%, #470707 100%);
       border: 4px solid #8c2020;
       box-shadow:
-        0 8px 20px rgba(0,0,0,0.48),
+        0 8px 20px rgba(0, 0, 0, 0.48),
         inset 0 3px 6px rgba(255, 200, 180, 0.35),
         inset 0 -5px 10px rgba(35, 3, 3, 0.7),
         0 0 0 5px rgba(125, 20, 20, 0.2);
@@ -1188,60 +1092,60 @@
       transition: transform 0.2s ease;
     }
 
-    .wax-seal-3d.gold-wax {
+    .wax-seal-btn.gold-seal {
       background: radial-gradient(circle at 32% 28%, #f2cf74, #b58320 64%, #694808 100%);
       border-color: #d6a947;
       color: #2f1d04;
     }
 
-    .wax-seal-3d::after {
+    .wax-seal-btn::after {
       content: "";
       position: absolute;
       inset: 8px;
-      border: 1.5px dashed rgba(246, 220, 162, 0.6);
+      border: 1.5px dashed rgba(246, 220, 162, 0.62);
       border-radius: 50%;
       pointer-events: none;
     }
 
-    .wax-seal-3d:hover {
+    .wax-seal-btn:hover {
       transform: scale(1.05);
     }
 
     .wax-monogram {
       font-family: 'Cinzel Decorative', serif;
-      font-size: 1.55rem;
+      font-size: 1.5rem;
       font-weight: 700;
     }
 
-    .wax-caption {
+    .wax-sub {
       font-family: 'Cinzel', serif;
-      font-size: 0.58rem;
-      letter-spacing: 1.2px;
+      font-size: 0.57rem;
+      letter-spacing: 1.1px;
       text-transform: uppercase;
       margin-top: 3px;
       font-weight: 700;
     }
 
-    @keyframes sealBreakAnim {
+    @keyframes waxCrack {
       0% { transform: scale(1); opacity: 1; }
-      40% { transform: scale(1.12) rotate(-5deg); filter: brightness(1.25); }
+      45% { transform: scale(1.13) rotate(-5deg); filter: brightness(1.25); }
       100% { transform: scale(1.38) rotate(6deg); opacity: 0; }
     }
 
-    .wax-seal-3d.breaking {
-      animation: sealBreakAnim 0.46s ease forwards;
+    .wax-seal-btn.cracking {
+      animation: waxCrack 0.45s ease forwards;
       pointer-events: none;
     }
 
     /* Timbro Buono Riscattato */
-    .voucher-area {
+    .voucher-stamp-zone {
       margin-top: 12px;
       padding-top: 10px;
       border-top: 1px dashed rgba(42, 28, 17, 0.35);
       text-align: center;
     }
 
-    .btn-stamp-voucher {
+    .btn-redeem-voucher {
       font-family: 'Cinzel', serif;
       font-size: 0.74rem;
       font-weight: 700;
@@ -1255,12 +1159,12 @@
       transition: background 0.2s ease, color 0.2s ease;
     }
 
-    .btn-stamp-voucher:hover {
+    .btn-redeem-voucher:hover {
       background: var(--wax-red);
       color: #f9eccf;
     }
 
-    .voucher-stamped-mark {
+    .stamped-seal-box {
       display: inline-block;
       border: 3px double var(--wax-red);
       color: var(--wax-red);
@@ -1271,10 +1175,10 @@
       padding: 5px 12px;
       border-radius: 4px;
       transform: rotate(-4deg);
-      background: rgba(244, 232, 201, 0.92);
+      background: rgba(246, 235, 207, 0.94);
     }
 
-    .btn-undo-stamp {
+    .btn-reset-stamp {
       display: block;
       margin: 5px auto 0;
       background: none;
@@ -1286,11 +1190,9 @@
       cursor: pointer;
     }
 
-    /* =========================================
-       MODALE PASSAPORTO DEI TIMBRI
-       ========================================= */
+    /* Passaporto Collezionabile */
     .passport-card {
-      background: linear-gradient(155deg, var(--parchment-1), var(--parchment-2));
+      background: linear-gradient(155deg, var(--parchment-light), var(--parchment-base));
       border: 4px double var(--ink);
       border-radius: 4px;
       max-width: 660px;
@@ -1300,18 +1202,18 @@
       padding: 28px 20px 24px;
       text-align: center;
       position: relative;
-      box-shadow: 0 25px 70px rgba(0,0,0,0.88);
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.88);
     }
 
     .passport-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(134px, 1fr));
       gap: 10px;
       margin-top: 14px;
     }
 
-    .stamp-cell {
-      background: rgba(255, 248, 228, 0.65);
+    .passport-slot {
+      background: rgba(255, 249, 230, 0.65);
       border: 1.5px dashed rgba(42, 28, 17, 0.35);
       border-radius: 6px;
       padding: 10px 8px;
@@ -1322,18 +1224,22 @@
       min-height: 98px;
     }
 
-    .stamp-cell.collected {
+    .passport-slot.unlocked {
       border: 1.5px solid var(--wax-red);
-      background: rgba(255, 251, 238, 0.9);
+      background: rgba(255, 251, 238, 0.92);
       cursor: pointer;
       transition: transform 0.18s ease;
     }
 
-    .stamp-cell.collected:hover {
+    .passport-slot.unlocked:hover {
       transform: translateY(-2px) rotate(-1deg);
     }
 
-    .stamp-ring {
+    .passport-slot.sealed {
+      opacity: 0.56;
+    }
+
+    .stamp-circle {
       width: 44px;
       height: 44px;
       border-radius: 50%;
@@ -1342,39 +1248,35 @@
       align-items: center;
       justify-content: center;
       font-size: 1.25rem;
-      margin: 3px 0 4px;
+      margin: 4px 0;
       background: rgba(122, 28, 28, 0.06);
     }
 
-    .stamp-cell.locked-cell {
-      opacity: 0.55;
-    }
-
-    .stamp-day {
+    .stamp-meta {
       font-family: 'Cinzel', serif;
-      font-size: 0.62rem;
+      font-size: 0.61rem;
       font-weight: 700;
       color: var(--wax-red);
     }
 
-    .stamp-city-name {
+    .stamp-city {
       font-family: 'Cinzel', serif;
-      font-size: 0.77rem;
+      font-size: 0.76rem;
       font-weight: 700;
       color: var(--ink);
       line-height: 1.2;
     }
 
-    /* Particelle dorate rottura sigillo */
-    .gold-spark {
+    /* Scintille dorate */
+    .gold-particle {
       position: fixed;
       pointer-events: none;
       z-index: 1200;
       border-radius: 50%;
-      animation: sparkBurst 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: particleFly 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    @keyframes sparkBurst {
+    @keyframes particleFly {
       0% { transform: translate(0, 0) scale(1); opacity: 1; }
       100% { transform: translate(var(--dx), var(--dy)) scale(0.15); opacity: 0; }
     }
@@ -1384,71 +1286,88 @@
       text-align: center;
       margin-top: 26px;
       padding-top: 16px;
-      border-top: 1px dashed rgba(42,28,17,0.4);
+      border-top: 1px dashed rgba(42, 28, 17, 0.42);
       position: relative;
-      z-index: 10;
+      z-index: 5;
       color: var(--ink-soft);
     }
 
-    .btn-relock {
+    .btn-mischief {
       margin-top: 10px;
-      background: transparent;
+      background: rgba(246, 235, 207, 0.65);
       border: 1px dashed var(--ink);
-      color: var(--ink-soft);
+      color: var(--ink);
       font-family: 'Cinzel', serif;
       font-size: 0.74rem;
-      font-weight: 600;
+      font-weight: 700;
       padding: 7px 16px;
       border-radius: 20px;
       cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-mischief:hover {
+      background: var(--parchment-light);
+      transform: translateY(-1px);
+    }
+
+    /* =========================================
+       7. RESPONSIVE MOBILE (NESSUN OVERFLOW)
+       ========================================= */
     @media (max-width: 560px) {
       body {
         padding: 10px;
       }
+
       #map-sheet {
-        padding: 26px 12px 36px;
+        padding: 28px 12px 36px;
       }
+
       .compass {
         width: 48px;
         height: 48px;
-        top: 16px;
-        right: 16px;
+        top: 14px;
+        right: 14px;
       }
-      .utility-bar {
-        padding-right: 54px;
-        gap: 6px;
+
+      .ribbon {
+        padding: 0 38px;
+        font-size: 0.71rem;
       }
-      .util-pill {
-        font-size: 0.68rem;
-        padding: 5px 10px;
+
+      header.map-header h1 {
+        padding: 0 18px;
       }
-      .map-stop {
-        padding-left: var(--x-mob, 4%);
-        padding-right: 2%;
+
+      .map-stop.left,
+      .map-stop.right {
+        padding-left: 2% !important;
+        padding-right: 2% !important;
       }
-      .map-stop.anchor-right {
-        padding-left: 2%;
-        padding-right: var(--x-mob, 4%);
-      }
+
       .stop-inner {
         max-width: 95%;
       }
+
       .seal-pin {
         width: 50px;
         height: 50px;
         font-size: 1.3rem;
       }
+
       .map-stop.special .seal-pin {
         width: 58px;
         height: 58px;
         font-size: 1.55rem;
       }
+
       .identikit-grid {
         grid-template-columns: 1fr;
       }
-      .secret-ink {
-        font-size: 0.82rem;
-        max-width: 150px;
+
+      .marauder-secret-note {
+        font-size: 0.8rem;
+        max-width: 148px;
       }
     }
   </style>
@@ -1473,117 +1392,91 @@
        PERGAMENA PRINCIPALE
        ========================================= -->
   <main id="map-sheet">
-    <!-- Grana fibrosa di carta antica SVG -->
-    <svg class="parchment-grain-layer" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <filter id="antique-paper-grain" x="0%" y="0%" width="100%" height="100%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="4" seed="11" result="noise"/>
-          <feColorMatrix type="matrix" values="
-            0.35 0 0 0 0.32
-            0    0.26 0 0 0.22
-            0    0 0.14 0 0.10
-            0    0 0 0.48 0" in="noise"/>
-        </filter>
-      </defs>
-      <rect width="100%" height="100%" filter="url(#antique-paper-grain)"/>
+    <!-- Cartografia decorativa a penna sullo sfondo (opacità 0.10, pura linea d'inchiostro) -->
+    <svg class="bg-cartography-svg" viewBox="0 0 840 2800" preserveAspectRatio="none" fill="none" stroke="#4a321f" aria-hidden="true">
+      <!-- Raggi bussola / linee lossodromiche -->
+      <g stroke-width="1">
+        <circle cx="110" cy="430" r="34" stroke-dasharray="3 3"/>
+        <circle cx="110" cy="430" r="4" fill="#4a321f"/>
+        <line x1="110" y1="430" x2="810" y2="140"/>
+        <line x1="110" y1="430" x2="820" y2="430"/>
+        <line x1="110" y1="430" x2="800" y2="880"/>
+        <line x1="110" y1="430" x2="430" y2="1360"/>
+
+        <circle cx="730" cy="1640" r="40" stroke-dasharray="4 3"/>
+        <circle cx="730" cy="1640" r="4" fill="#4a321f"/>
+        <line x1="730" y1="1640" x2="30" y2="1180"/>
+        <line x1="730" y1="1640" x2="25" y2="1640"/>
+        <line x1="730" y1="1640" x2="35" y2="2180"/>
+        <line x1="730" y1="1640" x2="380" y2="2680"/>
+      </g>
+
+      <!-- Profilo Etna e onde marine (Capitolo Sicilia) -->
+      <g stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M585 370 L665 318 L680 325 L696 316 L778 370"/>
+        <path d="M680 315 Q690 296 708 294" stroke-dasharray="3 3"/>
+        <path d="M42 560 Q58 551 74 560 T106 560 T138 560"/>
+        <path d="M56 574 Q72 565 88 574 T120 574"/>
+      </g>
+
+      <!-- Torri, archi e guglie gotiche (Capitolo Milano / Marauder) -->
+      <g stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Piccola torre merlata e passaggio segreto a sinistra -->
+        <path d="M36 960 L36 905 L46 905 L46 914 L56 914 L56 905 L66 905 L66 914 L76 914 L76 905 L86 905 L86 960 Z"/>
+        <path d="M54 960 L54 938 Q61 928 68 938 L68 960"/>
+        <path d="M86 942 L145 942 L145 985" stroke-dasharray="4 3"/>
+
+        <!-- Guglie gotiche Milano a destra -->
+        <path d="M682 1265 L682 1235 L691 1214 L700 1235 L700 1265"/>
+        <path d="M708 1265 L708 1226 L719 1198 L730 1226 L730 1265"/>
+        <path d="M736 1265 L736 1212 L750 1178 L764 1212 L764 1265"/>
+        <path d="M770 1265 L770 1232 L780 1210 L790 1232 L790 1265"/>
+        <line x1="668" y1="1265" x2="804" y2="1265"/>
+
+        <!-- Arcade e scalinata -->
+        <rect x="40" y="1835" width="84" height="50"/>
+        <line x1="40" y1="1860" x2="124" y2="1860" stroke-dasharray="3 3"/>
+        <path d="M124 1860 L168 1860"/>
+        <line x1="134" y1="1854" x2="134" y2="1866"/>
+        <line x1="144" y1="1854" x2="144" y2="1866"/>
+        <line x1="154" y1="1854" x2="154" y2="1866"/>
+      </g>
+
+      <!-- Sagome templi e montagne carsiche (Capitolo Laos) -->
+      <g stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M615 2340 Q638 2285 660 2340 Q684 2270 710 2340 Q730 2295 750 2340"/>
+        <path d="M62 2520 L62 2498 Q75 2476 88 2498 L88 2520"/>
+        <path d="M96 2520 L96 2484 Q115 2450 134 2484 L134 2520"/>
+        <path d="M142 2520 L142 2498 Q155 2476 168 2498 L168 2520"/>
+        <line x1="46" y1="2520" x2="184" y2="2520"/>
+      </g>
     </svg>
 
-    <!-- Dettagli cartografici d'inchiostro in stile Mappa del Malandrino / Antica Carta Nautica -->
-    <div class="cartography-bg-layer" aria-hidden="true">
-      <svg width="100%" height="100%" viewBox="0 0 800 2600" preserveAspectRatio="none" fill="none" stroke="#3a2414">
-        <!-- Linee lossodromiche (raggi da rosa nautica) -->
-        <g opacity="0.11" stroke-width="0.9">
-          <circle cx="130" cy="420" r="38" stroke-dasharray="3 3"/>
-          <circle cx="130" cy="420" r="6" fill="#3a2414"/>
-          <line x1="130" y1="420" x2="780" y2="120"/>
-          <line x1="130" y1="420" x2="790" y2="420"/>
-          <line x1="130" y1="420" x2="780" y2="860"/>
-          <line x1="130" y1="420" x2="480" y2="1320"/>
-          <line x1="130" y1="420" x2="10" y2="960"/>
-          <line x1="130" y1="420" x2="15" y2="60"/>
+    <!-- Riflettore caldo Lumos -->
+    <div id="lumos-spotlight"></div>
 
-          <circle cx="685" cy="1560" r="44" stroke-dasharray="4 3"/>
-          <circle cx="685" cy="1560" r="5" fill="#3a2414"/>
-          <line x1="685" y1="1560" x2="20" y2="1120"/>
-          <line x1="685" y1="1560" x2="15" y2="1560"/>
-          <line x1="685" y1="1560" x2="25" y2="2080"/>
-          <line x1="685" y1="1560" x2="360" y2="2520"/>
-          <line x1="685" y1="1560" x2="420" y2="780"/>
-        </g>
-
-        <!-- Rilievi montuosi disegnati a penna e onde marine -->
-        <g opacity="0.14" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
-          <!-- Rilievi Sicilia -->
-          <path d="M590 360 L612 326 L632 358 M624 346 L648 312 L674 358 M662 344 L684 322 L706 358"/>
-          <path d="M612 326 L618 344 M648 312 L653 338"/>
-          <!-- Onde Mediterraneo -->
-          <path d="M48 560 Q62 552 76 560 T104 560 T132 560"/>
-          <path d="M64 574 Q78 566 92 574 T120 574"/>
-          <path d="M635 675 Q650 667 665 675 T695 675 T725 675"/>
-
-          <!-- Corridoi segreti e piante architettoniche in stile Mappa del Malandrino -->
-          <g stroke-width="1.2">
-            <!-- Corridoio e scalinate zona sinistra -->
-            <rect x="34" y="880" width="76" height="44"/>
-            <rect x="39" y="885" width="66" height="34" stroke-dasharray="3 2"/>
-            <path d="M110 902 L158 902 L158 955 L126 955"/>
-            <line x1="118" y1="897" x2="118" y2="907"/>
-            <line x1="126" y1="897" x2="126" y2="907"/>
-            <line x1="134" y1="897" x2="134" y2="907"/>
-            <line x1="142" y1="897" x2="142" y2="907"/>
-
-            <!-- Torre ottagonale e passaggio segreto zona destra -->
-            <polygon points="690,1115 712,1105 734,1115 744,1137 734,1159 712,1169 690,1159 680,1137"/>
-            <circle cx="712" cy="1137" r="14" stroke-dasharray="2 3"/>
-            <path d="M680 1137 L632 1137 L632 1185" stroke-dasharray="4 3"/>
-
-            <!-- Chiostro / galleria con scalini zona centrale-bassa -->
-            <rect x="44" y="1730" width="92" height="58"/>
-            <line x1="44" y1="1759" x2="136" y2="1759" stroke-dasharray="3 3"/>
-            <line x1="90" y1="1730" x2="90" y2="1788" stroke-dasharray="3 3"/>
-            <path d="M136 1759 L182 1759"/>
-            <line x1="146" y1="1753" x2="146" y2="1765"/>
-            <line x1="155" y1="1753" x2="155" y2="1765"/>
-            <line x1="164" y1="1753" x2="164" y2="1765"/>
-          </g>
-
-          <!-- Montagne carsiche e fiume Mekong nella sezione Laos -->
-          <path d="M600 2185 Q620 2130 640 2185 Q662 2115 686 2185 Q704 2142 722 2185"/>
-          <path d="M55 2330 Q95 2312 135 2330 T215 2330" stroke-dasharray="6 4"/>
-          <path d="M65 2345 Q105 2327 145 2345 T225 2345" stroke-dasharray="4 5"/>
-        </g>
-
-        <!-- Cartigli e piccole macchie d'inchiostro d'epoca -->
-        <g opacity="0.13" fill="#2a1c11" stroke="none">
-          <circle cx="742" cy="492" r="4.5"/>
-          <circle cx="751" cy="499" r="2.1"/>
-          <circle cx="58" cy="1340" r="3.8"/>
-          <circle cx="49" cy="1348" r="1.8"/>
-          <circle cx="728" cy="1965" r="5"/>
-          <circle cx="718" cy="1974" r="2.2"/>
-        </g>
-      </svg>
-    </div>
-
-    <!-- Velo incantesimo Lumos -->
-    <div id="lumos-overlay"></div>
-
-    <!-- 4 Dediche segrete in inchiostro simpatico dorato nei margini -->
-    <div class="secret-ink" style="top: 150px; left: 22px; transform: rotate(-3deg);">
+    <!-- 6 Note poetiche in inchiostro dorato visibili con Lumos -->
+    <div class="marauder-secret-note" style="top: 235px; left: 18px; transform: rotate(-2.5deg);">
       «Da Palermo a Luang Prabang: trenta tappe della tua meraviglia ✨»
     </div>
-    <div class="secret-ink" style="top: 34%; right: 20px; text-align: right; transform: rotate(2deg);">
-      «Ogni città racconta un pezzetto di chi sei diventata 🧭»
+    <div class="marauder-secret-note" style="top: 24%; right: 18px; text-align: right; transform: rotate(2deg);">
+      «Ogni città custodisce un pezzetto di chi sei diventata 🧭»
     </div>
-    <div class="secret-ink" style="top: 63%; left: 22px; transform: rotate(-2deg);">
+    <div class="marauder-secret-note" style="top: 43%; left: 18px; transform: rotate(-1.8deg);">
+      «I Malandrini sussurrano: il meglio del viaggio deve ancora arrivare 🪄»
+    </div>
+    <div class="marauder-secret-note" style="top: 61%; right: 18px; text-align: right; transform: rotate(2.2deg);">
       «Ogni chilometro percorso insieme è il mio posto preferito ♥»
     </div>
-    <div class="secret-ink" style="bottom: 92px; right: 22px; text-align: right; transform: rotate(2deg);">
-      «I tuoi 30 anni sono solo l'inizio del viaggio più bello 🛕»
+    <div class="marauder-secret-note" style="top: 79%; left: 18px; transform: rotate(-2deg);">
+      «Tra cieli del Nord e lanterne d'Oriente, sempre mano nella mano 🏮»
+    </div>
+    <div class="marauder-secret-note" style="bottom: 96px; right: 18px; text-align: right; transform: rotate(1.8deg);">
+      «I tuoi 30 anni sono l'inizio dell'avventura più bella 👑»
     </div>
 
-    <!-- Rosa dei venti SVG (5 click rapidi = Pannello Segreto del Costruttore) -->
-    <svg class="compass" id="compass-rose" onclick="handleCompassClick()" viewBox="0 0 100 100" fill="none" stroke="#2a1c11" stroke-width="1.5" title="Rosa dei Venti">
+    <!-- Rosa dei Venti interattiva (5 tocchi rapidi = Pannello Segreto del Costruttore) -->
+    <svg class="compass" id="compass-rose" onclick="handleCompassTap()" viewBox="0 0 100 100" fill="none" stroke="#2a1c11" stroke-width="1.5" title="Rosa dei Venti">
       <circle cx="50" cy="50" r="42" stroke-dasharray="3 3"/>
       <circle cx="50" cy="50" r="34"/>
       <g class="compass-needle">
@@ -1595,45 +1488,41 @@
       <text x="46" y="18" font-family="Cinzel" font-size="9" fill="#2a1c11" stroke="none" font-weight="bold">N</text>
     </svg>
 
-    <!-- Barra utility in alto -->
-    <div class="utility-bar">
-      <button class="util-pill" id="btn-lumos" onclick="toggleLumos()">
-        <span>🪄</span> <span id="lumos-text">Lumos</span>
-      </button>
-      <button class="util-pill passport-btn" onclick="openPassportModal()">
-        <span>🛂</span> <span id="passport-pill-text">Passaporto</span>
-      </button>
-      <button class="util-pill" id="btn-melody" onclick="toggleMelody()">
-        <span id="melody-icon">🎵</span> <span id="melody-text">Melodia: OFF</span>
-      </button>
-    </div>
-
-    <!-- Pannello Segreto del Costruttore (nascosto, si apre con 5 click sulla bussola) -->
+    <!-- Pannello Segreto del Costruttore -->
     <div id="secret-builder-panel">
-      <div class="builder-heading">⚙️ Pannello Segreto del Costruttore</div>
-      <div class="builder-row">
-        <input type="date" id="sim-date-picker" class="builder-date" min="2026-12-20" max="2027-01-31" onchange="setSimulatedDate(this.value)">
-        <span id="sim-date-status" style="font-family: 'Cinzel', serif; font-size: 0.7rem;"></span>
+      <div class="builder-title">⚙️ Pannello Segreto del Costruttore</div>
+      <div class="builder-controls">
+        <input type="date" id="sim-date-input" class="builder-date-input" min="2026-12-20" max="2027-01-31" onchange="setSimulatedDate(this.value)">
+        <span id="builder-status-text" style="font-family:'Cinzel',serif; font-size:0.7rem;"></span>
       </div>
-      <div class="builder-row">
-        <button class="builder-btn" id="b-25dec" onclick="setSimulatedDate('2026-12-25')">Prova 25 Dic</button>
-        <button class="builder-btn" id="b-26dec" onclick="setSimulatedDate('2026-12-26')">Prova 26 Dic (25 già aperto)</button>
-        <button class="builder-btn" id="b-19jan" onclick="setSimulatedDate('2027-01-19')">Prova 19 Gen (Laos)</button>
-        <button class="builder-btn" id="b-23jan" onclick="setSimulatedDate('2027-01-23')">Prova 23 Gen (Compleanno)</button>
-        <button class="builder-btn" id="b-all" onclick="togglePreviewAll()">Sblocca tutto</button>
-        <button class="builder-btn" onclick="resetTodayBrokenSeals()">Reset sigilli oggi</button>
-        <button class="builder-btn" onclick="resetToRealDate()">Data reale</button>
-        <label class="builder-btn" style="cursor:pointer;">
-          🎵 Test MP3 <input type="file" accept="audio/*" style="display:none;" onchange="loadCustomMp3File(event)">
-        </label>
+      <div class="builder-controls">
+        <button class="builder-btn" id="btn-sim-25" onclick="setSimulatedDate('2026-12-25')">Prova 25 Dic</button>
+        <button class="builder-btn" id="btn-sim-26" onclick="setSimulatedDate('2026-12-26')">Prova 26 Dic (25 già aperto!)</button>
+        <button class="builder-btn" id="btn-sim-19" onclick="setSimulatedDate('2027-01-19')">Prova 19 Gen (Laos)</button>
+        <button class="builder-btn" id="btn-sim-23" onclick="setSimulatedDate('2027-01-23')">Prova 23 Gen (Compleanno)</button>
+        <button class="builder-btn" id="btn-sim-all" onclick="togglePreviewAll()">Sblocca tutto (anteprima)</button>
+        <button class="builder-btn" onclick="resetTodaySeal()">Reset sigillo di oggi</button>
+        <button class="builder-btn" onclick="resetToRealDate()">Torna a data reale</button>
       </div>
     </div>
 
-    <!-- Intestazione Mappa -->
+    <!-- Header Principale -->
     <header class="map-header">
       <div class="ribbon">Sicilia &bull; Milano &bull; Laos</div>
       <h1>La Mappa dei 30 Anni di Costanza</h1>
-      <p>Da Natale al tuo compleanno: ogni mezzanotte un nuovo sigillo rivela una città importante della tua storia e l'identikit misterioso del regalo che riceverai ogni giorno.</p>
+      <p class="intro-text">Da Natale al tuo compleanno: ogni mezzanotte un nuovo sigillo rivela una città importante della tua storia e l'identikit misterioso del regalo che riceverai ogni giorno.</p>
+
+      <div class="toolbar-row">
+        <button class="tool-btn" id="btn-lumos" onclick="toggleLumos()">
+          <span>🪄</span> <span id="lumos-label">Lumos</span>
+        </button>
+        <button class="tool-btn passport-pill" onclick="openPassport()">
+          <span>🛂</span> <span id="passport-btn-label">Passaporto</span>
+        </button>
+        <button class="tool-btn" id="btn-melody" onclick="toggleMelody()">
+          <span>🎵</span> <span id="melody-label">Melodia: OFF</span>
+        </button>
+      </div>
 
       <div class="progress-wrap">
         <div class="progress-label" id="progress-label">Sigilli aperti: 0 / 30</div>
@@ -1642,18 +1531,18 @@
         </div>
       </div>
 
-      <div class="next-seal-line" id="next-seal-line">
+      <div class="countdown-pill" id="countdown-banner">
         Consultazione della mappa in corso...
       </div>
 
-      <div class="chapter-jumps">
-        <button class="chapter-jump-btn" onclick="jumpToChapter('banner-sicilia')">🌋 Sicilia</button>
-        <button class="chapter-jump-btn" onclick="jumpToChapter('banner-milano')">🏙️ Milano</button>
-        <button class="chapter-jump-btn" onclick="jumpToChapter('banner-laos')">🛕 Laos</button>
+      <div class="chapter-pills">
+        <button class="chapter-pill" onclick="scrollToBanner('chapter-sicilia')">🌋 Sicilia</button>
+        <button class="chapter-pill" onclick="scrollToBanner('chapter-milano')">🏙️ Milano</button>
+        <button class="chapter-pill" onclick="scrollToBanner('chapter-laos')">🛕 Laos</button>
       </div>
     </header>
 
-    <!-- Percorso Mappa -->
+    <!-- Area Percorso Mappa -->
     <div class="trail-canvas" id="trail-canvas">
       <svg class="trail-svg" id="trail-svg"></svg>
       <div id="map-nodes-root"></div>
@@ -1662,52 +1551,52 @@
     <!-- Footer -->
     <footer class="map-footer">
       <p><em>«Fatto il misfatto!»</em> &mdash; Buon 30° Compleanno Costanza</p>
-      <button class="btn-relock" onclick="relockMap()">🪄 Fatto il misfatto (Richiudi Mappa)</button>
+      <button class="btn-mischief" onclick="relockMap()">🪄 Fatto il misfatto</button>
     </footer>
   </main>
 
   <!-- =========================================
-       MODALE DETTAGLIO TAPPA
+       MODALE DETTAGLIO TAPPA / CERIMONIA CERALACCA
        ========================================= -->
   <div id="modal-overlay" onclick="closeModal()">
     <div class="modal-card" onclick="event.stopPropagation()">
       <button class="modal-close" onclick="closeModal()" aria-label="Chiudi">&times;</button>
       <div class="modal-badge" id="modal-badge"></div>
-      <div id="modal-body-root"></div>
+      <div id="modal-content-root"></div>
     </div>
   </div>
 
   <!-- =========================================
-       MODALE PASSAPORTO DELLE CITTÀ
+       MODALE PASSAPORTO COLLEZIONABILE
        ========================================= -->
-  <div id="passport-overlay" onclick="closePassportModal()">
+  <div id="passport-overlay" onclick="closePassport()">
     <div class="passport-card" onclick="event.stopPropagation()">
-      <button class="modal-close" onclick="closePassportModal()" aria-label="Chiudi">&times;</button>
-      <div class="modal-badge">Collezione di Viaggio</div>
+      <button class="modal-close" onclick="closePassport()" aria-label="Chiudi">&times;</button>
+      <div class="modal-badge">Collezione dei Luoghi del Cuore</div>
       <h2 class="modal-title">Passaporto dei 30 Anni</h2>
-      <p style="font-style: italic; color: var(--ink-soft); font-size: 0.98rem;" id="passport-counter-text"></p>
+      <p style="font-style: italic; color: var(--ink-soft); font-size: 0.98rem;" id="passport-summary"></p>
       <div class="passport-grid" id="passport-grid"></div>
     </div>
   </div>
 
   <script>
     /* =========================================
-       COSTANTI E STATO SALVATO
+       CONFIGURAZIONE & CHIAVI LOCALSTORAGE
        ========================================= */
     const PASSWORD_SEGRETA = "CocoCompleanno30";
-    const KEY_UNLOCKED = "mappa30_unlocked";
-    const KEY_BROKEN_SEALS = "mappa30_broken_seals";
-    const KEY_REDEEMED_VOUCHERS = "mappa30_redeemed_vouchers";
+    const STORAGE_AUTH_KEY = "mappa30_costanza_auth";
+    const STORAGE_SEALS_KEY = "mappa30_broken_seals";
+    const STORAGE_VOUCHERS_KEY = "mappa30_redeemed_vouchers";
 
-    let previewAll = false;
+    let previewAllMode = false;
     let simulatedDateStr = null;
-    let lumosOn = false;
-    let currentModalStop = null;
+    let lumosActive = false;
+    let activeModalStop = null;
 
-    let brokenSeals = readStorageJSON(KEY_BROKEN_SEALS, []);
-    let redeemedVouchers = readStorageJSON(KEY_REDEEMED_VOUCHERS, {});
+    let brokenSeals = loadJSON(STORAGE_SEALS_KEY, []);
+    let redeemedVouchers = loadJSON(STORAGE_VOUCHERS_KEY, {});
 
-    function readStorageJSON(key, fallback) {
+    function loadJSON(key, fallback) {
       try {
         const raw = localStorage.getItem(key);
         return raw ? JSON.parse(raw) : fallback;
@@ -1716,9 +1605,9 @@
       }
     }
 
-    function writeStorageJSON(key, val) {
+    function saveJSON(key, value) {
       try {
-        localStorage.setItem(key, JSON.stringify(val));
+        localStorage.setItem(key, JSON.stringify(value));
       } catch (e) {}
     }
 
@@ -1731,9 +1620,229 @@
     }
 
     /* =========================================
-       DATA LOCALE DISPOSITIVO (NESSUN BUG UTC A MEZZANOTTE)
+       LE 30 TAPPE DI COSTANZA (ZERO SPOILER ASSOLUTI)
        ========================================= */
-    function getLocalTodayStr() {
+    const gifts = [
+      {
+        day: 1, date: "2026-12-25", label: "25 Dic", chapter: "Sicilia", special: true,
+        city: "Palermo", coords: "38°06'N 13°21'E", icon: "🏛️",
+        memory: "Dove la tua storia ha avuto inizio: luce, radici, profumo di mare e casa.",
+        category: "Viaggi", rarity: 5, value: 4, size: 3,
+        hint: "Un artefatto capace di fermare un istante nel tempo e renderlo subito tangibile tra le tue mani."
+      },
+      {
+        day: 2, date: "2026-12-26", label: "26 Dic", chapter: "Sicilia",
+        city: "Prizzi", coords: "37°43'N 13°26'E", icon: "⛰️",
+        memory: "Tra le alture e i vicoli di pietra dove batte il cuore delle origini.",
+        category: "Viaggi", rarity: 3, value: 2, size: 2,
+        hint: "Ogni tesoro prezioso merita uno scudo su misura per seguirti ovunque senza timore."
+      },
+      {
+        day: 3, date: "2026-12-27", label: "27 Dic", chapter: "Sicilia", voucher: true,
+        city: "Terrasini", coords: "38°09'N 13°05'E", icon: "🌊",
+        memory: "Orizzonti aperti sul mare, tramonti infuocati e vento salmastro.",
+        category: "Buoni", rarity: 4, value: 5, size: 1,
+        hint: "Un patto magico senza scadenza: potrai utilizzare questo buono nel giorno o nella serata che preferisci, e la scelta sarà tutta tua."
+      },
+      {
+        day: 4, date: "2026-12-28", label: "28 Dic", chapter: "Sicilia",
+        city: "Marsala", coords: "37°47'N 12°26'E", icon: "🌅",
+        memory: "Saline dorate che riflettono il cielo e vento che sa di libertà.",
+        category: "Oggetti", rarity: 3, value: 2, size: 2,
+        hint: "Un portale silenzioso custodito in un piccolo volume: basta aprirlo per viaggiare lontano senza muovere un passo."
+      },
+      {
+        day: 5, date: "2026-12-29", label: "29 Dic", chapter: "Sicilia",
+        city: "Napoli", coords: "40°51'N 14°16'E", icon: "🌋",
+        memory: "Energia viva, vicoli pieni di voci e il golfo che toglie il fiato.",
+        category: "Da indossare", rarity: 3, value: 2, size: 2,
+        hint: "Un morbido alleato pensato per avvolgerti quando fuori l'aria diventa pungente."
+      },
+      {
+        day: 6, date: "2026-12-30", label: "30 Dic", chapter: "Sicilia",
+        city: "Roma", coords: "41°54'N 12°29'E", icon: "🏛️",
+        memory: "La grande bellezza eterna, tra pietre antiche e sere d'estate.",
+        category: "Da indossare", rarity: 4, value: 3, size: 2,
+        hint: "Leggero, ricercato e scelto per farti sentire speciale mentre l'anno volge al termine."
+      },
+      {
+        day: 7, date: "2026-12-31", label: "31 Dic", chapter: "Sicilia",
+        city: "Firenze", coords: "43°46'N 11°15'E", icon: "⚜️",
+        memory: "Arte ad ogni angolo, riflessi sull'Arno e meraviglia senza tempo.",
+        category: "Da indossare", rarity: 4, value: 1, size: 1,
+        hint: "Piccolissimo, ironico e insospettabile: strappa un sorriso al primo sguardo."
+      },
+      {
+        day: 8, date: "2027-01-01", label: "1 Gen", chapter: "Sicilia", voucher: true,
+        city: "Ferrara", coords: "44°50'N 11°37'E", icon: "🚲",
+        memory: "Mura silenziose, nebbia poetica e biciclette sul selciato.",
+        category: "Buoni", rarity: 4, value: 5, size: 1,
+        hint: "Un piccolo lusso quotidiano a fatica zero per iniziare l'anno nuovo: tu ti rilassi, al resto penso io."
+      },
+      {
+        day: 9, date: "2027-01-02", label: "2 Gen", chapter: "Milano",
+        city: "Parma", coords: "44°48'N 10°19'E", icon: "🎭",
+        memory: "Eleganza discreta, musica nell'aria e passi lenti nei viali.",
+        category: "Esperienze & Eventi", rarity: 4, value: 3, size: 1,
+        hint: "Le luci in sala si abbassano e prende vita un racconto intenso da ascoltare dal vivo, fianco a fianco."
+      },
+      {
+        day: 10, date: "2027-01-03", label: "3 Gen", chapter: "Milano",
+        city: "Forlì", coords: "44°13'N 12°02'E", icon: "🌿",
+        memory: "Tappe di vita, strade percorse e ricordi custoditi lungo la via.",
+        category: "Da indossare", rarity: 4, value: 2, size: 2,
+        hint: "Caldo, tenero e dotato di un carattere decisamente fuori dal comune."
+      },
+      {
+        day: 11, date: "2027-01-04", label: "4 Gen", chapter: "Milano", voucher: true,
+        city: "Milano", coords: "45°27'N 09°11'E", icon: "🏙️",
+        memory: "La città del presente, dei progetti condivisi, dei rientri a casa e del nostro quotidiano.",
+        category: "Buoni", rarity: 5, value: 5, size: 1,
+        hint: "Un incantesimo valido per ventiquattr'ore intere in cui ogni dovere svanisce e per te resta soltanto il riposo."
+      },
+      {
+        day: 12, date: "2027-01-05", label: "5 Gen", chapter: "Milano",
+        city: "Malaga", coords: "36°43'N 04°25'W", icon: "☀️",
+        memory: "Luce andalusa, palme sul mare e il calore del Sud.",
+        category: "Esperienze & Eventi", rarity: 4, value: 4, size: 1,
+        hint: "Un'esperienza per i sensi da assaporare senza fretta, tra sfumature, profumi e racconti."
+      },
+      {
+        day: 13, date: "2027-01-06", label: "6 Gen", chapter: "Milano",
+        city: "Nerja", coords: "36°44'N 03°52'W", icon: "🌊",
+        memory: "Il Balcón de Europa sospeso tra cielo azzurro e scogliere.",
+        category: "Esperienze & Eventi", rarity: 4, value: 3, size: 1,
+        hint: "Un viaggio visionario dove sogno, arte ed eleganza si fondono davanti ai tuoi occhi."
+      },
+      {
+        day: 14, date: "2027-01-07", label: "7 Gen", chapter: "Milano",
+        city: "Siviglia", coords: "37°23'N 05°59'W", icon: "🍊",
+        memory: "Profumo di zagare, azulejos colorati e piazze piene di magia.",
+        category: "Da indossare", rarity: 2, value: 2, size: 1,
+        hint: "Un piccolo incantesimo quotidiano di morbidezza per affrontare le giornate più fredde."
+      },
+      {
+        day: 15, date: "2027-01-08", label: "8 Gen", chapter: "Milano",
+        city: "Valencia", coords: "39°28'N 00°22'W", icon: "🌴",
+        memory: "Brezza mediterranea, architetture futuristiche e tramonti dorati.",
+        category: "Esperienze & Eventi", rarity: 5, value: 4, size: 1,
+        hint: "Melodie che amiamo avvolte da una luce intima e scintillante, per una serata magica."
+      },
+      {
+        day: 16, date: "2027-01-09", label: "9 Gen", chapter: "Milano", voucher: true,
+        city: "Edimburgo", coords: "55°57'N 03°11'W", icon: "🏰",
+        memory: "Castelli nella bruma, vicoli gotici che sanno d'incantesimi e vento del Nord.",
+        category: "Buoni", rarity: 4, value: 5, size: 1,
+        hint: "Il tempo si ferma e la stanchezza si scioglie: un rituale di puro relax dedicato solo a te."
+      },
+      {
+        day: 17, date: "2027-01-10", label: "10 Gen", chapter: "Milano",
+        city: "Aberdeen", coords: "57°08'N 02°05'W", icon: "⚓",
+        memory: "Granito argenteo affacciato sul Mare del Nord e cieli infiniti.",
+        category: "Esperienze & Eventi", rarity: 4, value: 3, size: 1,
+        hint: "Con il naso all'insù, lasciandosi trasportare tra armonie celesti e meraviglie lontane."
+      },
+      {
+        day: 18, date: "2027-01-11", label: "11 Gen", chapter: "Milano",
+        city: "Inverness", coords: "57°28'N 04°13'W", icon: "🦌",
+        memory: "La porta delle Highlands, tra fiumi silenziosi e leggende scozzesi.",
+        category: "Esperienze & Eventi", rarity: 3, value: 2, size: 1,
+        hint: "Luci spente, emozioni sul grande schermo e una storia poetica da vivere vicini."
+      },
+      {
+        day: 19, date: "2027-01-12", label: "12 Gen", chapter: "Milano",
+        city: "Atene & Agistri", coords: "37°58'N 23°43'E", icon: "🏺",
+        memory: "Dalla storia millenaria dell'Acropoli alle acque cristalline di una piccola isola greca.",
+        category: "Viaggi", rarity: 4, value: 3, size: 3,
+        hint: "Un custode ancora intatto, pronto ad accogliere uno dopo l'altro i ricordi della nostra prossima avventura."
+      },
+      {
+        day: 20, date: "2027-01-13", label: "13 Gen", chapter: "Milano",
+        city: "Copenaghen", coords: "55°40'N 12°34'E", icon: "🧜‍♀️",
+        memory: "Casette colorate sui canali, atmosfera hygge e vento nordico.",
+        category: "Beauty", rarity: 3, value: 3, size: 1,
+        hint: "Una pausa di cura e bellezza tutta per te prima che inizi il grande viaggio."
+      },
+      {
+        day: 21, date: "2027-01-14", label: "14 Gen", chapter: "Milano",
+        city: "Porto", coords: "41°09'N 08°37'W", icon: "🍷",
+        memory: "Ponti sul Douro, piastrelle azzurre e salite piene di poesia.",
+        category: "Beauty", rarity: 4, value: 3, size: 1,
+        hint: "Una coccola vellutata e profumata da portare sempre in borsa, dal freddo invernale fino alle nuvole."
+      },
+      {
+        day: 22, date: "2027-01-15", label: "15 Gen", chapter: "Milano",
+        city: "Lisbona", coords: "38°43'N 09°08'W", icon: "🚋",
+        memory: "Tram gialli, miradouros sull'oceano e luce che incanta.",
+        category: "Oggetti", rarity: 2, value: 2, size: 3,
+        hint: "Un abbraccio caldo e rassicurante per le sere d'inverno sul divano."
+      },
+      {
+        day: 23, date: "2027-01-16", label: "16 Gen", chapter: "Milano",
+        city: "Berlino", coords: "52°31'N 13°24'E", icon: "🐻",
+        memory: "Storia, avanguardia, libertà creativa e strade sempre in movimento.",
+        category: "Esperienze & Eventi", rarity: 4, value: 4, size: 1,
+        hint: "Un invito musicale che ci attenderà in primavera, quando torneremo con gli occhi pieni d'Oriente."
+      },
+      {
+        day: 24, date: "2027-01-17", label: "17 Gen", chapter: "Milano",
+        city: "Taipei", coords: "25°02'N 121°33'E", icon: "🏮",
+        memory: "Lanterne nella notte, mercati vivaci e il fascino dell'Asia.",
+        category: "Viaggi", rarity: 3, value: 2, size: 1,
+        hint: "Un incantesimo di protezione per il lasciapassare che aprirà le porte della partenza."
+      },
+      {
+        day: 25, date: "2027-01-18", label: "18 Gen", chapter: "Milano",
+        city: "Tainan", coords: "22°59'N 120°12'E", icon: "⛩️",
+        memory: "Templi antichi, vicoli tranquilli e l'anima più autentica di Taiwan.",
+        category: "Viaggi", rarity: 3, value: 2, size: 1,
+        hint: "Valigie pronte alla vigilia del volo: un sigillo magico perché nulla vada mai smarrito lungo la rotta."
+      },
+      {
+        day: 26, date: "2027-01-19", label: "19 Gen", chapter: "Laos",
+        city: "Jaipur", coords: "26°54'N 75°47'E", icon: "🕌",
+        memory: "I palazzi rosa del Rajasthan, i colori intensi e lo stupore dell'India.",
+        category: "Viaggi", rarity: 3, value: 2, size: 1,
+        hint: "Oggi si decolla verso il Laos: un alleato soffice per chiudere gli occhi e riposare sopra le nuvole."
+      },
+      {
+        day: 27, date: "2027-01-20", label: "20 Gen", chapter: "Laos", voucher: true,
+        city: "Varanasi", coords: "25°19'N 82°58'E", icon: "🪔",
+        memory: "Le luci sul Gange all'alba, spiritualità profonda e un mondo fuori dal tempo.",
+        category: "Buoni", rarity: 5, value: 5, size: 1,
+        hint: "Un asso nella manica dal potere assoluto: giocandolo al momento giusto potrai ribaltare qualsiasi mia decisione."
+      },
+      {
+        day: 28, date: "2027-01-21", label: "21 Gen", chapter: "Laos",
+        city: "Vientiane", coords: "17°58'N 102°36'E", icon: "🛕",
+        memory: "Il Mekong che scorre lento, i templi dorati e i primi passi insieme nel cuore del Laos.",
+        category: "Oggetti", rarity: 3, value: 2, size: 1,
+        hint: "Sottile, elegante e fedele: custodisce il filo delle storie che ami esattamente dove lo hai lasciato."
+      },
+      {
+        day: 29, date: "2027-01-22", label: "22 Gen", chapter: "Laos",
+        city: "Vang Vieng", coords: "18°55'N 102°26'E", icon: "🏞️",
+        memory: "Montagne carsiche avvolte nella bruma, fiumi smeraldo e natura selvaggia.",
+        category: "Da indossare", rarity: 4, value: 4, size: 2,
+        hint: "Alla vigilia del grande traguardo, una cornice di stile per guardare la luce dei tropici."
+      },
+      {
+        day: 30, date: "2027-01-23", label: "23 Gen", chapter: "Laos", special: true,
+        city: "Luang Prabang", coords: "19°53'N 102°08'E", icon: "👑",
+        memory: "Tra lanterne, monaci all'alba e due fiumi che si incontrano: qui iniziano i tuoi meravigliosi 30 anni!",
+        category: "Compleanno <3", rarity: 5, value: 5, size: 5,
+        hint: "L'ultimo sigillo d'oro si spezza a Luang Prabang: buon 30° compleanno, Costanza!"
+      }
+    ];
+
+    /* Offset orizzontali organici deterministici per rendere il percorso irregolare su desktop */
+    const LEFT_OFFSETS = ["3%", "15%", "8%", "21%", "5%", "17%", "11%"];
+    const RIGHT_OFFSETS = ["4%", "18%", "9%", "20%", "6%", "14%", "12%"];
+
+    /* =========================================
+       DATA LOCALE & REGOLE DI SBLOCCO AUTOMATICO
+       ========================================= */
+    function getLocalTodayString() {
       const now = new Date();
       const y = now.getFullYear();
       const m = String(now.getMonth() + 1).padStart(2, "0");
@@ -1742,408 +1851,198 @@
     }
 
     function getEffectiveTodayStr() {
-      return simulatedDateStr || getLocalTodayStr();
+      return simulatedDateStr || getLocalTodayString();
     }
 
-    /*
-     * Regola fondamentale richiesta:
-     * - Ogni giorno passato (date < effectiveTodayStr) è SEMPRE già aperto automaticamente su qualunque dispositivo.
-     * - Il giorno corrente (date === effectiveTodayStr) è "ready" finché non si spezza il sigillo, poi diventa "opened".
-     * - I giorni futuri (date > effectiveTodayStr) sono "locked".
-     */
-    function getStopState(stop) {
-      if (previewAll) return "opened";
-      const todayStr = getEffectiveTodayStr();
-      if (stop.date < todayStr) return "opened";
-      if (stop.date === todayStr) {
-        return brokenSeals.includes(stop.day) ? "opened" : "ready";
+    function getGiftState(gift) {
+      if (previewAllMode) return "opened";
+      const effToday = getEffectiveTodayStr();
+      if (gift.date < effToday) {
+        return "opened"; // Giorni passati SEMPRE automaticamente aperti su qualsiasi dispositivo
+      }
+      if (gift.date === effToday) {
+        return brokenSeals.includes(gift.day) ? "opened" : "ready";
       }
       return "locked";
     }
 
     /* =========================================
-       LE 30 TAPPE DI COSTANZA (100% ANTI-SPOILER)
-       ========================================= */
-    const stops = [
-      {
-        day: 1, date: "2026-12-25", label: "25 Dic", chapter: "Sicilia", special: true,
-        city: "Palermo", coords: "38°06'N 13°21'E", icon: "🌺",
-        memory: "Dove tutto ha avuto inizio: la luce, il mare e le radici della tua storia.",
-        category: "Viaggi", rarity: 5, value: 4, size: 3,
-        hint: "Cattura istanti destinati a restare impressi nel tempo, proprio all'inizio di questa avventura."
-      },
-      {
-        day: 2, date: "2026-12-26", label: "26 Dic", chapter: "Sicilia",
-        city: "Prizzi", coords: "37°43'N 13°25'E", icon: "⛰️",
-        memory: "Tra le vette e le pietre antiche dell'entroterra, dove l'aria profuma di casa e memoria.",
-        category: "Viaggi", rarity: 3, value: 2, size: 2,
-        hint: "Un compagno fedele e protettivo, nato per custodire ciò che hai appena scoperto."
-      },
-      {
-        day: 3, date: "2026-12-27", label: "27 Dic", chapter: "Sicilia", isVoucher: true,
-        city: "Terrasini", coords: "38°09'N 13°05'E", icon: "🌊",
-        memory: "Il rosso delle scogliere e il respiro del mare aperto che sa sempre di estate.",
-        category: "Buoni", rarity: 4, value: 5, size: 1,
-        hint: "Un incantesimo senza scadenza: potrai riscattarlo nel giorno o nella serata che preferisci, quando avrai voglia di magia condivisa."
-      },
-      {
-        day: 4, date: "2026-12-28", label: "28 Dic", chapter: "Sicilia",
-        city: "Marsala", coords: "37°47'N 12°26'E", icon: "🌅",
-        memory: "Tramonti color oro liquido tra le saline e il vento caldo che arriva da lontano.",
-        category: "Oggetti", rarity: 3, value: 2, size: 2,
-        hint: "Racchiude orizzonti lontanissimi e destini intrecciati, pronto ad accompagnarti in silenzio ovunque vorrai."
-      },
-      {
-        day: 5, date: "2026-12-29", label: "29 Dic", chapter: "Sicilia",
-        city: "Napoli", coords: "40°51'N 14°16'E", icon: "🌋",
-        memory: "Energia pura, vicoli pieni di vita e quella bellezza teatrale che non somiglia a nessun'altra.",
-        category: "Da indossare", rarity: 3, value: 2, size: 2,
-        hint: "Un abbraccio avvolgente pensato per proteggerti quando l'aria fuori si fa più pungente."
-      },
-      {
-        day: 6, date: "2026-12-30", label: "30 Dic", chapter: "Sicilia",
-        city: "Roma", coords: "41°54'N 12°29'E", icon: "🏛️",
-        memory: "La grande bellezza eterna, dove ogni passo risuona di meraviglia e notti indimenticabili.",
-        category: "Da indossare", rarity: 4, value: 3, size: 2,
-        hint: "Un tocco segreto di eleganza per salutare l'anno che finisce con un pizzico di magia."
-      },
-      {
-        day: 7, date: "2026-12-31", label: "31 Dic", chapter: "Sicilia",
-        city: "Firenze", coords: "43°46'N 11°15'E", icon: "⚜️",
-        memory: "Arte a cielo aperto, riflessi sull'acqua e passeggiate sospese fuori dal tempo.",
-        category: "Da indossare", rarity: 4, value: 1, size: 1,
-        hint: "Piccolissimo, insolito e insospettabile: strappa un sorriso ma sa farsi valere nelle giornate più rigide."
-      },
-      {
-        day: 8, date: "2027-01-01", label: "1 Gen", chapter: "Sicilia", isVoucher: true,
-        city: "Ferrara", coords: "44°50'N 11°37'E", icon: "🏰",
-        memory: "Nebbie poetiche, mura silenziose e biciclette che scivolano lente sul pavé.",
-        category: "Buoni", rarity: 4, value: 5, size: 1,
-        hint: "Per iniziare il nuovo anno con zero fatica: tu ti rilassi, al resto penso interamente io."
-      },
-      {
-        day: 9, date: "2027-01-02", label: "2 Gen", chapter: "Milano",
-        city: "Parma", coords: "44°48'N 10°19'E", icon: "🎭",
-        memory: "Eleganza discreta, musica nell'aria e sapori che sanno conquistare con grazia.",
-        category: "Esperienze & Eventi", rarity: 4, value: 3, size: 1,
-        hint: "Luci che si abbassano in sala e parole che tengono il fiato sospeso dal vivo."
-      },
-      {
-        day: 10, date: "2027-01-03", label: "3 Gen", chapter: "Milano",
-        city: "Forlì", coords: "44°13'N 12°02'E", icon: "🧣",
-        memory: "Tappe inattese di una strada che ha intrecciato amicizie, sorrisi e pezzi di vita.",
-        category: "Da indossare", rarity: 4, value: 2, size: 2,
-        hint: "Morbido, simpatico e con un carattere tutto suo per affrontare l'inverno col sorriso."
-      },
-      {
-        day: 11, date: "2027-01-04", label: "4 Gen", chapter: "Milano", isVoucher: true,
-        city: "Milano", coords: "45°27'N 09°11'E", icon: "🏙️",
-        memory: "Il nostro punto d'incontro quotidiano, tra frenesia, sogni condivisi e luci della sera.",
-        category: "Buoni", rarity: 5, value: 5, size: 1,
-        hint: "Un'intera giornata in cui ogni incombenza quotidiana svanisce per magia: dovrai solo goderti il tuo tempo."
-      },
-      {
-        day: 12, date: "2027-01-05", label: "5 Gen", chapter: "Milano",
-        city: "Malaga", coords: "36°43'N 04°25'W", icon: "☀️",
-        memory: "Il sole caldo dell'Andalusia, le palme sul porto e la leggerezza delle sere spagnole.",
-        category: "Esperienze & Eventi", rarity: 4, value: 4, size: 1,
-        hint: "Un percorso lento per i sensi, fatto di sfumature, racconti e atmosfere conviviali da scoprire insieme."
-      },
-      {
-        day: 13, date: "2027-01-06", label: "6 Gen", chapter: "Milano",
-        city: "Nerja", coords: "36°44'N 03°52'W", icon: "🎨",
-        memory: "Affacciati sul Balcón de Europa, con l'azzurro infinito davanti agli occhi.",
-        category: "Esperienze & Eventi", rarity: 4, value: 3, size: 1,
-        hint: "Dove il sogno incontra la forma e l'estro sfida ogni regola della realtà."
-      },
-      {
-        day: 14, date: "2027-01-07", label: "7 Gen", chapter: "Milano",
-        city: "Siviglia", coords: "37°23'N 05°59'W", icon: "💃",
-        memory: "Profumo di fiori d'arancio, azulejos lucenti e il ritmo appassionato del sud.",
-        category: "Da indossare", rarity: 2, value: 1, size: 1,
-        hint: "Un classico piccolo gesto di calore quotidiano a cui persino gli elfi domestici tengono moltissimo."
-      },
-      {
-        day: 15, date: "2027-01-08", label: "8 Gen", chapter: "Milano",
-        city: "Valencia", coords: "39°28'N 00°22'W", icon: "🕯️",
-        memory: "Architetture del futuro e brezza mediterranea in una città luminosa e accogliente.",
-        category: "Esperienze & Eventi", rarity: 5, value: 4, size: 1,
-        hint: "Centinaia di piccole fiamme tremolanti e note che conosci a memoria trasformate in incanto."
-      },
-      {
-        day: 16, date: "2027-01-09", label: "9 Gen", chapter: "Milano", isVoucher: true,
-        city: "Edimburgo", coords: "55°57'N 03°11'W", icon: "🏰",
-        memory: "Guglie gotiche, vicoli di pietra che sanno d'incantesimi e cieli drammatici del Nord.",
-        category: "Buoni", rarity: 4, value: 5, size: 1,
-        hint: "Una pausa rigenerante per sciogliere ogni tensione, da riscattare nella serata che preferisci."
-      },
-      {
-        day: 17, date: "2027-01-10", label: "10 Gen", chapter: "Milano",
-        city: "Aberdeen", coords: "57°08'N 02°05'W", icon: "✨",
-        memory: "Il granito argenteo che brilla sotto la luce scozzese e il respiro potente del Mare del Nord.",
-        category: "Esperienze & Eventi", rarity: 4, value: 3, size: 1,
-        hint: "Con lo sguardo rivolto verso l'infinito, ascoltando l'armonia di mondi lontani."
-      },
-      {
-        day: 18, date: "2027-01-11", label: "11 Gen", chapter: "Milano",
-        city: "Inverness", coords: "57°28'N 04°13'W", icon: "🌊",
-        memory: "La porta delle Highlands, tra fiumi silenziosi, leggende antiche e natura sconfinata.",
-        category: "Esperienze & Eventi", rarity: 3, value: 2, size: 1,
-        hint: "Buio attorno, grande schermo davanti e una storia delicata in cui lasciarsi trasportare."
-      },
-      {
-        day: 19, date: "2027-01-12", label: "12 Gen", chapter: "Milano",
-        city: "Atene & Agistri", coords: "37°59'N 23°43'E", icon: "🏛️",
-        memory: "Dal marmo dorato dell'Acropoli alle pinete profumate che scendono nell'acqua cristallina dell'Egeo.",
-        category: "Viaggi", rarity: 4, value: 2, size: 3,
-        hint: "Pagine bianche pronte a custodire frammenti tangibili delle terre che stiamo per esplorare."
-      },
-      {
-        day: 20, date: "2027-01-13", label: "13 Gen", chapter: "Milano",
-        city: "Copenaghen", coords: "55°40'N 12°34'E", icon: "🧜‍♀️",
-        memory: "Case colorate riflesse sui canali, candele accese e tutta la magia intima dell'hygge.",
-        category: "Beauty", rarity: 3, value: 3, size: 1,
-        hint: "Un momento tutto tuo di cura e bellezza prima di preparare i bagagli."
-      },
-      {
-        day: 21, date: "2027-01-14", label: "14 Gen", chapter: "Milano",
-        city: "Porto", coords: "41°09'N 08°37'W", icon: "🌉",
-        memory: "Ponti sospesi sul Douro, facciate dipinte di blu e tramonti lenti sull'oceano vicino.",
-        category: "Beauty", rarity: 4, value: 3, size: 1,
-        hint: "Una coccola profumata da portare sempre con te, preziosa dal freddo cittadino fino ad alta quota."
-      },
-      {
-        day: 22, date: "2027-01-15", label: "15 Gen", chapter: "Milano",
-        city: "Lisbona", coords: "38°43'N 09°08'W", icon: "🚋",
-        memory: "Tram gialli che salgono tra i sette colli, miradouros inondati di luce e note di saudade.",
-        category: "Oggetti", rarity: 3, value: 2, size: 3,
-        hint: "Il più fedele alleato delle sere d'inverno per ritrovare subito un tepore avvolgente."
-      },
-      {
-        day: 23, date: "2027-01-16", label: "16 Gen", chapter: "Milano",
-        city: "Berlino", coords: "52°31'N 13°24'E", icon: "🎶",
-        memory: "Libera, magnetica e sempre in movimento, dove la storia incontra mille anime diverse.",
-        category: "Esperienze & Eventi", rarity: 4, value: 3, size: 1,
-        hint: "Una promessa sonora che ci aspetterà al rientro, quando le grandi armonie riempiranno la sala."
-      },
-      {
-        day: 24, date: "2027-01-17", label: "17 Gen", chapter: "Milano",
-        city: "Taipei", coords: "25°02'N 121°33'E", icon: "🏮",
-        memory: "Lanterne nella pioggia, mercati notturni vibranti e montagne verdi dietro i grattacieli.",
-        category: "Viaggi", rarity: 4, value: 2, size: 1,
-        hint: "Un pizzico di magia per proteggere il documento più prezioso di ogni grande partenza."
-      },
-      {
-        day: 25, date: "2027-01-18", label: "18 Gen", chapter: "Milano",
-        city: "Tainan", coords: "22°59'N 120°12'E", icon: "⛩️",
-        memory: "Templi antichi avvolti dall'incenso, alberi secolari e l'anima più autentica dell'isola.",
-        category: "Viaggi", rarity: 4, value: 2, size: 1,
-        hint: "Vigilia del decollo: un segno distintivo incantato perché ciò che viaggia con te non smarrisca mai la via."
-      },
-      {
-        day: 26, date: "2027-01-19", label: "19 Gen", chapter: "Laos",
-        city: "Jaipur", coords: "26°54'N 75°47'E", icon: "🕌",
-        memory: "Palazzi color terracotta rosa, cortili regali e il fascino intenso di un altro continente.",
-        category: "Viaggi", rarity: 3, value: 2, size: 1,
-        hint: "Oggi si vola verso Oriente: morbida oscurità per sognare serena sopra le nuvole."
-      },
-      {
-        day: 27, date: "2027-01-20", label: "20 Gen", chapter: "Laos", isVoucher: true,
-        city: "Varanasi", coords: "25°19'N 82°58'E", icon: "🪔",
-        memory: "Fiamme sull'acqua sacra all'alba, spiritualità millenaria e uno sguardo che cambia per sempre.",
-        category: "Buoni", rarity: 5, value: 5, size: 1,
-        hint: "Un potere rarissimo e indiscutibile: una carta segreta per ribaltare qualsiasi mia decisione senza appello!"
-      },
-      {
-        day: 28, date: "2027-01-21", label: "21 Gen", chapter: "Laos",
-        city: "Vientiane", coords: "17°58'N 102°36'E", icon: "🛕",
-        memory: "Stupa dorati che brillano nel sole tropicale e il ritmo placido del Mekong che ci dà il benvenuto.",
-        category: "Oggetti", rarity: 3, value: 2, size: 1,
-        hint: "Sottile, paziente e fedele: custodisce il punto esatto in cui ti sei fermata tra una pagina e un viaggio."
-      },
-      {
-        day: 29, date: "2027-01-22", label: "22 Gen", chapter: "Laos",
-        city: "Vang Vieng", coords: "18°55'N 102°26'E", icon: "🏞️",
-        memory: "Montagne carsiche avvolte nella bruma mattutina, lagune turchesi e orizzonti verdi senza fine.",
-        category: "Da indossare", rarity: 4, value: 4, size: 2,
-        hint: "Tra fiumi tropicali e montagne carsiche, lo stile giusto per guardare la luce dell'Oriente."
-      },
-      {
-        day: 30, date: "2027-01-23", label: "23 Gen", chapter: "Laos", special: true,
-        city: "Luang Prabang", coords: "19°53'N 102°08'E", icon: "👑",
-        memory: "Tra templi dorati, lanterne e due fiumi che si incontrano: il traguardo magico dei tuoi 30 anni.",
-        category: "Compleanno <3", rarity: 5, value: 5, size: 3,
-        hint: "L'ultimo sigillo d'oro nel cuore del Laos. Buon 30° Compleanno, Costanza! ♥"
-      }
-    ];
-
-    /*
-     * Coordinate organiche e asimmetriche per ciascuna delle 30 tappe:
-     * - anchor: "left" (sigillo posizionato a x% da sinistra, etichetta verso destra)
-     *           "right" (sigillo posizionato a x% da destra, etichetta verso sinistra così non si taglia mai!)
-     *           "center" (per le tappe speciali 1 e 30)
-     * - mob: offset % ridotto per schermi mobile < 560px
-     * - rot: rotazione artigianale dell'etichetta (-2.4deg .. +2.4deg)
-     * - mt / mb: spaziature verticali irregolari tra i sigilli
-     */
-    const ORGANIC_LAYOUT = [
-      { anchor: "center", x: 0,  mob: 0,  rot: -0.8, mt: 12, mb: 24 }, // 1 Palermo (special)
-      { anchor: "left",   x: 11, mob: 4,  rot:  1.7, mt: 14, mb: 18 }, // 2 Prizzi
-      { anchor: "right",  x: 16, mob: 5,  rot: -1.9, mt: 22, mb: 14 }, // 3 Terrasini
-      { anchor: "left",   x: 27, mob: 11, rot:  1.2, mt: 16, mb: 22 }, // 4 Marsala
-      { anchor: "left",   x: 5,  mob: 2,  rot: -2.1, mt: 18, mb: 15 }, // 5 Napoli
-      { anchor: "right",  x: 7,  mob: 3,  rot:  1.8, mt: 24, mb: 18 }, // 6 Roma
-      { anchor: "left",   x: 21, mob: 8,  rot: -1.3, mt: 14, mb: 20 }, // 7 Firenze
-      { anchor: "right",  x: 22, mob: 9,  rot:  2.2, mt: 20, mb: 14 }, // 8 Ferrara
-
-      { anchor: "left",   x: 7,  mob: 3,  rot: -1.6, mt: 16, mb: 20 }, // 9 Parma
-      { anchor: "left",   x: 31, mob: 12, rot:  1.4, mt: 15, mb: 18 }, // 10 Forlì
-      { anchor: "right",  x: 6,  mob: 2,  rot: -2.0, mt: 22, mb: 20 }, // 11 Milano
-      { anchor: "right",  x: 26, mob: 10, rot:  1.5, mt: 16, mb: 15 }, // 12 Malaga
-      { anchor: "left",   x: 9,  mob: 3,  rot:  2.1, mt: 20, mb: 22 }, // 13 Nerja
-      { anchor: "right",  x: 12, mob: 4,  rot: -1.7, mt: 18, mb: 14 }, // 14 Siviglia
-      { anchor: "left",   x: 24, mob: 9,  rot: -1.1, mt: 16, mb: 24 }, // 15 Valencia
-      { anchor: "left",   x: 4,  mob: 2,  rot:  1.9, mt: 14, mb: 18 }, // 16 Edimburgo
-      { anchor: "right",  x: 18, mob: 7,  rot: -2.3, mt: 22, mb: 16 }, // 17 Aberdeen
-      { anchor: "right",  x: 5,  mob: 2,  rot:  1.3, mt: 15, mb: 22 }, // 18 Inverness
-      { anchor: "left",   x: 15, mob: 6,  rot: -1.8, mt: 20, mb: 18 }, // 19 Atene & Agistri
-      { anchor: "right",  x: 24, mob: 9,  rot:  2.0, mt: 14, mb: 16 }, // 20 Copenaghen
-      { anchor: "left",   x: 6,  mob: 2,  rot: -1.4, mt: 22, mb: 16 }, // 21 Porto
-      { anchor: "right",  x: 9,  mob: 3,  rot:  1.6, mt: 18, mb: 22 }, // 22 Lisbona
-      { anchor: "left",   x: 29, mob: 11, rot: -2.2, mt: 14, mb: 18 }, // 23 Berlino
-      { anchor: "left",   x: 10, mob: 4,  rot:  1.2, mt: 18, mb: 16 }, // 24 Taipei
-      { anchor: "right",  x: 15, mob: 6,  rot: -1.5, mt: 20, mb: 14 }, // 25 Tainan
-
-      { anchor: "left",   x: 8,  mob: 3,  rot:  1.8, mt: 16, mb: 20 }, // 26 Jaipur
-      { anchor: "right",  x: 8,  mob: 3,  rot: -2.1, mt: 22, mb: 18 }, // 27 Varanasi
-      { anchor: "left",   x: 25, mob: 10, rot:  1.4, mt: 16, mb: 20 }, // 28 Vientiane
-      { anchor: "right",  x: 19, mob: 7,  rot: -1.6, mt: 18, mb: 26 }, // 29 Vang Vieng
-      { anchor: "center", x: 0,  mob: 0,  rot:  0.6, mt: 18, mb: 12 }  // 30 Luang Prabang (special)
-    ];
-
-    /* =========================================
-       WEB AUDIO API + FALLBACK MUSICA.MP3
+       MELODIA CARILLON / ARPA IN 3/4 (WEB AUDIO API)
        ========================================= */
     let audioCtx = null;
-    let melodyPlaying = false;
-    let melodyTimer = null;
-    let melodyGain = null;
-    let nextNoteTime = 0;
-    let waltzStep = 0;
-    let externalAudio = null;
-    let useExternalMp3 = false;
+    let melodyOn = false;
+    let melodyInterval = null;
+    let masterMelodyGain = null;
+    let nextBeatTime = 0;
+    let beatIndex = 0;
 
-    // Rilevamento automatico opzionale di un file "musica.mp3" nella stessa cartella
-    (function probeOptionalMp3() {
-      const candidate = new Audio();
-      candidate.src = "musica.mp3";
-      candidate.loop = true;
-      candidate.preload = "metadata";
-      candidate.volume = 0.55;
-      candidate.addEventListener("canplay", () => {
-        if (!externalAudio) {
-          externalAudio = candidate;
-          useExternalMp3 = true;
-        }
-      }, { once: true });
-    })();
+    // Dolce valzer incantato in Re minore / Fa maggiore (3/4)
+    const WALTZ_STEPS = [
+      { lead: 587.33, bass: 146.83 }, // D5 + D3
+      { acc: 440.00 },                // A4
+      { acc: 523.25 },                // C5
+      { lead: 698.46, bass: 146.83 }, // F5
+      { acc: 440.00 },
+      { lead: 659.25 },               // E5
 
-    function loadCustomMp3File(event) {
-      const file = event.target && event.target.files && event.target.files[0];
-      if (!file) return;
-      if (externalAudio) {
-        externalAudio.pause();
+      { lead: 587.33, bass: 174.61 }, // D5 + F3
+      { acc: 440.00 },
+      { acc: 523.25 },
+      { lead: 880.00, bass: 174.61 }, // A5
+      { acc: 523.25 },
+      { lead: 783.99 },               // G5
+
+      { lead: 698.46, bass: 233.08 }, // F5 + Bb3
+      { acc: 466.16 },                // Bb4
+      { acc: 587.33 },                // D5
+      { lead: 659.25, bass: 220.00 }, // E5 + A3
+      { acc: 440.00 },
+      { lead: 523.25 },               // C5
+
+      { lead: 587.33, bass: 146.83 }, // D5 + D3
+      { acc: 440.00 },
+      { acc: 587.33 },
+      { lead: 440.00, bass: 146.83 },
+      { acc: 349.23 },
+      {}
+    ];
+
+    function ensureAudioContext() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
       }
-      const url = URL.createObjectURL(file);
-      externalAudio = new Audio(url);
-      externalAudio.loop = true;
-      externalAudio.volume = 0.6;
-      useExternalMp3 = true;
-      if (melodyPlaying) {
-        clearInterval(melodyTimer);
-        melodyTimer = null;
-        externalAudio.play().catch(() => {});
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function ensureMasterGain(ctx) {
+      if (!masterMelodyGain) {
+        masterMelodyGain = ctx.createGain();
+        masterMelodyGain.gain.setValueAtTime(0.0001, ctx.currentTime);
+        masterMelodyGain.connect(ctx.destination);
+      }
+    }
+
+    function playPluck(ctx, freq, when, duration, peak, wave) {
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = wave;
+      osc.frequency.setValueAtTime(freq, when);
+      g.gain.setValueAtTime(0.0001, when);
+      g.gain.linearRampToValueAtTime(peak, when + 0.025);
+      g.gain.exponentialRampToValueAtTime(0.0001, when + duration);
+      osc.connect(g);
+      g.connect(masterMelodyGain);
+      osc.start(when);
+      osc.stop(when + duration + 0.04);
+    }
+
+    function scheduleWaltzNotes() {
+      if (!melodyOn || !audioCtx || !masterMelodyGain) return;
+      const beatSec = 0.44;
+      while (nextBeatTime < audioCtx.currentTime + 0.35) {
+        const step = WALTZ_STEPS[beatIndex % WALTZ_STEPS.length];
+        if (step.bass) {
+          playPluck(audioCtx, step.bass, nextBeatTime, beatSec * 2.5, 0.055, "triangle");
+        }
+        if (step.acc) {
+          playPluck(audioCtx, step.acc, nextBeatTime, beatSec * 1.4, 0.035, "sine");
+        }
+        if (step.lead) {
+          playPluck(audioCtx, step.lead, nextBeatTime, beatSec * 2.1, 0.065, "sine");
+          playPluck(audioCtx, step.lead * 2, nextBeatTime + 0.01, beatSec * 0.85, 0.014, "sine");
+        }
+        nextBeatTime += beatSec;
+        beatIndex++;
+      }
+    }
+
+    function updateMelodyUI() {
+      const btn = document.getElementById("btn-melody");
+      const lbl = document.getElementById("melody-label");
+      if (!btn || !lbl) return;
+      btn.classList.toggle("active-gold", melodyOn);
+      lbl.textContent = melodyOn ? "Melodia: ON" : "Melodia: OFF";
+    }
+
+    function startMelody() {
+      const ctx = ensureAudioContext();
+      if (!ctx) return;
+      ensureMasterGain(ctx);
+      if (!melodyOn) {
+        melodyOn = true;
+        nextBeatTime = ctx.currentTime + 0.06;
+        clearInterval(melodyInterval);
+        melodyInterval = setInterval(scheduleWaltzNotes, 120);
+      }
+      const now = ctx.currentTime;
+      masterMelodyGain.gain.cancelScheduledValues(now);
+      masterMelodyGain.gain.setValueAtTime(Math.max(0.0001, masterMelodyGain.gain.value), now);
+      masterMelodyGain.gain.linearRampToValueAtTime(0.75, now + 1.0);
+      updateMelodyUI();
+    }
+
+    function stopMelody() {
+      melodyOn = false;
+      clearInterval(melodyInterval);
+      melodyInterval = null;
+      if (audioCtx && masterMelodyGain) {
+        const now = audioCtx.currentTime;
+        masterMelodyGain.gain.cancelScheduledValues(now);
+        masterMelodyGain.gain.setValueAtTime(Math.max(0.0001, masterMelodyGain.gain.value), now);
+        masterMelodyGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.4);
+      }
+      updateMelodyUI();
+    }
+
+    function toggleMelody() {
+      if (melodyOn) {
+        stopMelody();
       } else {
         startMelody();
       }
     }
-    function startMelody() {
-      if (useExternalMp3 && externalAudio) {
-        melodyPlaying = true;
-        externalAudio.play().catch(() => {});
-        updateMelodyButton();
-        return;
-      }
-      const ctx = getAudioContext();
-      if (!ctx) return;
-      ensureMelodyBus(ctx);
-      if (!melodyPlaying) {
-        melodyPlaying = true;
-        nextNoteTime = ctx.currentTime + 0.08;
-        clearInterval(melodyTimer);
-        melodyTimer = setInterval(scheduleMelody, 100);
-      }
-      const now = ctx.currentTime;
-      melodyGain.gain.cancelScheduledValues(now);
-      melodyGain.gain.setValueAtTime(Math.max(0.0001, melodyGain.gain.value), now);
-      melodyGain.gain.linearRampToValueAtTime(0.75, now + 1.2);
-      updateMelodyButton();
-    }
 
-    function stopMelody() {
-      melodyPlaying = false;
-      clearInterval(melodyTimer);
-      melodyTimer = null;
-      if (externalAudio) {
-        externalAudio.pause();
-      }
-      if (audioCtx && melodyGain) {
-        const now = audioCtx.currentTime;
-        melodyGain.gain.cancelScheduledValues(now);
-        melodyGain.gain.setValueAtTime(Math.max(0.0001, melodyGain.gain.value), now);
-        melodyGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.5);
-      }
-      updateMelodyButton();
-    }
-
-    function playChimeSound(isGold) {
-      const ctx = getAudioContext();
+    function playMagicChime(isGolden) {
+      const ctx = ensureAudioContext();
       if (!ctx) return;
       const now = ctx.currentTime;
-      const notes = isGold ? [523.25, 659.25, 783.99, 1046.5] : [587.33, 739.99, 880, 1174.66];
-      notes.forEach((f, i) => {
+      const freqs = isGolden ? [523.25, 659.25, 783.99, 1046.5] : [587.33, 739.99, 880.0, 1174.66];
+      freqs.forEach((f, idx) => {
         const osc = ctx.createOscillator();
         const g = ctx.createGain();
         osc.type = "sine";
-        osc.frequency.setValueAtTime(f, now + i * 0.08);
-        g.gain.setValueAtTime(0.001, now + i * 0.08);
-        g.gain.exponentialRampToValueAtTime(0.1, now + i * 0.08 + 0.02);
-        g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.08 + 0.55);
+        osc.frequency.setValueAtTime(f, now + idx * 0.075);
+        g.gain.setValueAtTime(0.0001, now + idx * 0.075);
+        g.gain.linearRampToValueAtTime(0.09, now + idx * 0.075 + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.075 + 0.52);
         osc.connect(g);
         g.connect(ctx.destination);
-        osc.start(now + i * 0.08);
-        osc.stop(now + i * 0.08 + 0.6);
+        osc.start(now + idx * 0.075);
+        osc.stop(now + idx * 0.075 + 0.56);
       });
     }
 
     /* =========================================
-       ACCESSO PASSWORD & RICHIUSURA MAPPA
+       PASSWORD LOCK & RICHIUSURA MAPPA
        ========================================= */
     function checkPassword() {
-      const inputEl = document.getElementById("pwd-input");
-      const val = inputEl.value.trim();
+      const input = document.getElementById("pwd-input");
       const err = document.getElementById("error-msg");
       const card = document.getElementById("lock-card");
 
-      if (val.toLowerCase() === PASSWORD_SEGRETA.toLowerCase()) {
+      if (input.value.trim().toLowerCase() === PASSWORD_SEGRETA.toLowerCase()) {
         document.getElementById("lock-screen").classList.add("hidden");
-        try { localStorage.setItem(KEY_UNLOCKED, "true"); } catch (e) {}
+        try { localStorage.setItem(STORAGE_AUTH_KEY, "true"); } catch (e) {}
         err.textContent = "";
-        inputEl.value = "";
-        playChimeSound(true);
+        input.value = "";
+        playMagicChime(true);
         startMelody();
         renderMap();
-        setTimeout(drawTrailPath, 150);
+        setTimeout(drawTrailPath, 120);
       } else {
         err.textContent = "La parola d'ordine non è corretta! Riprova...";
         card.classList.remove("shake");
@@ -2157,17 +2056,17 @@
     });
 
     try {
-      if (localStorage.getItem(KEY_UNLOCKED) === "true") {
+      if (localStorage.getItem(STORAGE_AUTH_KEY) === "true") {
         document.getElementById("lock-screen").classList.add("hidden");
       }
     } catch (e) {}
 
     function relockMap() {
       stopMelody();
-      if (lumosOn) toggleLumos();
+      if (lumosActive) toggleLumos();
       closeModal();
-      closePassportModal();
-      try { localStorage.removeItem(KEY_UNLOCKED); } catch (e) {}
+      closePassport();
+      try { localStorage.removeItem(STORAGE_AUTH_KEY); } catch (e) {}
       document.getElementById("lock-screen").classList.remove("hidden");
     }
 
@@ -2175,17 +2074,17 @@
        INCANTESIMO LUMOS
        ========================================= */
     function toggleLumos() {
-      lumosOn = !lumosOn;
+      lumosActive = !lumosActive;
       const sheet = document.getElementById("map-sheet");
       const btn = document.getElementById("btn-lumos");
-      const txt = document.getElementById("lumos-text");
-      sheet.classList.toggle("lumos-on", lumosOn);
-      btn.classList.toggle("active-gold", lumosOn);
-      txt.textContent = lumosOn ? "Nox" : "Lumos";
+      const lbl = document.getElementById("lumos-label");
+      sheet.classList.toggle("lumos-active", lumosActive);
+      btn.classList.toggle("active-gold", lumosActive);
+      lbl.textContent = lumosActive ? "Nox" : "Lumos";
     }
 
-    function updateLumosPosition(clientX, clientY) {
-      if (!lumosOn) return;
+    function moveLumosBeam(clientX, clientY) {
+      if (!lumosActive) return;
       const sheet = document.getElementById("map-sheet");
       const rect = sheet.getBoundingClientRect();
       sheet.style.setProperty("--lumos-x", `${clientX - rect.left}px`);
@@ -2193,282 +2092,198 @@
     }
 
     document.getElementById("map-sheet").addEventListener("pointermove", e => {
-      updateLumosPosition(e.clientX, e.clientY);
+      moveLumosBeam(e.clientX, e.clientY);
     });
 
     document.getElementById("map-sheet").addEventListener("touchmove", e => {
       if (e.touches && e.touches[0]) {
-        updateLumosPosition(e.touches[0].clientX, e.touches[0].clientY);
+        moveLumosBeam(e.touches[0].clientX, e.touches[0].clientY);
       }
     }, { passive: true });
 
     /* =========================================
-       PANNELLO SEGRETO DEL COSTRUTTORE (5 CLICK BUSSOLA)
+       PANNELLO SEGRETO DEL COSTRUTTORE (5 TAP BUSSOLA)
        ========================================= */
-    let compassClickCount = 0;
-    let compassResetTimer = null;
+    let compassTaps = 0;
+    let compassTimer = null;
 
-    function handleCompassClick() {
-      compassClickCount++;
-      clearTimeout(compassResetTimer);
-      compassResetTimer = setTimeout(() => { compassClickCount = 0; }, 1600);
+    function handleCompassTap() {
+      compassTaps++;
+      clearTimeout(compassTimer);
+      compassTimer = setTimeout(() => { compassTaps = 0; }, 1600);
 
-      if (compassClickCount >= 5) {
-        compassClickCount = 0;
-        const compass = document.getElementById("compass-rose");
-        compass.classList.add("spin-once");
-        setTimeout(() => compass.classList.remove("spin-once"), 600);
+      if (compassTaps >= 5) {
+        compassTaps = 0;
+        const rose = document.getElementById("compass-rose");
+        rose.classList.add("spin");
+        setTimeout(() => rose.classList.remove("spin"), 600);
 
         const panel = document.getElementById("secret-builder-panel");
         panel.classList.toggle("open");
-        syncBuilderUI();
+        syncBuilderControls();
         requestAnimationFrame(drawTrailPath);
       }
     }
 
-    function syncBuilderUI() {
+    function syncBuilderControls() {
       const eff = getEffectiveTodayStr();
-      const picker = document.getElementById("sim-date-picker");
-      const status = document.getElementById("sim-date-status");
-      if (picker) picker.value = eff;
-      if (status) {
-        status.textContent = previewAll
-          ? "Modalità: Tutto sbloccato"
-          : (simulatedDateStr ? `Simulata: ${simulatedDateStr}` : `Data reale: ${eff}`);
+      const dateInput = document.getElementById("sim-date-input");
+      const statusTxt = document.getElementById("builder-status-text");
+      if (dateInput) dateInput.value = eff;
+      if (statusTxt) {
+        statusTxt.textContent = previewAllMode
+          ? "Anteprima: Tutto sbloccato"
+          : (simulatedDateStr ? `Data simulata: ${simulatedDateStr}` : `Data reale: ${eff}`);
       }
-      document.getElementById("b-25dec")?.classList.toggle("is-on", !previewAll && simulatedDateStr === "2026-12-25");
-      document.getElementById("b-26dec")?.classList.toggle("is-on", !previewAll && simulatedDateStr === "2026-12-26");
-      document.getElementById("b-19jan")?.classList.toggle("is-on", !previewAll && simulatedDateStr === "2027-01-19");
-      document.getElementById("b-23jan")?.classList.toggle("is-on", !previewAll && simulatedDateStr === "2027-01-23");
-      document.getElementById("b-all")?.classList.toggle("is-on", previewAll);
+      document.getElementById("btn-sim-25")?.classList.toggle("active", !previewAllMode && simulatedDateStr === "2026-12-25");
+      document.getElementById("btn-sim-26")?.classList.toggle("active", !previewAllMode && simulatedDateStr === "2026-12-26");
+      document.getElementById("btn-sim-19")?.classList.toggle("active", !previewAllMode && simulatedDateStr === "2027-01-19");
+      document.getElementById("btn-sim-23")?.classList.toggle("active", !previewAllMode && simulatedDateStr === "2027-01-23");
+      document.getElementById("btn-sim-all")?.classList.toggle("active", previewAllMode);
     }
 
-    function setSimulatedDate(dStr) {
-      if (!dStr) return;
-      previewAll = false;
-      simulatedDateStr = dStr;
+    function setSimulatedDate(dateVal) {
+      if (!dateVal) return;
+      previewAllMode = false;
+      simulatedDateStr = dateVal;
       closeModal();
       renderMap();
     }
 
     function togglePreviewAll() {
-      previewAll = !previewAll;
+      previewAllMode = !previewAllMode;
       closeModal();
       renderMap();
     }
 
-    function resetTodayBrokenSeals() {
-      previewAll = false;
-      brokenSeals = [];
-      writeStorageJSON(KEY_BROKEN_SEALS, brokenSeals);
+    function resetTodaySeal() {
+      previewAllMode = false;
+      const effToday = getEffectiveTodayStr();
+      const todayGift = gifts.find(g => g.date === effToday);
+      if (todayGift) {
+        brokenSeals = brokenSeals.filter(d => d !== todayGift.day);
+      } else {
+        brokenSeals = [];
+      }
+      saveJSON(STORAGE_SEALS_KEY, brokenSeals);
       closeModal();
       renderMap();
     }
 
     function resetToRealDate() {
-      previewAll = false;
+      previewAllMode = false;
       simulatedDateStr = null;
       closeModal();
       renderMap();
     }
 
     /* =========================================
-       HELPER GRAFICI CATEGORIE, PALLINI E SIMBOLI
-       ========================================= */
-    function getCategoryBadgeClass(cat) {
-      const c = String(cat).toLowerCase();
-      if (c.includes("viaggi")) return "cat-viaggi";
-      if (c.includes("buoni")) return "cat-buoni";
-      if (c.includes("oggetti")) return "cat-oggetti";
-      if (c.includes("indossare")) return "cat-indossare";
-      if (c.includes("esperienze")) return "cat-esperienze";
-      if (c.includes("beauty")) return "cat-beauty";
-      return "cat-compleanno";
-    }
-
-    function buildRarityDotsHTML(score, stagger = false) {
-      const n = Math.max(1, Math.min(5, Number(score) || 1));
-      let html = `<span class="dots-row" aria-label="Rarità ${n} su 5">`;
-      for (let i = 1; i <= 5; i++) {
-        const on = i <= n;
-        const anim = (stagger && on) ? "pop-stagger" : "";
-        const style = (stagger && on) ? `style="animation-delay:${(i * 0.07).toFixed(2)}s"` : "";
-        html += `<span class="r-dot ${on ? "on" : ""} ${anim}" ${style}></span>`;
-      }
-      return html + `</span>`;
-    }
-
-    function buildSymbolsHTML(score, symbol, label, stagger = false) {
-      const n = Math.max(1, Math.min(5, Number(score) || 1));
-      let html = `<span class="sym-row" aria-label="${label} ${n} su 5">`;
-      for (let i = 1; i <= 5; i++) {
-        const on = i <= n;
-        const anim = (stagger && on) ? "pop-stagger" : "";
-        const style = (stagger && on) ? `style="animation-delay:${(0.12 + i * 0.06).toFixed(2)}s"` : "";
-        html += `<span class="sym-item ${on ? "on" : "off"} ${anim}" ${style}>${symbol}</span>`;
-      }
-      return html + `</span>`;
-    }
-
-    function getWatermarkSVG(chapter) {
-      if (chapter === "Sicilia") {
-        return `<svg viewBox="0 0 240 72" fill="none" stroke="#2a1c11" stroke-width="1.6" stroke-linecap="round">
-          <path d="M25 60 L96 22 L112 28 L128 20 L205 60"/>
-          <path d="M108 22 Q115 8 128 7" stroke-dasharray="3 3"/>
-          <path d="M40 66 Q80 61 120 66 T200 66" stroke-width="1.2"/>
-        </svg>`;
-      }
-      if (chapter === "Milano") {
-        return `<svg viewBox="0 0 240 72" fill="none" stroke="#2a1c11" stroke-width="1.5" stroke-linecap="round">
-          <path d="M55 62 L55 40 L63 26 L71 40 L71 62"/>
-          <path d="M84 62 L84 34 L94 18 L104 34 L104 62"/>
-          <path d="M108 62 L108 26 L120 6 L132 26 L132 62"/>
-          <path d="M136 62 L136 34 L146 18 L156 34 L156 62"/>
-          <path d="M169 62 L169 40 L177 26 L185 40 L185 62"/>
-          <line x1="38" y1="62" x2="202" y2="62"/>
-        </svg>`;
-      }
-      return `<svg viewBox="0 0 240 72" fill="none" stroke="#2a1c11" stroke-width="1.5" stroke-linecap="round">
-        <path d="M72 60 L72 44 Q82 26 92 44 L92 60"/>
-        <path d="M104 60 L104 32 Q120 6 136 32 L136 60"/>
-        <path d="M148 60 L148 44 Q158 26 168 44 L168 60"/>
-        <line x1="50" y1="60" x2="190" y2="60"/>
-      </svg>`;
-    }
-
-    /* =========================================
-       RENDER MAPPA & SENTIERO SVG CON ORME
+       RENDER MAPPA & PERCORSO TORTUOSO CON ORME
        ========================================= */
     function renderMap() {
       const root = document.getElementById("map-nodes-root");
       root.innerHTML = "";
 
       const chapters = [
-        { id: "banner-sicilia", name: "Sicilia", dates: "25 Dicembre – 1 Gennaio", icon: "🌋", tiltRight: false },
-        { id: "banner-milano", name: "Milano", dates: "2 Gennaio – 18 Gennaio", icon: "🏙️", tiltRight: true },
-        { id: "banner-laos", name: "Laos", dates: "19 Gennaio – 23 Gennaio", icon: "🛕", tiltRight: false }
+        { id: "chapter-sicilia", name: "Sicilia", dates: "25 Dicembre – 1 Gennaio", icon: "🌋", altTilt: false },
+        { id: "chapter-milano", name: "Milano", dates: "2 Gennaio – 18 Gennaio", icon: "🏙️", altTilt: true },
+        { id: "chapter-laos", name: "Laos", dates: "19 Gennaio – 23 Gennaio", icon: "🛕", altTilt: false }
       ];
 
       let openedCount = 0;
+      let leftIdx = 0;
+      let rightIdx = 0;
 
       chapters.forEach(ch => {
         const banner = document.createElement("div");
         banner.id = ch.id;
-        banner.className = `region-banner ${ch.tiltRight ? "tilt-right" : ""}`;
+        banner.className = `region-banner ${ch.altTilt ? "alt-tilt" : ""}`;
         banner.innerHTML = `<span>${ch.dates}</span><h2>${ch.icon} ${ch.name}</h2>`;
         root.appendChild(banner);
 
-        const wm = document.createElement("div");
-        wm.className = "watermark-wrap";
-        wm.innerHTML = getWatermarkSVG(ch.name);
-        root.appendChild(wm);
-
-        stops.filter(s => s.chapter === ch.name).forEach(stop => {
-          const state = getStopState(stop);
+        gifts.filter(g => g.chapter === ch.name).forEach(gift => {
+          const state = getGiftState(gift);
           if (state === "opened") openedCount++;
 
-          let pinContent = "🔒";
-          let stopTitle = "Sigillato";
+          const side = gift.special ? "center" : (gift.day % 2 === 1 ? "left" : "right");
+          const stopEl = document.createElement("div");
+          stopEl.className = `map-stop ${side} ${state} ${gift.special ? "special" : ""}`;
+
+          if (side === "left") {
+            stopEl.style.paddingLeft = LEFT_OFFSETS[leftIdx % LEFT_OFFSETS.length];
+            stopEl.style.paddingRight = "3%";
+            leftIdx++;
+          } else if (side === "right") {
+            stopEl.style.paddingRight = RIGHT_OFFSETS[rightIdx % RIGHT_OFFSETS.length];
+            stopEl.style.paddingLeft = "3%";
+            rightIdx++;
+          }
+
+          let pinSymbol = "🔒";
+          let titleText = "Sigillato 🔒";
 
           if (state === "opened") {
-            pinContent = stop.icon;
-            stopTitle = escapeHTML(stop.city);
+            pinSymbol = gift.icon;
+            titleText = escapeHTML(gift.city);
           } else if (state === "ready") {
-            pinContent = "🕯️";
-            stopTitle = "Pronto da spezzare ✨";
+            pinSymbol = "🕯️";
+            titleText = "Pronto da spezzare ✨";
           }
 
-          const isRedeemed = stop.isVoucher && redeemedVouchers[stop.day];
-          const redeemedHTML = (state === "opened" && isRedeemed)
-            ? `<span class="redeemed-chip">✓ Riscattato</span>`
+          const isVoucherRedeemed = Boolean(gift.voucher && redeemedVouchers[gift.day]);
+          const redeemedTag = (state === "opened" && isVoucherRedeemed)
+            ? `<span class="voucher-mini-tag">✓ Riscattato</span>`
             : "";
 
-          const layout = ORGANIC_LAYOUT[stop.day - 1] || { anchor: "left", x: 10, mob: 4, rot: 0, mt: 16, mb: 16 };
-          let posClass = "anchor-left";
-          if (stop.special || layout.anchor === "center") {
-            posClass = "center-special";
-          } else if (layout.anchor === "right") {
-            posClass = "anchor-right";
-          }
-
-          const stopEl = document.createElement("div");
-          stopEl.id = `map-stop-${stop.day}`;
-          stopEl.className = `map-stop ${posClass} ${state} ${stop.special ? "special" : ""}`;
-          stopEl.style.setProperty("--x-pos", `${layout.x}%`);
-          stopEl.style.setProperty("--x-right", `${layout.x}%`);
-          stopEl.style.setProperty("--x-mob", `${layout.mob}%`);
-          stopEl.style.setProperty("--lbl-rot", `${layout.rot}deg`);
-          stopEl.style.setProperty("--mt", `${layout.mt}px`);
-          stopEl.style.setProperty("--mb", `${layout.mb}px`);
+          const labelTiltClass = (gift.day % 2 === 0) ? "tilt-neg" : "tilt-pos";
 
           stopEl.innerHTML = `
             <div class="stop-inner">
               <div class="seal-pin">
-                ${pinContent}
-                <span class="seal-num">${stop.day}</span>
+                ${pinSymbol}
+                <span class="seal-num">${gift.day}</span>
               </div>
-              <div class="stop-label">
+              <div class="stop-label ${labelTiltClass}">
                 <div class="stop-date">
-                  <span>${stop.label}</span>
-                  ${redeemedHTML}
+                  <span>${gift.label}</span>
+                  ${redeemedTag}
                 </div>
-                <div class="stop-title">${stopTitle}</div>
+                <div class="stop-title">${titleText}</div>
               </div>
             </div>
           `;
 
-          stopEl.addEventListener("click", () => openStopModal(stop));
+          stopEl.addEventListener("click", () => openGiftModal(gift));
           root.appendChild(stopEl);
         });
       });
 
       document.getElementById("progress-label").textContent = `Sigilli aperti: ${openedCount} / 30`;
       document.getElementById("progress-fill").style.width = `${(openedCount / 30) * 100}%`;
-      document.getElementById("passport-pill-text").textContent = `Passaporto (${openedCount}/30)`;
+      document.getElementById("passport-btn-label").textContent = `Passaporto (${openedCount}/30)`;
 
-      syncBuilderUI();
-      updateCountdownBanner();
+      syncBuilderControls();
+      updateCountdownDisplay();
       requestAnimationFrame(drawTrailPath);
     }
 
-    function jumpToChapter(id) {
+    function scrollToBanner(id) {
       const el = document.getElementById(id);
       if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
-    /*
-     * Costruisce un segmento cubico di Bézier tortuoso e disegnato a mano
-     * tra due sigilli consecutivi, con anse e deviazioni laterali deterministiche
-     * sempre contenute nei margini del canvas.
-     */
-    function buildWanderingSegment(prev, curr, idx, canvasWidth) {
-      const dx = curr.x - prev.x;
+    function buildMeanderingCurve(prev, curr, idx, canvasWidth) {
+      const clampX = x => Math.max(30, Math.min(canvasWidth - 30, x));
       const dy = curr.y - prev.y;
-      const pad = 26;
-      const clampX = x => Math.max(pad, Math.min(canvasWidth - pad, x));
+      const sign = (idx % 2 === 0) ? 1 : -1;
+      const bowMag = 35 + ((idx * 13) % 31); // Da 35px a 65px deterministici
+      const offsetX = sign * bowMag;
+      const counterOffset = -sign * (18 + ((idx * 7) % 22));
 
-      // Ampiezza di deviazione organica deterministica in base all'indice della tappa
-      const swingDir = ((idx * 7 + 3) % 2 === 0) ? 1 : -1;
-      const swingMag = Math.min(canvasWidth * 0.24, 52 + ((idx * 37) % 78));
-      const secondarySwing = (((idx * 5) % 3) - 1) * 38;
-
-      let c1x, c1y, c2x, c2y;
-
-      if (Math.abs(dx) < 70) {
-        // Quando due sigilli sono quasi in colonna, crea un'ansa sinuosa laterale (a "S" o ad arco largo)
-        const preferSide = (prev.x > canvasWidth * 0.52) ? -1 : (prev.x < canvasWidth * 0.48 ? 1 : swingDir);
-        c1x = clampX(prev.x + preferSide * swingMag);
-        c1y = prev.y + dy * 0.32;
-        c2x = clampX(curr.x - preferSide * (swingMag * 0.55) + secondarySwing);
-        c2y = prev.y + dy * 0.72;
-      } else {
-        // Quando si attraversa la pergamena, allarga l'arco come un sentiero tracciato a penna d'oca
-        const overshoot = swingDir * (28 + ((idx * 23) % 48));
-        c1x = clampX(prev.x + dx * 0.18 + overshoot);
-        c1y = prev.y + dy * (0.26 + ((idx % 3) * 0.08));
-        c2x = clampX(curr.x - dx * 0.16 - overshoot * 0.7 + secondarySwing * 0.5);
-        c2y = prev.y + dy * (0.68 + ((idx % 2) * 0.08));
-      }
+      const c1x = clampX(prev.x + (curr.x - prev.x) * 0.25 + offsetX);
+      const c1y = prev.y + dy * 0.34;
+      const c2x = clampX(curr.x - (curr.x - prev.x) * 0.22 + counterOffset);
+      const c2y = prev.y + dy * 0.68;
 
       return ` C ${c1x.toFixed(1)} ${c1y.toFixed(1)}, ${c2x.toFixed(1)} ${c2y.toFixed(1)}, ${curr.x.toFixed(1)} ${curr.y.toFixed(1)}`;
     }
@@ -2491,65 +2306,60 @@
         };
       });
 
-      let fullD = `M ${points[0].x.toFixed(1)} ${points[0].y.toFixed(1)}`;
+      let fullPath = `M ${points[0].x.toFixed(1)} ${points[0].y.toFixed(1)}`;
       for (let i = 1; i < points.length; i++) {
-        fullD += buildWanderingSegment(points[i - 1], points[i], i, cRect.width);
+        fullPath += buildMeanderingCurve(points[i - 1], points[i], i, cRect.width);
       }
 
-      let lastUnlockedIdx = -1;
-      stops.forEach((s, idx) => {
-        if (getStopState(s) !== "locked") lastUnlockedIdx = idx;
+      let lastOpenedIndex = -1;
+      gifts.forEach((g, idx) => {
+        if (getGiftState(g) === "opened") lastOpenedIndex = idx;
       });
 
-      let unlockedD = "";
-      if (lastUnlockedIdx >= 1) {
-        unlockedD = `M ${points[0].x.toFixed(1)} ${points[0].y.toFixed(1)}`;
-        for (let i = 1; i <= lastUnlockedIdx; i++) {
-          unlockedD += buildWanderingSegment(points[i - 1], points[i], i, cRect.width);
+      let openedPath = "";
+      if (lastOpenedIndex >= 1) {
+        openedPath = `M ${points[0].x.toFixed(1)} ${points[0].y.toFixed(1)}`;
+        for (let i = 1; i <= lastOpenedIndex; i++) {
+          openedPath += buildMeanderingCurve(points[i - 1], points[i], i, cRect.width);
         }
       }
 
-      // Tratteggio irregolare da penna d'oca + doppia traccia d'ombra d'inchiostro
       svg.innerHTML = `
-        <path d="${fullD}" fill="none" stroke="rgba(68, 42, 18, 0.16)" stroke-width="5.5" stroke-linecap="round" transform="translate(1.5, 2)"/>
-        <path d="${fullD}" fill="none" stroke="#4a321f" stroke-width="2.6" stroke-dasharray="9 6 3 7" stroke-linecap="round" opacity="0.58"/>
-        ${unlockedD ? `
-          <path d="${unlockedD}" fill="none" stroke="rgba(122, 28, 28, 0.18)" stroke-width="6" stroke-linecap="round"/>
-          <path id="unlocked-bezier" d="${unlockedD}" fill="none" stroke="#7a1c1c" stroke-width="2.9" stroke-dasharray="10 5 3 6" stroke-linecap="round" opacity="0.86"/>
-        ` : ""}
-        <g id="marauder-footprints"></g>
+        <path d="${fullPath}" fill="none" stroke="#6e4e32" stroke-width="5" stroke-linecap="round" opacity="0.14"/>
+        <path d="${fullPath}" fill="none" stroke="#4a321f" stroke-width="2.6" stroke-dasharray="7 7" stroke-linecap="round" opacity="0.58"/>
+        ${openedPath ? `<path id="opened-trail-path" d="${openedPath}" fill="none" stroke="#7a1c1c" stroke-width="2.8" stroke-dasharray="6 5" stroke-linecap="round" opacity="0.88"/>` : ""}
+        <g id="footprints-layer"></g>
       `;
 
-      // Coppie di minuscole impronte di scarpe orientate lungo la tangente reale del sentiero tortuoso
-      if (lastUnlockedIdx >= 1) {
-        const pathEl = svg.querySelector("#unlocked-bezier");
-        const footGroup = svg.querySelector("#marauder-footprints");
-        if (pathEl && footGroup) {
+      // Piccole impronte di scarpe stile Mappa del Malandrino lungo i tratti già aperti
+      if (lastOpenedIndex >= 1) {
+        const pathEl = svg.querySelector("#opened-trail-path");
+        const footLayer = svg.querySelector("#footprints-layer");
+        if (pathEl && footLayer) {
           const totalLen = pathEl.getTotalLength();
-          const stepDist = 34;
-          const maxSteps = Math.min(64, Math.floor(totalLen / stepDist));
-          let stepsMarkup = "";
-          for (let i = 1; i < maxSteps; i++) {
-            const d = i * stepDist;
-            const p1 = pathEl.getPointAtLength(Math.max(0, d - 2));
-            const p2 = pathEl.getPointAtLength(Math.min(totalLen, d + 3));
-            const angle = Math.atan2(p2.y - p1.y, p2.x - p1.x) * (180 / Math.PI) + 90;
-            const offset = (i % 2 === 0) ? 5.2 : -5.2;
-            const delay = ((i % 8) * 0.42).toFixed(2);
-            // Suola + tacco separati stile vera Mappa del Malandrino
-            stepsMarkup += `
-              <g class="marauder-step" style="animation-delay:${delay}s" transform="translate(${p1.x.toFixed(1)},${p1.y.toFixed(1)}) rotate(${angle.toFixed(1)}) translate(${offset},0)">
-                <ellipse cx="0" cy="-2.3" rx="2.1" ry="3.2" fill="#2e1b0e"/>
-                <path d="M -1.6 2.1 L 1.6 2.1 L 1.4 4.2 Q 0 4.9 -1.4 4.2 Z" fill="#2e1b0e"/>
+          const stepGap = 36;
+          const totalSteps = Math.min(60, Math.floor(totalLen / stepGap));
+          let footprintsHTML = "";
+          for (let i = 1; i < totalSteps; i++) {
+            const dist = i * stepGap;
+            const pt1 = pathEl.getPointAtLength(Math.max(0, dist - 2));
+            const pt2 = pathEl.getPointAtLength(Math.min(totalLen, dist + 3));
+            const deg = Math.atan2(pt2.y - pt1.y, pt2.x - pt1.x) * (180 / Math.PI) + 90;
+            const sideShift = (i % 2 === 0) ? 5 : -5;
+            const animDelay = ((i % 7) * 0.4).toFixed(2);
+            footprintsHTML += `
+              <g class="marauder-footprint" style="animation-delay:${animDelay}s" transform="translate(${pt1.x.toFixed(1)},${pt1.y.toFixed(1)}) rotate(${deg.toFixed(1)}) translate(${sideShift},0)">
+                <ellipse cx="0" cy="-2.2" rx="2" ry="3.1" fill="#2e1b0e"/>
+                <path d="M -1.5 2 L 1.5 2 L 1.3 4.1 Q 0 4.8 -1.3 4.1 Z" fill="#2e1b0e"/>
               </g>`;
           }
-          footGroup.innerHTML = stepsMarkup;
+          footLayer.innerHTML = footprintsHTML;
         }
       }
     }
 
     /* =========================================
-       COUNTDOWN LIVE ALLA MEZZANOTTE SUCCESSIVA
+       COUNTDOWN ALLA MEZZANOTTE DEL PROSSIMO SIGILLO
        ========================================= */
     function getReferenceNowMs() {
       if (!simulatedDateStr) return Date.now();
@@ -2558,10 +2368,10 @@
       return new Date(y, m - 1, d, now.getHours(), now.getMinutes(), now.getSeconds()).getTime();
     }
 
-    function formatTimeUntil(dateStr) {
+    function formatCountdownTo(dateStr) {
       const [y, m, d] = dateStr.split("-").map(Number);
-      const target = new Date(y, m - 1, d, 0, 0, 0).getTime();
-      const diff = target - getReferenceNowMs();
+      const targetMs = new Date(y, m - 1, d, 0, 0, 0).getTime();
+      const diff = targetMs - getReferenceNowMs();
       if (diff <= 0) return "0g 00h 00m 00s";
       const days = Math.floor(diff / 86400000);
       const hrs = String(Math.floor((diff / 3600000) % 24)).padStart(2, "0");
@@ -2570,276 +2380,308 @@
       return `${days}g ${hrs}h ${mins}m ${secs}s`;
     }
 
-    let lastCheckedToday = getEffectiveTodayStr();
+    let lastObservedDate = getEffectiveTodayStr();
 
-    function updateCountdownBanner() {
-      const nowToday = getEffectiveTodayStr();
-      if (nowToday !== lastCheckedToday) {
-        lastCheckedToday = nowToday;
+    function updateCountdownDisplay() {
+      const currentEff = getEffectiveTodayStr();
+      if (currentEff !== lastObservedDate) {
+        lastObservedDate = currentEff;
         renderMap();
         return;
       }
 
-      const line = document.getElementById("next-seal-line");
-      if (!line) return;
+      const banner = document.getElementById("countdown-banner");
+      if (!banner) return;
 
-      const readyStop = stops.find(s => getStopState(s) === "ready");
+      const readyStop = gifts.find(g => getGiftState(g) === "ready");
       if (readyStop) {
-        line.innerHTML = `✨ Il sigillo di oggi (<strong>${readyStop.label}</strong>) ti aspetta: toccalo sulla mappa per spezzarlo!`;
+        banner.innerHTML = `✨ Il sigillo di oggi (<strong>${readyStop.label}</strong>) brilla sulla mappa: toccalo per spezzarlo!`;
         return;
       }
 
-      const nextLocked = stops.find(s => getStopState(s) === "locked");
+      const nextLocked = gifts.find(g => getGiftState(g) === "locked");
       if (nextLocked) {
-        line.innerHTML = `⏳ Prossimo sigillo (<strong>${nextLocked.label}</strong>) tra: <strong>${formatTimeUntil(nextLocked.date)}</strong>`;
+        banner.innerHTML = `⏳ Prossimo sigillo (<strong>${nextLocked.label}</strong>) allo scoccare della mezzanotte tra: <strong>${formatCountdownTo(nextLocked.date)}</strong>`;
       } else {
-        line.innerHTML = `👑 Tutti i 30 sigilli sono aperti — Buon 30° Compleanno Costanza! ♥`;
+        banner.innerHTML = `👑 Tutti i 30 sigilli sono stati svelati — Buon 30° Compleanno Costanza! ♥`;
       }
     }
 
     setInterval(() => {
-      updateCountdownBanner();
-      if (currentModalStop && getStopState(currentModalStop) === "locked") {
-        const el = document.getElementById("modal-countdown-live");
-        if (el) {
-          el.textContent = `⏳ Mancano ${formatTimeUntil(currentModalStop.date)} alla mezzanotte del ${currentModalStop.label}`;
+      updateCountdownDisplay();
+      if (activeModalStop && getGiftState(activeModalStop) === "locked") {
+        const liveEl = document.getElementById("modal-live-timer");
+        if (liveEl) {
+          liveEl.textContent = `⏳ Mancano ${formatCountdownTo(activeModalStop.date)} alla mezzanotte del ${activeModalStop.label}`;
         }
       }
     }, 1000);
 
     /* =========================================
-       MODALE TAPPA: BLOCCATA / CERIMONIA CERALACCA / APERTA
+       MODALE DETTAGLIO, CERIMONIA CERALACCA & IDENTIKIT
        ========================================= */
-    function openStopModal(stop) {
-      currentModalStop = stop;
-      const state = getStopState(stop);
-      document.getElementById("modal-badge").textContent = `Tappa ${stop.day} — ${stop.label} (${stop.chapter})`;
-      const root = document.getElementById("modal-body-root");
+    function getCategoryClass(cat) {
+      const lower = String(cat).toLowerCase();
+      if (lower.includes("viaggi")) return "cat-viaggi";
+      if (lower.includes("buoni")) return "cat-buoni";
+      if (lower.includes("oggetti")) return "cat-oggetti";
+      if (lower.includes("indossare")) return "cat-indossare";
+      if (lower.includes("esperienze")) return "cat-esperienze";
+      if (lower.includes("beauty")) return "cat-beauty";
+      return "cat-compleanno";
+    }
+
+    function renderRarityDots(score) {
+      const n = Math.max(1, Math.min(5, Number(score) || 1));
+      let html = `<span class="rarity-dots" aria-label="Rarità ${n} su 5">`;
+      for (let i = 1; i <= 5; i++) {
+        html += `<span class="r-dot ${i <= n ? "filled" : ""}"></span>`;
+      }
+      return html + `</span>`;
+    }
+
+    function renderSymbolScale(score, symbol, label) {
+      const n = Math.max(1, Math.min(5, Number(score) || 1));
+      let html = `<span class="symbol-scale" aria-label="${label} ${n} su 5">`;
+      for (let i = 1; i <= 5; i++) {
+        html += `<span class="sym-unit ${i <= n ? "active" : "faded"}">${symbol}</span>`;
+      }
+      return html + `</span>`;
+    }
+
+    function openGiftModal(gift) {
+      activeModalStop = gift;
+      const state = getGiftState(gift);
+      document.getElementById("modal-badge").textContent = `Tappa ${gift.day} • ${gift.label} • Capitolo ${gift.chapter}`;
+      const root = document.getElementById("modal-content-root");
 
       if (state === "locked") {
+        // NESSUNO spoiler su città, statistiche o indizi per i giorni futuri!
         root.innerHTML = `
           <div class="modal-icon">🔒</div>
-          <h2 class="modal-title">Ancora sigillato!</h2>
-          <p class="city-memory" style="margin-top:8px;">
-            Questo sigillo custodisce una tappa segreta del tuo viaggio e si potrà spezzare solo allo scoccare della mezzanotte del ${stop.label}.
+          <h2 class="modal-title">Sigillo Ancora Intatto</h2>
+          <p class="city-memory" style="margin-top: 8px;">
+            Questa tappa della mappa è ancora protetta da un incantesimo e si sbloccherà soltanto allo scoccare della mezzanotte del <strong>${gift.label}</strong>.
           </p>
-          <div class="modal-countdown" id="modal-countdown-live">
-            ⏳ Mancano ${formatTimeUntil(stop.date)} alla mezzanotte del ${stop.label}
+          <div class="locked-notice" id="modal-live-timer">
+            ⏳ Mancano ${formatCountdownTo(gift.date)} alla mezzanotte del ${gift.label}
           </div>
         `;
       } else if (state === "ready") {
         root.innerHTML = `
-          <h2 class="modal-title">Il Sigillo del ${stop.label}</h2>
-          <p class="city-memory" style="margin-top:6px;">
-            Una città importante della tua storia e l'identikit segreto del regalo di oggi attendono sotto la ceralacca...
+          <h2 class="modal-title">Cerimonia della Ceralacca</h2>
+          <p class="city-memory" style="margin-top: 6px;">
+            È scoccata l'ora del <strong>${gift.label}</strong>: spezza il sigillo per scoprire la città della tua storia e l'identikit segreto del regalo di oggi!
           </p>
-          <div class="wax-ceremony">
-            <button class="wax-seal-3d ${stop.special ? "gold-wax" : ""}" id="btn-break-wax" onclick="breakTodaySeal(${stop.day})">
-              <span class="wax-monogram">C &bull; ${stop.day}</span>
-              <span class="wax-caption">Tocca il sigillo</span>
+          <div class="wax-ceremony-wrap">
+            <button class="wax-seal-btn ${gift.special ? "gold-seal" : ""}" id="btn-crack-seal" onclick="crackWaxSeal(${gift.day})">
+              <span class="wax-monogram">C &bull; ${gift.day}</span>
+              <span class="wax-sub">Tocca il sigillo</span>
             </button>
-            <div style="font-family:'Cinzel',serif; font-size:0.78rem; font-weight:700; color:var(--wax-red);">
-              ✨ Tocca il sigillo per spezzarlo ✨
+            <div style="font-family:'Cinzel',serif; font-size:0.77rem; font-weight:700; color:var(--wax-red);">
+              ✨ Tocca la ceralacca per spezzarla ✨
             </div>
           </div>
         `;
       } else {
-        renderOpenedModalView(stop, true);
+        renderOpenedGiftView(gift);
       }
 
       document.getElementById("modal-overlay").classList.add("open");
     }
 
-    function breakTodaySeal(dayNum) {
-      const stop = stops.find(s => s.day === dayNum);
-      if (!stop) return;
+    function crackWaxSeal(dayNumber) {
+      const gift = gifts.find(g => g.day === dayNumber);
+      if (!gift) return;
 
-      const btn = document.getElementById("btn-break-wax");
+      const btn = document.getElementById("btn-crack-seal");
       if (btn) {
-        const r = btn.getBoundingClientRect();
-        spawnGoldParticles(r.left + r.width / 2, r.top + r.height / 2, 30);
-        btn.classList.add("breaking");
+        const rect = btn.getBoundingClientRect();
+        burstGoldParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, 28);
+        btn.classList.add("cracking");
       }
 
-      playChimeSound(Boolean(stop.special));
+      playMagicChime(Boolean(gift.special));
 
-      if (!brokenSeals.includes(dayNum)) {
-        brokenSeals.push(dayNum);
-        writeStorageJSON(KEY_BROKEN_SEALS, brokenSeals);
+      if (!brokenSeals.includes(dayNumber)) {
+        brokenSeals.push(dayNumber);
+        saveJSON(STORAGE_SEALS_KEY, brokenSeals);
       }
 
       setTimeout(() => {
-        renderOpenedModalView(stop, true);
+        renderOpenedGiftView(gift);
         renderMap();
-      }, 450);
+      }, 440);
     }
 
-    function renderOpenedModalView(stop, staggerStats) {
-      const root = document.getElementById("modal-body-root");
-      const catCls = getCategoryBadgeClass(stop.category);
+    function renderOpenedGiftView(gift) {
+      const root = document.getElementById("modal-content-root");
+      const catClass = getCategoryClass(gift.category);
 
-      const valueContent = stop.isVoucher
-        ? `${buildSymbolsHTML(stop.value, "🪙", "Valore Stimato", staggerStats)} <span class="inestimabile-pill">Inestimabile</span>`
-        : buildSymbolsHTML(stop.value, "🪙", "Valore Stimato", staggerStats);
+      const valueMarkup = gift.voucher
+        ? `${renderSymbolScale(gift.value, "🪙", "Valore Stimato")} <span class="inestimabile-tag">Inestimabile</span>`
+        : renderSymbolScale(gift.value, "🪙", "Valore Stimato");
 
-      let voucherHTML = "";
-      if (stop.isVoucher) {
-        const stampedDate = redeemedVouchers[stop.day];
-        if (stampedDate) {
-          voucherHTML = `
-            <div class="voucher-area">
-              <div class="voucher-stamped-mark">RISCATTATO ♥ ${escapeHTML(stampedDate)}</div>
-              <button class="btn-undo-stamp" onclick="undoVoucherStamp(${stop.day})">Annulla timbro</button>
+      let voucherControls = "";
+      if (gift.voucher) {
+        const redeemedDate = redeemedVouchers[gift.day];
+        if (redeemedDate) {
+          voucherControls = `
+            <div class="voucher-stamp-zone">
+              <div class="stamped-seal-box">RISCATTATO ♥ ${escapeHTML(redeemedDate)}</div>
+              <button class="btn-reset-stamp" onclick="unredeemVoucher(${gift.day})">Annulla timbro</button>
             </div>
           `;
         } else {
-          voucherHTML = `
-            <div class="voucher-area">
-              <button class="btn-stamp-voucher" onclick="stampVoucher(${stop.day})">Timbra Buono come Riscattato ♥</button>
+          voucherControls = `
+            <div class="voucher-stamp-zone">
+              <button class="btn-redeem-voucher" onclick="redeemVoucher(${gift.day})">Timbra Buono come Riscattato ♥</button>
             </div>
           `;
         }
       }
 
       root.innerHTML = `
-        <div class="modal-icon">${stop.icon}</div>
-        <h2 class="modal-title">${escapeHTML(stop.city)}</h2>
-        <div class="coords-pill">📍 ${escapeHTML(stop.coords)}</div>
-        <p class="city-memory">«${escapeHTML(stop.memory)}»</p>
+        <div class="modal-icon">${gift.icon}</div>
+        <h2 class="modal-title">${escapeHTML(gift.city)}</h2>
+        <div class="coords-line">📍 ${escapeHTML(gift.coords)}</div>
+        <p class="city-memory">«${escapeHTML(gift.memory)}»</p>
 
-        <div class="identikit-card">
-          <div class="identikit-header">📜 Identikit Segreto del Regalo</div>
+        <div class="identikit-box">
+          <div class="identikit-heading">📜 Identikit Segreto del Regalo</div>
           <div class="identikit-grid">
-            <div class="id-cell">
-              <div class="id-label">Categoria</div>
-              <div class="id-value">
-                <span class="cat-badge ${catCls}">${escapeHTML(stop.category)}</span>
+            <div class="stat-cell">
+              <div class="stat-label">Categoria</div>
+              <div class="stat-value">
+                <span class="cat-badge ${catClass}">${escapeHTML(gift.category)}</span>
               </div>
             </div>
-            <div class="id-cell">
-              <div class="id-label">Rarità</div>
-              <div class="id-value">
-                ${buildRarityDotsHTML(stop.rarity, staggerStats)}
+            <div class="stat-cell">
+              <div class="stat-label">Rarità</div>
+              <div class="stat-value">
+                ${renderRarityDots(gift.rarity)}
               </div>
             </div>
-            <div class="id-cell">
-              <div class="id-label">Valore Stimato</div>
-              <div class="id-value">
-                ${valueContent}
+            <div class="stat-cell">
+              <div class="stat-label">Valore Stimato</div>
+              <div class="stat-value">
+                ${valueMarkup}
               </div>
             </div>
-            <div class="id-cell">
-              <div class="id-label">Grandezza</div>
-              <div class="id-value">
-                ${buildSymbolsHTML(stop.size, "📦", "Grandezza", staggerStats)}
+            <div class="stat-cell">
+              <div class="stat-label">Grandezza</div>
+              <div class="stat-value">
+                ${renderSymbolScale(gift.size, "📦", "Grandezza")}
               </div>
             </div>
           </div>
 
-          <div class="clue-box">
-            <strong>Indizio Enigmatico</strong>
-            «${escapeHTML(stop.hint)}»
+          <div class="hint-box">
+            <strong>Indizio del Giorno</strong>
+            «${escapeHTML(gift.hint)}»
           </div>
 
-          ${voucherHTML}
+          ${voucherControls}
         </div>
       `;
     }
 
-    function stampVoucher(dayNum) {
-      const dateLabel = new Date().toLocaleDateString("it-IT", { day: "2-digit", month: "short", year: "numeric" });
-      redeemedVouchers[dayNum] = dateLabel;
-      writeStorageJSON(KEY_REDEEMED_VOUCHERS, redeemedVouchers);
-      playChimeSound(false);
-      const stop = stops.find(s => s.day === dayNum);
-      if (stop) renderOpenedModalView(stop, false);
+    function redeemVoucher(dayNumber) {
+      const todayFormatted = new Date().toLocaleDateString("it-IT", {
+        day: "2-digit", month: "short", year: "numeric"
+      });
+      redeemedVouchers[dayNumber] = todayFormatted;
+      saveJSON(STORAGE_VOUCHERS_KEY, redeemedVouchers);
+      playMagicChime(false);
+      const gift = gifts.find(g => g.day === dayNumber);
+      if (gift) renderOpenedGiftView(gift);
       renderMap();
     }
 
-    function undoVoucherStamp(dayNum) {
-      delete redeemedVouchers[dayNum];
-      writeStorageJSON(KEY_REDEEMED_VOUCHERS, redeemedVouchers);
-      const stop = stops.find(s => s.day === dayNum);
-      if (stop) renderOpenedModalView(stop, false);
+    function unredeemVoucher(dayNumber) {
+      delete redeemedVouchers[dayNumber];
+      saveJSON(STORAGE_VOUCHERS_KEY, redeemedVouchers);
+      const gift = gifts.find(g => g.day === dayNumber);
+      if (gift) renderOpenedGiftView(gift);
       renderMap();
     }
 
     function closeModal() {
       document.getElementById("modal-overlay").classList.remove("open");
-      currentModalStop = null;
+      activeModalStop = null;
     }
 
     /* =========================================
        PASSAPORTO DEI TIMBRI COLLEZIONATI
        ========================================= */
-    function openPassportModal() {
+    function openPassport() {
       const grid = document.getElementById("passport-grid");
       grid.innerHTML = "";
       let count = 0;
 
-      stops.forEach(s => {
-        const isOpened = getStopState(s) === "opened";
+      gifts.forEach(g => {
+        const isOpened = getGiftState(g) === "opened";
         if (isOpened) count++;
 
-        const cell = document.createElement("div");
-        cell.className = `stamp-cell ${isOpened ? "collected" : "locked-cell"}`;
+        const slot = document.createElement("div");
+        slot.className = `passport-slot ${isOpened ? "unlocked" : "sealed"}`;
 
         if (isOpened) {
-          cell.innerHTML = `
-            <div class="stamp-day">TAPPA ${s.day} &bull; ${s.label}</div>
-            <div class="stamp-ring">${s.icon}</div>
-            <div class="stamp-city-name">${escapeHTML(s.city)}</div>
+          slot.innerHTML = `
+            <div class="stamp-meta">TAPPA ${g.day} &bull; ${g.label}</div>
+            <div class="stamp-circle">${g.icon}</div>
+            <div class="stamp-city">${escapeHTML(g.city)}</div>
           `;
-          cell.addEventListener("click", () => {
-            closePassportModal();
-            openStopModal(s);
+          slot.addEventListener("click", () => {
+            closePassport();
+            openGiftModal(g);
           });
         } else {
-          cell.innerHTML = `
-            <div class="stamp-day">TAPPA ${s.day} &bull; ${s.label}</div>
-            <div class="stamp-ring" style="border-color:rgba(42,28,17,0.35);">🔒</div>
-            <div class="stamp-city-name">???</div>
+          slot.innerHTML = `
+            <div class="stamp-meta">TAPPA ${g.day} &bull; ${g.label}</div>
+            <div class="stamp-circle" style="border-color:rgba(42,28,17,0.35);">🔒</div>
+            <div class="stamp-city">Sigillato</div>
           `;
         }
-        grid.appendChild(cell);
+        grid.appendChild(slot);
       });
 
-      document.getElementById("passport-counter-text").textContent =
-        `Città svelate finora: ${count} su 30 tappe della tua storia.`;
+      document.getElementById("passport-summary").textContent =
+        `Timbri collezionati finora: ${count} su 30 città della tua storia.`;
       document.getElementById("passport-overlay").classList.add("open");
     }
 
-    function closePassportModal() {
+    function closePassport() {
       document.getElementById("passport-overlay").classList.remove("open");
     }
 
     /* =========================================
-       PARTICELLE DORATE ALLA ROTTURA DEL SIGILLO
+       PARTICELLE DORATE ALLA ROTTURA DELLA CERALACCA
        ========================================= */
-    function spawnGoldParticles(x, y, count) {
-      const palette = ["#f7dc88", "#d4a237", "#b88a2d", "#9e2727", "#fff2c6"];
-      for (let i = 0; i < count; i++) {
-        const el = document.createElement("div");
-        el.className = "gold-spark";
+    function burstGoldParticles(cx, cy, total) {
+      const colors = ["#f7dc88", "#d4a237", "#b88a2d", "#9e2727", "#fff2c6"];
+      for (let i = 0; i < total; i++) {
+        const p = document.createElement("div");
+        p.className = "gold-particle";
         const size = Math.random() * 7 + 4;
-        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
-        const dist = Math.random() * 115 + 40;
-        el.style.width = `${size}px`;
-        el.style.height = `${size}px`;
-        el.style.left = `${x - size / 2}px`;
-        el.style.top = `${y - size / 2}px`;
-        el.style.background = palette[i % palette.length];
-        el.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
-        el.style.setProperty("--dy", `${Math.sin(angle) * dist}px`);
-        document.body.appendChild(el);
-        setTimeout(() => el.remove(), 850);
+        const angle = (Math.PI * 2 * i) / total + (Math.random() - 0.5) * 0.4;
+        const radius = Math.random() * 110 + 38;
+        p.style.width = `${size}px`;
+        p.style.height = `${size}px`;
+        p.style.left = `${cx - size / 2}px`;
+        p.style.top = `${cy - size / 2}px`;
+        p.style.background = colors[i % colors.length];
+        p.style.setProperty("--dx", `${Math.cos(angle) * radius}px`);
+        p.style.setProperty("--dy", `${Math.sin(angle) * radius}px`);
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 840);
       }
     }
 
     document.addEventListener("keydown", e => {
       if (e.key === "Escape") {
         closeModal();
-        closePassportModal();
+        closePassport();
       }
     });
 
@@ -2849,7 +2691,7 @@
     }
     window.addEventListener("load", () => {
       renderMap();
-      setTimeout(drawTrailPath, 150);
+      setTimeout(drawTrailPath, 140);
     });
 
     renderMap();
