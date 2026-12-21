@@ -668,6 +668,21 @@
       filter: grayscale(1);
     }
 
+    .inestimabile-tag {
+      font-family: 'Cinzel', serif;
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--wax-red);
+      background: rgba(122, 28, 28, 0.1);
+      border: 1px solid rgba(122, 28, 28, 0.35);
+      padding: 1px 6px;
+      border-radius: 10px;
+      margin-left: 6px;
+      white-space: nowrap;
+    }
+
     /* =========================================
        AREA PERCORSO MAPPA & ILLUSTRAZIONI SFONDO
        ========================================= */
@@ -1702,8 +1717,10 @@
         <button class="btn-builder" id="btn-sim-25dec" onclick="setSimulatedDate('2026-12-25')">Prova 25 Dic</button>
         <button class="btn-builder" id="btn-sim-26dec" onclick="setSimulatedDate('2026-12-26')">Prova 26 Dic (25 già aperto!)</button>
         <button class="btn-builder" id="btn-sim-19jan" onclick="setSimulatedDate('2027-01-19')">Prova 19 Gen (Laos)</button>
-        <button class="btn-builder" id="btn-unlock-all" onclick="activateUnlockAllMode()">Apri tutti i 30 sigilli</button>
-        <button class="btn-builder" onclick="resetToRealDateAndClearToday()">Torna a data reale &amp; Resetta click di oggi</button>
+        <button class="btn-builder" id="btn-sim-23jan" onclick="setSimulatedDate('2027-01-23')">Prova 23 Gen (Compleanno)</button>
+        <button class="btn-builder" id="btn-unlock-all" onclick="activateUnlockAllMode()">Sblocca tutto</button>
+        <button class="btn-builder" onclick="resetTodaySealsOnly()">Reset sigilli oggi</button>
+        <button class="btn-builder" onclick="returnToRealDate()">Torna a data reale</button>
         <button class="btn-builder" onclick="closeBuilderBar()">Chiudi pannello</button>
       </div>
     </div>
@@ -1777,7 +1794,7 @@
        COSTANTI E STATO PERSISTENTE
        ========================================= */
     const PASSWORD_SEGRETA = "CocoCompleanno30";
-    const STORAGE_UNLOCKED_KEY = "mappa30_unlocked";
+    const STORAGE_UNLOCKED_KEY = "mappa30_costanza_unlocked";
     const STORAGE_BROKEN_KEY = "mappa30_broken_seals";
     const STORAGE_VOUCHERS_KEY = "mappa30_vouchers";
 
@@ -1848,216 +1865,216 @@
       {
         day: 1, date: "2026-12-25", label: "25 Dic", chapter: "Sicilia", special: true,
         city: "Palermo", coords: "38°06'N 13°21'E", icon: "🌺",
-        memory: "Dove tutto ha avuto inizio: la luce, il mare e la prima pagina della tua storia.",
+        memory: "Dove il tuo viaggio nel mondo ha avuto inizio: luce, radici e profumo di casa.",
         category: "Viaggi", rarity: 5, value: 4, size: 3,
-        hint: "Un artefatto per fermare la luce e trasformare gli istanti di questo mese in ricordi tangibili."
+        hint: "Cattura un istante di luce e lo trasforma subito in qualcosa che puoi stringere tra le dita."
       },
       {
         day: 2, date: "2026-12-26", label: "26 Dic", chapter: "Sicilia",
         city: "Prizzi", coords: "37°43'N 13°25'E", icon: "⛰️",
-        memory: "Tra le montagne e le radici più autentiche, lassù dove l'aria profuma di casa e memoria.",
+        memory: "Tra le vette e le pietre antiche dell'entroterra, dove i ricordi hanno radici profonde.",
         category: "Viaggi", rarity: 3, value: 2, size: 2,
-        hint: "Ogni reliquia preziosa ha bisogno di un'armatura su misura per viaggiare sempre con te."
+        hint: "Ogni tesoro appena conquistato merita uno scudo su misura da portare sempre con sé."
       },
       {
-        day: 3, date: "2026-12-27", label: "27 Dic", chapter: "Sicilia", isVoucher: true,
+        day: 3, date: "2026-12-27", label: "27 Dic", chapter: "Sicilia",
         city: "Terrasini", coords: "38°09'N 13°05'E", icon: "🌊",
-        memory: "Il vento salmastro, gli scogli rossi e gli orizzonti aperti sul mare di Sicilia.",
+        memory: "Il vento salmastro e l'orizzonte aperto sul mare che sa sempre di libertà.",
         category: "Buoni", rarity: 4, value: 5, size: 1,
-        hint: "Coperta, divano e bacchette pronte: stasera il programma magico lo comandi tu."
+        hint: "Nessun pacchetto da scartare, ma un patto solenne tra divano, coperte e mondi incantati: stasera comandi tu."
       },
       {
         day: 4, date: "2026-12-28", label: "28 Dic", chapter: "Sicilia",
         city: "Marsala", coords: "37°47'N 12°26'E", icon: "🌅",
-        memory: "Tramonti infuocati sulle saline che sembrano appartenere a un altro pianeta.",
+        memory: "Tramonti color rame sulle saline, dove il cielo sembra toccare un altro pianeta.",
         category: "Oggetti", rarity: 3, value: 2, size: 2,
-        hint: "Tra deserti infiniti, profezie e mondi lontani tutti da sfogliare."
+        hint: "Centinaia di pagine che profumano di sabbie lontane, profezie e mondi desertici tutti da attraversare."
       },
       {
         day: 5, date: "2026-12-29", label: "29 Dic", chapter: "Sicilia",
         city: "Napoli", coords: "40°51'N 14°16'E", icon: "🌋",
-        memory: "Energia pura, vicoli vivi, calore umano e quella bellezza teatrale che non si dimentica.",
-        category: "Da indossare", rarity: 2, value: 1, size: 1,
-        hint: "Anche un elfo domestico farebbe salti di gioia per questo piccolo abbraccio invernale."
+        memory: "Energia viva, vicoli pieni di voci e il mare ai piedi del vulcano.",
+        category: "Da indossare", rarity: 3, value: 2, size: 2,
+        hint: "Un'armatura morbida e avvolgente che lascia scoperti solo gli occhi quando soffia il vento più gelido."
       },
       {
         day: 6, date: "2026-12-30", label: "30 Dic", chapter: "Sicilia",
         city: "Roma", coords: "41°54'N 12°29'E", icon: "🏛️",
-        memory: "Eterna, maestosa e piena di angoli in cui perdersi col naso all'insù.",
+        memory: "La bellezza eterna che sorprende a ogni angolo illuminato di notte.",
         category: "Da indossare", rarity: 4, value: 3, size: 2,
-        hint: "Un tocco di charme segreto per salutare l'anno vecchio con un incantesimo speciale."
+        hint: "Leggero, segreto e pensato per farti brillare lontano dagli sguardi del mondo."
       },
       {
         day: 7, date: "2026-12-31", label: "31 Dic", chapter: "Sicilia",
         city: "Firenze", coords: "43°46'N 11°15'E", icon: "⚜️",
-        memory: "L'arte ad ogni passo, i riflessi sull'Arno e l'eleganza senza tempo.",
-        category: "Da indossare", rarity: 3, value: 1, size: 1,
-        hint: "Piccolo, buffo e insospettabilmente eroico quando l'aria d'inverno pizzica il viso."
+        memory: "Arte, ponti dorati e passeggiate d'inverno lungo il fiume.",
+        category: "Da indossare", rarity: 4, value: 1, size: 1,
+        hint: "Piccolissimo, buffo e insospettabile: protegge l'unico punto del viso che tutti dimenticano al freddo."
       },
       {
-        day: 8, date: "2027-01-01", label: "1 Gen", chapter: "Sicilia", isVoucher: true,
-        city: "Ferrara", coords: "44°50'N 11°37'E", icon: "🚲",
-        memory: "Nebbia poetica, mura antiche, mattoni rossi e silenzi pieni di fascino.",
+        day: 8, date: "2027-01-01", label: "1 Gen", chapter: "Sicilia",
+        city: "Ferrara", coords: "44°50'N 11°37'E", icon: "🏰",
+        memory: "Nebbie poetiche, mura silenziose e biciclette che scivolano sul selciato.",
         category: "Buoni", rarity: 4, value: 5, size: 1,
-        hint: "Inizia l'anno nuovo senza alzare un dito: al calore e alla piega perfetta ci penso io."
+        hint: "Chiudi gli occhi e dimentica la fatica: a un soffio caldo e rilassante tra le ciocche ci penso interamente io."
       },
 
       // CAPITOLO 2: MILANO (2 Gennaio – 18 Gennaio)
       {
         day: 9, date: "2027-01-02", label: "2 Gen", chapter: "Milano",
-        city: "Parma", coords: "44°48'N 10°19'E", icon: "🎼",
-        memory: "Raffinata, musicale e accogliente, una tappa preziosa lungo la via.",
+        city: "Parma", coords: "44°48'N 10°19'E", icon: "🎭",
+        memory: "Eleganza discreta, musica nell'aria e teatri pieni di storia.",
         category: "Esperienze & Eventi", rarity: 4, value: 3, size: 1,
-        hint: "Si apre il sipario: voci libere e racconti in equilibrio sopra un palco milanese."
+        hint: "Si abbassano le luci in platea: una voce coraggiosa racconta storie vere sul filo dell'equilibrio."
       },
       {
         day: 10, date: "2027-01-03", label: "3 Gen", chapter: "Milano",
         city: "Forlì", coords: "44°13'N 12°02'E", icon: "🌿",
-        memory: "Giorni intensi, strade familiari e pezzi di vita che ti hanno portata fin qui.",
+        memory: "Tappe di strada, incontri e giornate che hanno costruito il tuo cammino.",
         category: "Da indossare", rarity: 3, value: 2, size: 2,
-        hint: "Morbido, caldo e con uno spirito simpatico arrivato dritto dalle Ande."
+        hint: "Caldo sulla testa e con uno spirito simpatico che arriva dritto dalle Ande."
       },
       {
-        day: 11, date: "2027-01-04", label: "4 Gen", chapter: "Milano", isVoucher: true,
-        city: "Milano", coords: "45°27'N 9°11'E", icon: "🏙️",
-        memory: "La città del presente, delle corse, delle serate insieme e di casa nostra.",
+        day: 11, date: "2027-01-04", label: "4 Gen", chapter: "Milano",
+        city: "Milano", coords: "45°27'N 09°11'E", icon: "🏙️",
+        memory: "La città del presente, delle corse quotidiane, dei sogni grandi e di casa nostra.",
         category: "Buoni", rarity: 5, value: 5, size: 1,
-        hint: "Per 24 ore intere la bacchetta delle faccende passa di mano: a te resta solo il meritato riposo."
+        hint: "Per ventiquattr'ore intere la bacchetta delle faccende passa solo nelle mie mani: tu hai il divieto assoluto di muovere un dito."
       },
       {
         day: 12, date: "2027-01-05", label: "5 Gen", chapter: "Milano",
-        city: "Malaga", coords: "36°43'N 4°25'W", icon: "☀️",
-        memory: "Luce andalusa, palme sul mare e il sapore della libertà meridionale.",
+        city: "Malaga", coords: "36°43'N 04°25'W", icon: "🍷",
+        memory: "Sole andaluso, risate tardive e brindisi che sanno d'estate.",
         category: "Esperienze & Eventi", rarity: 4, value: 4, size: 1,
-        hint: "Calici che tintinnano, profumi intensi e sfumature rosse e dorate tutte da assaporare."
+        hint: "Calici che tintinnano, profumi intensi da indovinare e sorsi da scoprire insieme senza fretta."
       },
       {
         day: 13, date: "2027-01-06", label: "6 Gen", chapter: "Milano",
-        city: "Nerja", coords: "36°44'N 3°52'W", icon: "🏖️",
-        memory: "Affacciata sul Balcón de Europa, sospesa tra bianco calce e blu profondo.",
+        city: "Nerja", coords: "36°44'N 03°52'W", icon: "🌊",
+        memory: "Un balcone bianco affacciato sull'infinito blu del Mediterraneo.",
         category: "Esperienze & Eventi", rarity: 4, value: 3, size: 1,
-        hint: "Un incontro ravvicinato tra sogno surreale, arte visionaria e alta sartoria."
+        hint: "Dove i sogni più surreali incontrano l'eleganza delle stoffe e delle forme fuori dal tempo."
       },
       {
         day: 14, date: "2027-01-07", label: "7 Gen", chapter: "Milano",
-        city: "Siviglia", coords: "37°23'N 5°59'W", icon: "💃",
-        memory: "Profumo d'aranci amari, azulejos colorati e piazze che tolgono il fiato.",
-        category: "Da indossare", rarity: 3, value: 2, size: 2,
-        hint: "Un cappuccio avvolgente per sfidare senza paura le giornate più rigide di gennaio."
+        city: "Siviglia", coords: "37°23'N 05°59'W", icon: "🍊",
+        memory: "Profumo d'aranci amari, azulejos e passi che risuonano nelle piazze calde.",
+        category: "Da indossare", rarity: 2, value: 1, size: 1,
+        hint: "Vanno sempre in coppia, scaldano dal basso e renderebbero felicissimo qualsiasi elfo libero."
       },
       {
         day: 15, date: "2027-01-08", label: "8 Gen", chapter: "Milano",
-        city: "Valencia", coords: "39°28'N 0°22'W", icon: "🍊",
-        memory: "Futuro e tradizione che danzano insieme sotto il sole del Mediterraneo.",
-        category: "Esperienze & Eventi", rarity: 5, value: 4, size: 1,
-        hint: "Centinaia di fiammelle danzanti e archi dal vivo sulle melodie che fanno brillare le stelle."
+        city: "Valencia", coords: "39°28'N 00°22'W", icon: "🕯️",
+        memory: "Luce dorata, architetture futuristiche e notti piene di vita.",
+        category: "Esperienze & Eventi", rarity: 4, value: 3, size: 1,
+        hint: "Centinaia di piccole fiamme tremolanti e corde d'arco che suonano melodie che conosciamo a memoria."
       },
       {
-        day: 16, date: "2027-01-09", label: "9 Gen", chapter: "Milano", isVoucher: true,
-        city: "Edimburgo", coords: "55°57'N 3°11'W", icon: "⚡",
-        memory: "Guglie gotiche, vicoli di pietra che sanno di magia e storie scritte davanti a un tè caldo.",
-        category: "Buoni", rarity: 5, value: 5, size: 1,
-        hint: "Chiudi gli occhi e dimentica la fretta: una serata dedicata a sciogliere ogni stanchezza."
+        day: 16, date: "2027-01-09", label: "9 Gen", chapter: "Milano",
+        city: "Edimburgo", coords: "55°57'N 03°11'W", icon: "🏰",
+        memory: "Castelli avvolti nella bruma, vicoli gotici e atmosfera da vero incantesimo.",
+        category: "Buoni", rarity: 4, value: 5, size: 1,
+        hint: "Zero pensieri, luci soffuse e tutto il tempo che serve per sciogliere ogni singola tensione."
       },
       {
         day: 17, date: "2027-01-10", label: "10 Gen", chapter: "Milano",
-        city: "Aberdeen", coords: "57°08'N 2°05'W", icon: "🏰",
-        memory: "Granito scintillante, vento del Mare del Nord e atmosfere scozzesi indimenticabili.",
-        category: "Esperienze & Eventi", rarity: 4, value: 2, size: 1,
-        hint: "Sotto una volta celeste, tra orbite lontane e armonie dell'universo."
+        city: "Aberdeen", coords: "57°08'N 02°05'W", icon: "🌌",
+        memory: "Granito lucente sotto il cielo del Nord e il vento fiero del Mare di Scozia.",
+        category: "Esperienze & Eventi", rarity: 4, value: 3, size: 1,
+        hint: "Col naso all'insù sotto una volta infinita, dove le costellazioni danzano insieme alle note."
       },
       {
         day: 18, date: "2027-01-11", label: "11 Gen", chapter: "Milano",
-        city: "Inverness", coords: "57°28'N 4°13'W", icon: "🦌",
-        memory: "La porta delle Highlands, tra brughiere selvagge, fiumi e leggende antiche.",
+        city: "Inverness", coords: "57°28'N 04°13'W", icon: "🦌",
+        memory: "La porta delle Highlands, tra fiumi silenziosi, leggende e cieli immensi.",
         category: "Esperienze & Eventi", rarity: 3, value: 2, size: 1,
-        hint: "Luci spente in sala per lasciarsi emozionare da una storia delicata sul grande schermo."
+        hint: "Buio in sala, grande schermo ed emozioni delicate che sbocciano come petali."
       },
       {
         day: 19, date: "2027-01-12", label: "12 Gen", chapter: "Milano",
-        city: "Atene & Agistri", coords: "37°59'N 23°43'E", icon: "🏛️",
-        memory: "Dalla storia millenaria dell'Acropoli alle acque cristalline di un'isola fuori dal tempo.",
-        category: "Viaggi", rarity: 4, value: 3, size: 3,
-        hint: "Uno scrigno di pagine pronte ad accogliere ogni istante impresso nel nostro prossimo grande viaggio."
+        city: "Atene & Agistri", coords: "37°58'N 23°43'E", icon: "🏛️",
+        memory: "Dalle colonne antiche dell'Acropoli alle acque cristalline di una piccola isola greca.",
+        category: "Viaggi", rarity: 4, value: 2, size: 3,
+        hint: "Uno scrigno vuoto che aspetta solo di essere riempito, scatto dopo scatto, con i cieli d'Oriente."
       },
       {
         day: 20, date: "2027-01-13", label: "13 Gen", chapter: "Milano",
         city: "Copenaghen", coords: "55°40'N 12°34'E", icon: "🧜‍♀️",
-        memory: "Case colorate sul canale, design nordico e tutta la magia dell'hygge.",
+        memory: "Canali colorati, design essenziale e tutta la magia calda dell'hygge.",
         category: "Beauty", rarity: 3, value: 3, size: 1,
-        hint: "Una coccola di precisione e colore per avere mani impeccabili prima del decollo."
+        hint: "Un appuntamento tutto per te: mani curate alla perfezione prima di chiudere le valigie."
       },
       {
         day: 21, date: "2027-01-14", label: "14 Gen", chapter: "Milano",
-        city: "Porto", coords: "41°09'N 8°37'W", icon: "🍷",
-        memory: "Ponti di ferro sul Douro, facciate di piastrelle azzurre e tramonti sull'oceano.",
+        city: "Porto", coords: "41°09'N 08°37'W", icon: "🌉",
+        memory: "Piastrelle blu, ponti sospesi sul Douro e tramonti che scaldano l'anima.",
         category: "Beauty", rarity: 4, value: 3, size: 1,
-        hint: "Una pozione botanica vellutata da portare sempre con te, dal gelo cittadino alle nuvole."
+        hint: "Una formula botanica preziosa da tenere sempre in borsa contro il gelo e l'aria d'alta quota."
       },
       {
         day: 22, date: "2027-01-15", label: "15 Gen", chapter: "Milano",
-        city: "Lisbona", coords: "38°43'N 9°08'W", icon: "🚋",
-        memory: "Tram gialli in salita, miradouros pieni di luce e quella dolce nostalgia che conquista il cuore.",
+        city: "Lisbona", coords: "38°43'N 09°08'W", icon: "🚋",
+        memory: "Tram gialli in salita, miradouros sul Tago e malinconia dolcissima.",
         category: "Oggetti", rarity: 2, value: 2, size: 3,
-        hint: "Il rimedio più classico e avvolgente per trasformare il divano in un rifugio caldissimo."
+        hint: "Un abbraccio bollente che trasforma il divano o il letto nel rifugio più accogliente dell'inverno."
       },
       {
         day: 23, date: "2027-01-16", label: "16 Gen", chapter: "Milano",
-        city: "Berlino", coords: "52°31'N 13°24'E", icon: "🐻",
-        memory: "Libera, creativa, vibrante e capace di reinventarsi ad ogni angolo.",
+        city: "Berlino", coords: "52°31'N 13°24'E", icon: "🎶",
+        memory: "Storia, avanguardia e libertà creativa che vibra in ogni quartiere.",
         category: "Esperienze & Eventi", rarity: 4, value: 3, size: 1,
-        hint: "Un appuntamento sinfonico che ci aspetta già in calendario per quando torneremo dall'Oriente."
+        hint: "Una promessa sinfonica che ci aspetterà al ritorno dall'Oriente, in una grande sala d'ascolto."
       },
       {
         day: 24, date: "2027-01-17", label: "17 Gen", chapter: "Milano",
         city: "Taipei", coords: "25°02'N 121°33'E", icon: "🏮",
-        memory: "Lanterne nella notte, mercati profumati e il primo grande abbraccio dell'Asia.",
+        memory: "Lanterne rosse nella pioggia, mercati notturni e il fascino magnetico dell'Asia.",
         category: "Viaggi", rarity: 3, value: 2, size: 1,
-        hint: "Emblemi magici a protezione del libretto che apre tutte le frontiere del mondo."
+        hint: "Custodisce il documento più importante per varcare i confini, protetto da un sigillo del mondo magico."
       },
       {
         day: 25, date: "2027-01-18", label: "18 Gen", chapter: "Milano",
         city: "Tainan", coords: "22°59'N 120°12'E", icon: "⛩️",
-        memory: "Templi antichi, ritmi lenti e l'anima più autentica e spirituale dell'isola.",
-        category: "Viaggi", rarity: 3, value: 2, size: 1,
-        hint: "Valigie chiuse alla vigilia della partenza: un segno incantato perché non smarriscano mai la rotta."
+        memory: "Templi antichi, vicoli tranquilli e l'anima più autentica di Taiwan. Domani si vola!",
+        category: "Viaggi", rarity: 3, value: 1, size: 1,
+        hint: "Si aggancia fuori dal tuo bagaglio perché nessuna magia o scalo aereo possa mai fargli perdere la rotta."
       },
 
       // CAPITOLO 3: LAOS (19 Gennaio – 23 Gennaio)
       {
         day: 26, date: "2027-01-19", label: "19 Gen", chapter: "Laos",
         city: "Jaipur", coords: "26°54'N 75°47'E", icon: "🕌",
-        memory: "La Città Rosa, un caleidoscopio di palazzi, colori intensi e meraviglia.",
+        memory: "I palazzi rosa del Rajasthan, i colori accesi e la meraviglia dell'India. Buon volo verso il Laos!",
         category: "Viaggi", rarity: 3, value: 2, size: 1,
-        hint: "Oggi si vola verso Est: morbida oscurità per sognare ad alta quota."
+        hint: "Spegne la luce del mondo intorno a te per regalarti sogni d'oro anche a diecimila metri d'altezza."
       },
       {
         day: 27, date: "2027-01-20", label: "20 Gen", chapter: "Laos",
         city: "Varanasi", coords: "25°19'N 82°58'E", icon: "🪔",
-        memory: "L'alba sul fiume sacro, i ghat senza tempo e un'emozione che resta incisa dentro.",
-        category: "Da aggiungere", rarity: 4, value: 3, size: 2,
-        hint: "Un incantesimo ancora segreto che prenderà forma lungo le strade dell'Oriente."
+        memory: "L'alba mistica sul Gange, un luogo che resta inciso dentro per sempre.",
+        category: "Buoni", rarity: 5, value: 5, size: 1,
+        hint: "Un potere supremo e insindacabile: una carta segreta per ribaltare senza appello qualsiasi mia decisione."
       },
       {
         day: 28, date: "2027-01-21", label: "21 Gen", chapter: "Laos",
         city: "Vientiane", coords: "17°58'N 102°37'E", icon: "🛕",
-        memory: "I templi dorati lungo il Mekong: il presente del nostro viaggio scrive un nuovo ricordo.",
-        category: "Da aggiungere", rarity: 4, value: 3, size: 2,
-        hint: "Sulle rive del Mekong, una nuova sorpresa attende di essere svelata dal vivo."
+        memory: "Il Mekong che scorre lento e i templi dorati della capitale del Laos, vissuti qui e ora.",
+        category: "Oggetti", rarity: 3, value: 2, size: 1,
+        hint: "Sottile, silenzioso e fedele: custodisce il punto esatto in cui hai interrotto la tua storia tra le pagine."
       },
       {
         day: 29, date: "2027-01-22", label: "22 Gen", chapter: "Laos",
         city: "Vang Vieng", coords: "18°55'N 102°26'E", icon: "🏞️",
-        memory: "Montagne carsiche avvolte nella bruma, lagune turchesi e la vigilia dei tuoi trent'anni.",
-        category: "Da aggiungere", rarity: 4, value: 4, size: 2,
-        hint: "Tra profili carsici e tramonti dorati, l'ultimo passo prima dei tuoi trent'anni."
+        memory: "Montagne carsiche avvolte nella foschia, lagune turchesi e l'ultima vigilia dei tuoi vent'anni.",
+        category: "Da indossare", rarity: 4, value: 4, size: 2,
+        hint: "Un filtro di stile sul tuo sguardo per affrontare la luce tropicale dell'Oriente."
       },
       {
         day: 30, date: "2027-01-23", label: "23 Gen", chapter: "Laos", special: true,
         city: "Luang Prabang", coords: "19°53'N 102°08'E", icon: "👑",
-        memory: "Tra lanterne, monaci all'alba e due fiumi che si incontrano: qui iniziano i tuoi meravigliosi 30 anni!",
-        category: "Speciale 30 Anni", rarity: 5, value: 5, size: 3,
-        hint: "Il trentesimo sigillo d'oro nel cuore del Laos: buon 30° compleanno, Costanza!"
+        memory: "Tra fiumi sacri, lanterne e meraviglia: benvenuta nei tuoi splendidi 30 anni, Costanza!",
+        category: "Compleanno <3", rarity: 5, value: 5, size: 3,
+        hint: "L'ultimo sigillo d'oro di questo viaggio lungo trenta giorni e trent'anni. Buon Compleanno, amore mio!"
       }
     ];
 
@@ -2072,8 +2089,15 @@
       if (c.includes("indossare")) return "cat-indossare";
       if (c.includes("esperienze")) return "cat-esperienze";
       if (c.includes("beauty")) return "cat-beauty";
-      if (c.includes("speciale")) return "cat-speciale";
+      if (c.includes("compleanno") || c.includes("speciale")) return "cat-speciale";
       return "cat-segreta";
+    }
+
+    function escapeHTML(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
     }
 
     function renderRarityDots(score, mini = false) {
@@ -2303,6 +2327,7 @@
       document.getElementById("btn-sim-25dec")?.classList.toggle("active-mode", !unlockAllMode && simulatedDateStr === "2026-12-25");
       document.getElementById("btn-sim-26dec")?.classList.toggle("active-mode", !unlockAllMode && simulatedDateStr === "2026-12-26");
       document.getElementById("btn-sim-19jan")?.classList.toggle("active-mode", !unlockAllMode && simulatedDateStr === "2027-01-19");
+      document.getElementById("btn-sim-23jan")?.classList.toggle("active-mode", !unlockAllMode && simulatedDateStr === "2027-01-23");
       document.getElementById("btn-unlock-all")?.classList.toggle("active-mode", unlockAllMode);
     }
 
@@ -2342,13 +2367,22 @@
       renderMap();
     }
 
-    function resetToRealDateAndClearToday() {
+    function resetTodaySealsOnly() {
       unlockAllMode = false;
-      simulatedDateStr = null;
       brokenSeals = [];
       saveJSON(STORAGE_BROKEN_KEY, brokenSeals);
       closeModal();
       updateBuilderBarUI();
+      playSound("lumos");
+      renderMap();
+    }
+
+    function returnToRealDate() {
+      unlockAllMode = false;
+      simulatedDateStr = null;
+      closeModal();
+      updateBuilderBarUI();
+      playSound("lumos");
       renderMap();
     }
 
@@ -2441,12 +2475,13 @@
           } else if (state === "opened") {
             pinSymbol = stopData.icon;
             titleHTML = stopData.city;
-            subHTML = `<div class="stop-sub"><span class="cat-pill ${catClass}">${stopData.category}</span></div>`;
+            subHTML = `<div class="stop-sub"><span class="cat-pill ${catClass}">${escapeHTML(stopData.category)}</span></div>`;
           } else {
             subHTML = `<div class="stop-sub">Mezzanotte del ${stopData.label}</div>`;
           }
 
-          const isRedeemed = stopData.isVoucher && redeemedVouchers[stopData.day];
+          const isVoucherStop = stopData.category === "Buoni";
+          const isRedeemed = isVoucherStop && redeemedVouchers[stopData.day];
           const redeemedBadgeHTML = (isOpened && isRedeemed)
             ? `<span class="redeemed-mini-badge">✓ Riscattato</span>`
             : "";
@@ -2730,9 +2765,10 @@
       const container = document.getElementById("modal-dynamic-content");
       const animClass = animateReveal ? "reveal-animate" : "";
       const catClass = getCategoryClass(stopData.category);
+      const isVoucherStop = stopData.category === "Buoni";
 
       let bottomActionHTML = "";
-      if (stopData.isVoucher) {
+      if (isVoucherStop) {
         const redeemedDate = redeemedVouchers[stopData.day];
         if (redeemedDate) {
           bottomActionHTML = `
@@ -2744,11 +2780,15 @@
         } else {
           bottomActionHTML = `
             <div class="voucher-section">
-              <button class="btn-redeem-voucher" onclick="redeemVoucher(${stopData.day})">✒️ Timbra Buono come Riscattato</button>
+              <button class="btn-redeem-voucher" onclick="redeemVoucher(${stopData.day})">Timbra Buono come Riscattato ♥</button>
             </div>
           `;
         }
       }
+
+      const valueHTML = isVoucherStop
+        ? `${renderSymbolScale(stopData.value, "🪙", "Valore Stimato")}<span class="inestimabile-tag">Inestimabile</span>`
+        : renderSymbolScale(stopData.value, "🪙", "Valore Stimato");
 
       container.innerHTML = `
         <div class="${animClass}">
@@ -2770,7 +2810,7 @@
               <div class="stat-box">
                 <div class="stat-label">Categoria</div>
                 <div class="stat-val">
-                  <span class="cat-pill ${catClass}">${stopData.category}</span>
+                  <span class="cat-pill ${catClass}">${escapeHTML(stopData.category)}</span>
                 </div>
               </div>
               <div class="stat-box">
@@ -2782,7 +2822,7 @@
               <div class="stat-box">
                 <div class="stat-label">Valore Stimato</div>
                 <div class="stat-val">
-                  ${renderSymbolScale(stopData.value, "🪙", "Valore Stimato")}
+                  ${valueHTML}
                 </div>
               </div>
               <div class="stat-box">
