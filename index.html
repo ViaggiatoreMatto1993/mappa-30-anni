@@ -541,13 +541,10 @@
       width: 66px;
       height: 66px;
       opacity: 0.65;
-      cursor: pointer;
+      cursor: default;
+      user-select: none;
       z-index: 8;
-      transition: transform 0.55s ease, opacity 0.2s ease;
-    }
-
-    .compass:hover {
-      opacity: 0.92;
+      transition: transform 0.55s ease;
     }
 
     .compass.spin {
@@ -1844,23 +1841,20 @@
       «Da Palermo a Luang Prabang: trenta tappe della tua meraviglia ✨»
     </div>
     <div class="marauder-secret-note" style="top: 24%; right: 18px; text-align: right; transform: rotate(2deg);">
-      «Ogni città custodisce un pezzetto di chi sei diventata 🧭»
+      «I Sigg. Lunastorta, Codaliscia, Felpato e Ramoso fanno il tifo per i tuoi 30 anni!»
     </div>
-    <div class="marauder-secret-note" style="top: 43%; left: 18px; transform: rotate(-1.8deg);">
-      «I Malandrini sussurrano: il meglio del viaggio deve ancora arrivare 🪄»
+    <div class="marauder-secret-note" style="top: 48%; left: 18px; transform: rotate(-1.8deg);">
+      «Ogni città sulla pergamena custodisce un pezzetto di ciò che sei diventata ♥»
     </div>
-    <div class="marauder-secret-note" style="top: 61%; right: 18px; text-align: right; transform: rotate(2.2deg);">
-      «Ogni chilometro percorso insieme è il mio posto preferito ♥»
+    <div class="marauder-secret-note" style="top: 71%; right: 18px; text-align: right; transform: rotate(1.6deg);">
+      «La felicità la si può trovare anche negli angoli più nascosti, se solo ci si ricorda di accendere la luce.»
     </div>
-    <div class="marauder-secret-note" style="top: 79%; left: 18px; transform: rotate(-2deg);">
-      «Tra cieli del Nord e lanterne d'Oriente, sempre mano nella mano 🏮»
-    </div>
-    <div class="marauder-secret-note" style="bottom: 96px; right: 18px; text-align: right; transform: rotate(1.8deg);">
-      «I tuoi 30 anni sono l'inizio dell'avventura più bella 👑»
+    <div class="marauder-secret-note" style="bottom: 115px; left: 20px; transform: rotate(-2deg);">
+      «Trenta candeline, tre terre lontane e infinite avventure ancora da scrivere insieme.»
     </div>
 
-    <!-- Rosa dei Venti interattiva (5 tocchi rapidi = Pannello Segreto del Costruttore) -->
-    <svg class="compass" id="compass-rose" onclick="handleCompassTap()" viewBox="0 0 100 100" fill="none" stroke="#2a1c11" stroke-width="1.5" title="Rosa dei Venti">
+    <!-- Rosa dei Venti decorativa (10 tocchi rapidi + password costruttore) -->
+    <svg class="compass" id="compass-rose" onclick="handleCompassTap()" viewBox="0 0 100 100" fill="none" stroke="#2a1c11" stroke-width="1.5" aria-hidden="true">
       <circle cx="50" cy="50" r="42" stroke-dasharray="3 3"/>
       <circle cx="50" cy="50" r="34"/>
       <g class="compass-needle">
@@ -1872,24 +1866,39 @@
       <text x="46" y="18" font-family="Cinzel" font-size="9" fill="#2a1c11" stroke="none" font-weight="bold">N</text>
     </svg>
 
-    <!-- Pannello Segreto del Costruttore -->
+    <!-- Pannello Segreto del Costruttore (protetto da 10 click + password riservata) -->
     <div id="secret-builder-panel">
-      <div class="builder-title">⚙️ Pannello Segreto del Costruttore</div>
-      <div class="builder-controls">
-        <input type="date" id="sim-date-input" class="builder-date-input" min="2026-12-20" max="2027-01-31" onchange="setSimulatedDate(this.value)">
-        <span id="builder-status-text" style="font-family:'Cinzel',serif; font-size:0.7rem;"></span>
+      <div id="builder-lock-gate">
+        <div class="builder-title">🔒 Accesso Riservato</div>
+        <div class="builder-controls">
+          <input type="password" id="builder-pwd-input" class="builder-date-input" placeholder="Chiave segreta..." autocomplete="off">
+          <button class="builder-btn" onclick="verifyBuilderPassword()">Sblocca</button>
+          <button class="builder-btn" onclick="closeBuilderPanel()">Chiudi</button>
+          <span id="builder-pwd-error" style="font-size:0.74rem; color:#ff9e9e; font-style:italic;"></span>
+        </div>
       </div>
-      <div class="builder-controls">
-        <button class="builder-btn" id="btn-sim-24" onclick="setSimulatedDate('2026-12-24')">Prova 24 Dic (Vigilia)</button>
-        <button class="builder-btn" id="btn-sim-25" onclick="setSimulatedDate('2026-12-25')">Prova 25 Dic</button>
-        <button class="builder-btn" id="btn-sim-26" onclick="setSimulatedDate('2026-12-26')">Prova 26 Dic (25 già aperto!)</button>
-        <button class="builder-btn" id="btn-sim-19" onclick="setSimulatedDate('2027-01-19')">Prova 19 Gen (Laos)</button>
-        <button class="builder-btn" id="btn-sim-23" onclick="setSimulatedDate('2027-01-23')">Prova 23 Gen (Compleanno)</button>
-        <button class="builder-btn" id="btn-sim-all" onclick="togglePreviewAll()">Sblocca tutto (anteprima)</button>
-        <button class="builder-btn" onclick="resetTodaySeal()">Reset sigilli oggi &amp; buoni</button>
-        <button class="builder-btn" onclick="resetToRealDate()">Torna a data reale</button>
-        <button class="builder-btn" onclick="document.getElementById('custom-mp3-input').click()">🎵 Carica MP3</button>
-        <input type="file" id="custom-mp3-input" accept="audio/*" style="display:none" onchange="loadCustomMp3(this)">
+
+      <div id="builder-unlocked-content" style="display:none;">
+        <div class="builder-title" style="display:flex; justify-content:space-between; align-items:center;">
+          <span>⚙️ Pannello Segreto del Costruttore</span>
+          <button class="builder-btn" onclick="closeBuilderPanel()">✕ Chiudi</button>
+        </div>
+        <div class="builder-controls">
+          <input type="date" id="sim-date-input" class="builder-date-input" min="2026-12-20" max="2027-01-31" onchange="setSimulatedDate(this.value)">
+          <span id="builder-status-text" style="font-family:'Cinzel',serif; font-size:0.7rem;"></span>
+        </div>
+        <div class="builder-controls">
+          <button class="builder-btn" id="btn-sim-24" onclick="setSimulatedDate('2026-12-24')">Prova 24 Dic (Vigilia)</button>
+          <button class="builder-btn" id="btn-sim-25" onclick="setSimulatedDate('2026-12-25')">Prova 25 Dic</button>
+          <button class="builder-btn" id="btn-sim-26" onclick="setSimulatedDate('2026-12-26')">Prova 26 Dic (25 già aperto!)</button>
+          <button class="builder-btn" id="btn-sim-19" onclick="setSimulatedDate('2027-01-19')">Prova 19 Gen (Laos)</button>
+          <button class="builder-btn" id="btn-sim-23" onclick="setSimulatedDate('2027-01-23')">Prova 23 Gen (Compleanno)</button>
+          <button class="builder-btn" id="btn-sim-all" onclick="togglePreviewAll()">Sblocca tutto (anteprima)</button>
+          <button class="builder-btn" onclick="resetTodaySeal()">Reset sigilli oggi &amp; buoni</button>
+          <button class="builder-btn" onclick="resetToRealDate()">Torna a data reale</button>
+          <button class="builder-btn" onclick="document.getElementById('custom-mp3-input').click()">🎵 Carica MP3</button>
+          <input type="file" id="custom-mp3-input" accept="audio/*" style="display:none" onchange="loadCustomMp3(this)">
+        </div>
       </div>
     </div>
 
@@ -1971,6 +1980,8 @@
        CONFIGURAZIONE & CHIAVI LOCALSTORAGE
        ========================================= */
     const PASSWORD_SEGRETA = "CocoCompleanno30";
+    const PASSWORD_COSTRUTTORE = "Malandrino30"; // Password riservata solo a te per il pannello test
+    const CLICK_BUSSOLA_RICHIESTI = 10;          // Numero di click rapidi sulla Rosa dei Venti
     const STORAGE_AUTH_KEY = "mappa30_unlocked";
     const STORAGE_SEALS_KEY = "mappa30_broken_seals";
     const STORAGE_VOUCHERS_KEY = "mappa30_redeemed_vouchers";
@@ -2227,31 +2238,92 @@
     const RIGHT_OFFSETS = ["4%", "17%", "9%", "19%", "6%", "13%", "11%"];
 
     /* =========================================
-       LETTORE MP3 DA GITHUB ("musica.mp3") + CARILLON DI RISERVA
+       PANNELLO SEGRETO DEL COSTRUTTORE (10 TAP BUSSOLA + PASSWORD)
        ========================================= */
-    const GITHUB_MP3_FILENAME = "musica.mp3"; // Nome del file MP3 da caricare su GitHub accanto a index.html
+    let compassTaps = 0;
+    let compassTimer = null;
+    let builderUnlocked = false;
+
+    function handleCompassTap() {
+      compassTaps++;
+      clearTimeout(compassTimer);
+      compassTimer = setTimeout(() => { compassTaps = 0; }, 2200);
+
+      if (compassTaps >= CLICK_BUSSOLA_RICHIESTI) {
+        compassTaps = 0;
+        const panel = document.getElementById("secret-builder-panel");
+        if (panel.classList.contains("open")) {
+          closeBuilderPanel();
+        } else {
+          panel.classList.add("open");
+          document.getElementById("builder-lock-gate").style.display = builderUnlocked ? "none" : "block";
+          document.getElementById("builder-unlocked-content").style.display = builderUnlocked ? "block" : "none";
+          document.getElementById("builder-pwd-error").textContent = "";
+          if (!builderUnlocked) {
+            const pwdField = document.getElementById("builder-pwd-input");
+            pwdField.value = "";
+            setTimeout(() => pwdField.focus(), 50);
+          }
+          syncBuilderControls();
+        }
+        requestAnimationFrame(drawTrailPath);
+      }
+    }
+
+    function verifyBuilderPassword() {
+      const input = document.getElementById("builder-pwd-input");
+      const err = document.getElementById("builder-pwd-error");
+      if (input.value.trim() === PASSWORD_COSTRUTTORE) {
+        builderUnlocked = true;
+        input.value = "";
+        err.textContent = "";
+        const rose = document.getElementById("compass-rose");
+        rose.classList.add("spin");
+        setTimeout(() => rose.classList.remove("spin"), 600);
+        document.getElementById("builder-lock-gate").style.display = "none";
+        document.getElementById("builder-unlocked-content").style.display = "block";
+        syncBuilderControls();
+        requestAnimationFrame(drawTrailPath);
+      } else {
+        err.textContent = "Chiave errata";
+      }
+    }
+
+    function closeBuilderPanel() {
+      builderUnlocked = false;
+      document.getElementById("secret-builder-panel").classList.remove("open");
+      document.getElementById("builder-lock-gate").style.display = "block";
+      document.getElementById("builder-unlocked-content").style.display = "none";
+      requestAnimationFrame(drawTrailPath);
+    }
+
+    document.getElementById("builder-pwd-input").addEventListener("keypress", e => {
+      if (e.key === "Enter") verifyBuilderPassword();
+    });
+
+    /* =========================================
+       SISTEMA AUDIO (MP3 GITHUB + CARILLON DI RISERVA)
+       ========================================= */
     let audioCtx = null;
+    let masterMelodyGain = null;
     let melodyOn = false;
     let melodyInterval = null;
-    let noteParticleTimer = null;
-    let masterMelodyGain = null;
     let nextBeatTime = 0;
     let beatIndex = 0;
+    let noteParticleTimer = null;
     let externalAudio = null;
-    let mp3Unavailable = false;
     let customBlobLoaded = false;
+    let mp3Unavailable = false;
 
     function initGithubMp3() {
-      if (externalAudio || mp3Unavailable) return externalAudio;
-      const audio = new Audio(GITHUB_MP3_FILENAME);
+      if (externalAudio) return externalAudio;
+      const audio = new Audio("musica.mp3");
       audio.loop = true;
-      audio.volume = 0.55;
+      audio.volume = 0.6;
       audio.preload = "auto";
       audio.addEventListener("error", () => {
         if (!customBlobLoaded) {
           mp3Unavailable = true;
-          externalAudio = null;
-          // Se la melodia era già stata attivata, passa senza interruzioni al carillon sintetizzato
           if (melodyOn) {
             startSynthFallback();
           }
@@ -2645,29 +2717,8 @@
     }, { passive: true });
 
     /* =========================================
-       PANNELLO SEGRETO DEL COSTRUTTORE (5 TAP BUSSOLA)
+       CONTROLLI SIMULATORE DATA & ANTEPRIMA
        ========================================= */
-    let compassTaps = 0;
-    let compassTimer = null;
-
-    function handleCompassTap() {
-      compassTaps++;
-      clearTimeout(compassTimer);
-      compassTimer = setTimeout(() => { compassTaps = 0; }, 1600);
-
-      if (compassTaps >= 5) {
-        compassTaps = 0;
-        const rose = document.getElementById("compass-rose");
-        rose.classList.add("spin");
-        setTimeout(() => rose.classList.remove("spin"), 600);
-
-        const panel = document.getElementById("secret-builder-panel");
-        panel.classList.toggle("open");
-        syncBuilderControls();
-        requestAnimationFrame(drawTrailPath);
-      }
-    }
-
     function syncBuilderControls() {
       const eff = getEffectiveTodayStr();
       const dateInput = document.getElementById("sim-date-input");
